@@ -226,8 +226,8 @@ at three distinct operational levels to enforce policy and ensure :
  |         |                                                   |
  | +-------+-------+   +------------+       +----------------+ |
  | |Input Guardrail|   |  Domain    |       |Output Guardrail| |
- | |(Prompt Shield,|   |  Specific  |       |(Config&Scope   | |
- | | PII, Authz)   |   |  Network   |       | Validation PEP | |
+ | |(Prompt Shield,|--->  Specific  |------->(Config&Scope   | |
+ | | PII, Authz)   |   |  Network   |       | Validation PEP)| |
  | +---------------+   |Change Agent|       +-----|----------+ |
  |                     +------------+             |            |
  +------------------------------------------------|------------+
