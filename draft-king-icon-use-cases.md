@@ -1,6 +1,6 @@
 ---
-title: "Artificial Intelligence (AI) for Network Operations"
-abbrev: "AINetOps Use Cases"
+title: "Use Cases for Agent Observability, Intervention and Control"
+abbrev: "ICON Use Cases"
 category: info
 
 docname: draft-king-icon-use-cases-latest
@@ -12,8 +12,8 @@ v: 3
 # area: AREA
 # workgroup: "RTG"
 keyword:
- - AI
- - ML
+ - Agent Observability
+ - AI Guardrail
  - Artificial Intelligence
  - Use Cases
 
