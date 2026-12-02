@@ -107,7 +107,7 @@ To maintain a focused scope, several adjacent problem areas are explicitly exclu
 * Agent Use of Delegation and Interaction Traceability: Covered by the AUDIT BOF activity
 
 * Agent-to-Agent and Agent to Controller communication for Intent based management: Covered by the AINETOPS activity
- 
+
 ## Scope
 
 This document describes use cases and identifies associated
