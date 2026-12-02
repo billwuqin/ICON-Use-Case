@@ -244,173 +244,64 @@ at three distinct operational levels to enforce policy and ensure :
 
 ## Agent Failure Detection and Incremental Improvement with AI Guardrail Support
 
-Network active and reactive assurance, both at the single- layer (IP
-or Optical) and multi-layer (IP over Optical), are critical
-components in maintaining the health and stability of modern IP,
-Optical, and IPoDWDM networks.  This process involves the
-identification and resolution of network issues as they arise,
-ensuring that any disruptions or degradations are promptly addressed.
-By employing AINetOps techniques, network engineers can quickly
-pinpoint the root cause of problems, whether they originate in the IP
-layer, the optical layer, or across both.  This reactive approach is
-essential for minimizing downtime and maintaining the quality of
-service expected by network users.
+Agent Event Notifications (ICON Observability): 
+* The agent exports reasoning traces, tool-call logs, and baseline drift metrics to the Observability Collector.
 
-In single-layer troubleshooting, the focus is on isolating and
-resolving issues within a specific layer of the network.  Multi-layer
-troubleshooting, on the other hand, requires a more integrated
-approach, as it involves identifying and resolving issues that span
-across multiple layers of the network.  This could include problems
-where an issue in the optical layer affects the IP layer.
+Failure Evaluation & Attribution: 
+* The Failure Detector and Attribution Engine identify false positives or misclassifications and generate updates to the cause-and-failure mapping table.
 
-In active assurance, network faults have already occurred.  These
-faults may include impairments such as optical fiber
-cuts, IP packet drops, IP link latency issues, or Threshold Crossing
-Alarms (TCA), among others.
+ICON Control & Intervention:
+  - Control: Pushes updated cause-and-failure mapping tables and sensitivity bounds to improve the agent incrementally.
+  - Intervention: Intercepts high-impact remediations or baseline drift at the MCP Server/Gateway, halting execution or switching back to static thresholds.
 
-As illustrated in Figure 3, active assurance assumes that a fault
-occurs in the IP/Optical network (Step A) and is subsequently
-detected automatically by higher-layer controllers (Step B). These
-controllers may employ detection methods that include monitoring
-alarms, analyzing performance telemetry data, or processing customer
-reports indicating service disruptions. To initiate troubleshooting,
-the detection logic launches the AIOps-Assistant, which serves as the
-front-end interface for AINetOps (Step C).  The assistant then utilizes
-the backend assurance and troubleshooting mechanisms, leveraging a
-Gen-AI multi-agent framework.  In Step D, a dynamic workflow is executed
-to diagnose the issue and identify potential root causes.  Optionally,
-at Step E, the Gen-AI dynamic workflow can recommend remedial actions
-to resolve the issue and implement these actions in a closed-loop fashion,
-ensuring automated network recovery. In Step F, higher-layer controllers
-as Agent Fabric Gateway Collect log, trace, metric information and report
-them to the Observabiltiy process to establish Agent behavior visibility.
-In step G, these information will be further fed into evaluation process
-to identify operational anomalies or performance drifts. In Step H,
-these operational anomalies and performance drifts will be captured
-by AI Guardrail Assistant, so that human operator can use captured information
-and AI Guardrial Assitant to check and validate user input,tools invocation,
-agent output, interrupt, and rollover from unanticipated behaviors.
+Human-on-the-Loop Escalation: 
+
+* Queues high-impact remediation actions for manual operator approval via the external management console before execution.
 
 ~~~~
-+------------+   +-------------------+
-|    AIOps   |(C)|  Domain Specific  | (I)|------------+
-| Assistant  +--->  Network Agent    <----|AI Guardrail|
-+--^---------+   |    (D)            |    | Assistant  |
-   |             +---------------^---+    +---^--------+
-   |                    |        |            |(H)
-   |                    |        |      +-----+------+
-   |                    |        |      | Evaluation |
-   |                    |(E)     |      | Process    |
-   | (B)                |        |      +-----^------+
-   |                    |        |            |(G)
-   |            +-------v-------+|            |
-   |            |   P-PNC(s),   || (F)  +-----+--------+
-   +------------+   O-PNC(s),   |+----->|Observability |
-                |   MDSC        |       |   Process    |
-                +-------^-------+       +--------------+
-                        |(A)
-                        |
-              +---------+------------+
-              |                      |
-              | IP/Optical Network   |
-              |                      |
-              +----------------------+
-
-Legend:
-(A) A fault happened in the network (e.g., Fiber cut, IP packet drop,
-    TCA crossing etc.)
-(B) The higher layer Controller notifies Operator
-(C) To start troubleshooting, AIOps-Assistant starts automatically
-(D) Start troubleshooting using Gen-AI multi-agent dynamic workflow
-(E) Optional remedial actions
-(F) Telemetry for agent behavior visibility
-(G) Evaluate operational anomalies or performance drifts
-(H) The Agent management plane notifies Human Operator
-(I) The human Operator uses AI guardrail Assistant to intervene or
-     control Network Agent.
+    +------------------------------+           +---------+
+    |                  +--------+  |           | Human   |
+    |                  | Agent  |  |           |Operators|
+    |                  |Failure |  |           +----^----+
+    | +-------------+  +--------+  |                |
+    | |Observability|              |                |
+    | | Collector   |              |        +-------|---------+
+    | +------^------+ +----------+ |        |  AI Guardrail   |
+    |        |        |  Agent   | |        |   Assistant     |
+    |        |        |Attribute | |        | +-------------+ |
+    |        |        |  Engine  | |        | |ICON Control | |
+    |        |        +----------+ |        | +-------------+ |
+    +----------------------+-------+        | |    ICON     | |
+             |Agent Event  | Optimization   | |Intervention | |
+             |Notification +----------------> +-------------+ |
+             |(Trace,Drift)                 +--------+--------+
+             |                            Control&Intervention
+  +----------|---------------------------------------V---------+
+  |          |     +--------------------------------+          |
+  |          |     | Network Domain Agent           |          |
+  |          |     |(e.g.,Fault Agent, Optimization |          |
+  |          |     | Agent, Change Agent, TE Agent) |          |
+  |          |     +--------------------------------+          |
+  |          |                                                 |
+  |          |                                                 |
+  |          |     +-------------------------------+           |
+  |          |     |                               |           |
+  |          |     |      Agent Gateway            |           |
+  |          +---+-+ (Agent Enforcement Plane)     |           |
+  |                |                               |           |
+  |                +-------------------------------+           |
+  |                                                            |
+  |+----------------------+              +-----------------+   |
+  || Data Collection +ayer|              | Response Layer  |   |
+  |+-----------------^----+              +---+-------------+   |
+  +------------------|-----------------------|-----------------+
+                  Network Telemetry          |Remediation
+                 +---+-----------------------V-+(NETCONF, BGP,
+                 |      Network Devices        | PCEP,etc)
+                 | (Routers,Switches,Endpoints)|
+                 +-----------------------------+
 ~~~~
-{: #assurance-guardrail title=" Multi-layer Active Assurance Using Network Agent and AI Guardrail" artwork-align="center"}
-
-##   Network Anomaly Detection with AI Guardrail Support
-
-Network anomaly detection is a critical component of modern network
-security and management, aimed at identifying deviations from normal
-network behavior that may indicate potential threats or operational
-issues.  With the increasing complexity of networks and the growing
-sophistication of cyber threats, traditional rule-based detection
-methods are often insufficient.  The integration of machine learning techniques
-into network anomaly detection system offers a more
-dynamic and adaptive approach to detecting anomalies in real-time.
-The lifecycle of a network anomaly can be articulated in three
-stages, structured as a loop: Detection, Validation, Refinement.
-The Network Anomaly Detection stage is performed by the network anomaly
-detection Agent while Network Anomaly Validation and refinement is performed by Agent
-Observability module and AI Guardrail Assistant. The Network Anomaly
-Detection stage is about the continuous monitoring of the network
-through Network Telemetry {{?RFC9232}} and the identification of Symptoms.
-The key objective for the validation and refinement stage is clearly to decide if
-the detected Symptoms are signaling a real problem (a.k.a. requires
-action) or if they are to be treated as false positives (a.k.a.
-suppressing the alarm),perform detailed postmortem analysis of Problems
-with the objective to identify useful adjustments to the prevention and detection
-mechanisms.
-
-After the adjustments are generated, it will be sent to AI Guardrail
-Assistant and the AI Guardrail  Assistant apply adjustments to the Network
-Anomaly Detection Agent, the cycle starts again. Alternatively,  Any
-remediation action flagged as "high-impact" by the Network Anomaly Detection
-Agent is put into a correction queue and escalated to AI Guardrail Assistant,
-requiring manual administrative approval via an external management console
-before execution. If consecutive-point monitoring in the Agent Observability
-Module flags that the AI baseline has drifted or been poisoned by bad telemetry,
-the AI guardrail can switch the network back to traditional, static
-threshold-based detection.
-
-~~~~
-+----------------------------+
-|     Agent Observability    |(D)Optimization
-|+----------+   +----------+ |
-||  Network |   | Network  | |       +------------+
-||  Anomaly +---> Anomaly  |<+------->AI Guardrail|
-||Validation|   |Refinement| |       | Assistant  |
-|+-----^----+   +----------+ |       +----^-------+
-+------+---------------------+            |
-       |                                (E)Invention&
-       |(C)Evaluation                     |  Control
-       |  &Refinement    +----------------V--+
-       +-----------------+                   |
-                         |  Network Anomaly (B)Network Policy
-           +-----------> |  Detection Agent  |-----------+
-           | A)Network   |                   |           |
-           | Telemetry   +-------------------+           |
-           |                                             |
-+----------+---------------------------------------------+--------+
-| +--------|----------+       MCP Server      +----------|------+ |
-| |                   |                       |                 | |
-| |  Data Collection  |                       |    Response     | |
-| |      Layer        |<------|       |-------|      Layer      | |
-| |                   |       |       |       |                 | |
-| +-------------------+       |       |       +-----------------+ |
-+-----------------------------+-------+---------------------------+
-            Southbound API    |       | Southbound API
- (NETCONF, IPFIX,BGP-LS, etc) |       v (NETCONF, PCEP, BGP, etc)
-                      +-------------------+
-                      |  Network Devices  |
-                      | (Routers, Switches|
-                      | Endpoints, etc.)  |
-                      +-------------------+
-
-Legend:
-(A) Network Telemetry Information Collection
-(B) Resolve the problem with the Network Policy
-(C) Evaluate the network anomalies and identify useful adjustments
-(D) Generate adjustments to the Network Anomaly Detection Agent
-(E) AI Guardrail Assistant optimizes the Detection Agent based on
-    Adjustment policy or Detection Agent requests Human-in-the-Loop
-    Escalation from AI Guardrail Assistant
-
-~~~~
-{: #fault-guardrail title="Network anomaly detection optimization using AI Guardrail" artwork-align="center"}
+{: #assurance-guardrail title="Agent Failure Detection and Incremental Improvement with AI Guardrail Support" artwork-align="center"}
 
 
 ## Agentic AI-Driven Resilience Testing using AI Guardrail
