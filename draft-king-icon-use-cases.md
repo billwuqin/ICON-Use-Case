@@ -92,13 +92,13 @@ This document aligns with the ICON initiative {{ICON}}
 To maintain a focused scope, several adjacent problem areas are explicitly excluded from ICON and are instead addressed by related efforts:
 
 * Agent Discovery, Trust, and Authorization: Covered by the DAWN WG activity.
- 
+
 * Agent-to-Agent Communication: Covered by the AGENTPROTO WG activity.
 
 * Agent Use of Delegation and Interaction Traceability: Covered by the AUDIT BOF activity
 
 * Agent-to-Agent and Agent to Controller communication for Intent based management: Covered by the AINETOPS activity
-  
+ 
 ## Scope
 
 This document describes use cases and identifies associated
