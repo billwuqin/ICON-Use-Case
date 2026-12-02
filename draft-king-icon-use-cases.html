@@ -1519,25 +1519,25 @@ at three distinct operational levels to enforce policy and ensure :<a href="#sec
     +----------------------+-------+        | |    ICON     | |
              |Agent Event  | Optimization   | |Intervention | |
              |Notification +----------------&gt; +-------------+ |
-             |(Trace,Drift)                 +--------+--------+
+             |(Trace,Drift)                 +---------+-------+
              |                            Control&amp;Intervention
-  +----------|---------------------------------------V---------+
-  |          |     +--------------------------------+          |
-  |          |     | Network Domain Agent           |          |
-  |          |     |(e.g.,Fault Agent, Optimization |          |
-  |          |     | Agent, Change Agent, TE Agent) |          |
-  |          |     +--------------------------------+          |
-  |          |                                                 |
-  |          |                                                 |
-  |          |     +-------------------------------+           |
-  |          |     |                               |           |
-  |          |     |      Agent Gateway            |           |
-  |          +---+-+ (Agent Enforcement Plane)     |           |
+  +----------|----------------------------------------|--------+
+  |          |     +--------------------------------+ |        |
+  |          |     | Network Domain Agent           | |        |
+  |          |     |(e.g.,Fault Agent, Optimization | |        |
+  |          |     | Agent, Change Agent, TE Agent) | |        |
+  |          |     +--------------------------------+ |        |
+  |          |                                        |        |
+  |          |                                        |        |
+  |          |     +-------------------------------+  |        |
+  |          |     |                               |  |        |
+  |          |     |      Agent Gateway            |  |        |
+  |          +-----+ (Agent Enforcement Plane)     +--+        |
   |                |                               |           |
   |                +-------------------------------+           |
   |                                                            |
   |+----------------------+              +-----------------+   |
-  || Data Collection +ayer|              | Response Layer  |   |
+  || Data Collection Layer|              | Response Layer  |   |
   |+-----------------^----+              +---+-------------+   |
   +------------------|-----------------------|-----------------+
                   Network Telemetry          |Remediation
