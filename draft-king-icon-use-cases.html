@@ -1178,13 +1178,13 @@ provided to multi-Agent interaction scenarios.<a href="#section-abstract-1" clas
             <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-icon-use-cases" class="internal xref">ICON Use-cases</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1">
-                <p id="section-toc.1-1.3.2.1.1"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-network-active-assurance-wi" class="internal xref">Network Active Assurance with Network AI Agent and AI Guardrail Support</a></p>
+                <p id="section-toc.1-1.3.2.1.1"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-ai-driven-policy-enforcemen" class="internal xref">AI-Driven Policy Enforcement and Compliance Evaluation using AI Guardrail</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2">
-                <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-network-anomaly-detection-w" class="internal xref">Network Anomaly Detection with AI Guardrail Support</a></p>
+                <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-agent-failure-detection-and" class="internal xref">Agent Failure Detection and Incremental Improvement with AI Guardrail Support</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.3">
-                <p id="section-toc.1-1.3.2.3.1"><a href="#section-3.3" class="auto internal xref">3.3</a>.  <a href="#name-ai-driven-policy-enforcemen" class="internal xref">AI-Driven Policy Enforcement and Compliance Auditing using AI Guardrail</a></p>
+                <p id="section-toc.1-1.3.2.3.1"><a href="#section-3.3" class="auto internal xref">3.3</a>.  <a href="#name-network-anomaly-detection-w" class="internal xref">Network Anomaly Detection with AI Guardrail Support</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.4">
                 <p id="section-toc.1-1.3.2.4.1"><a href="#section-3.4" class="auto internal xref">3.4</a>.  <a href="#name-agentic-ai-driven-resilienc" class="internal xref">Agentic AI-Driven Resilience Testing using AI Guardrail</a></p>
@@ -1380,12 +1380,111 @@ of its implications and requirements.<a href="#section-3-3" class="pilcrow">¶</
                                use cases.<a href="#section-3-4.6.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<div id="network-active-assurance-with-network-ai-agent-and-ai-guardrail-support">
+<div id="ai-driven-policy-enforcement-and-compliance-evaluation-using-ai-guardrail">
 <section id="section-3.1">
-        <h3 id="name-network-active-assurance-wi">
-<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-network-active-assurance-wi" class="section-name selfRef">Network Active Assurance with Network AI Agent and AI Guardrail Support</a>
+        <h3 id="name-ai-driven-policy-enforcemen">
+<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-ai-driven-policy-enforcemen" class="section-name selfRef">AI-Driven Policy Enforcement and Compliance Evaluation using AI Guardrail</a>
         </h3>
-<p id="section-3.1-1">Network active and reactive assurance, both at the single- layer (IP
+<p id="section-3.1-1">This use case leverages Network Change AI Agent to automate the enforcement of network policies and
+auditing of compliance with regulatory standards,ethical, and organizational boundaries and internal
+guidelines. By continuously monitoring network Change AI Agent Behavior, AI Guardrail ensures that policies
+are consistently applied and compliance requirements are met. This use case addresses both single-layer
+(e.g., IP) and multi-layer (e.g., IP over optical) scenarios, as well as cross-domain environments.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.1-2">The AI Guardrail system analyzes real-time telemetry (e.g., trace, logs, metrics, audit information),
+historical data, and external inputs (e.g., regulatory updates, threat intelligence) to enforce
+policies and audit compliance. For example, AI Guardrail can detect unauthorized changes to firewall
+rules, enforce encryption standards for sensitive data, or ensure that network configurations align with
+policy/compliance requirements such as GDPR requirements. If violations are detected, AI Guardrail can
+automatically remediate issues or alert operators for manual intervention. AI Guardrails generally operate
+at three distinct operational levels to enforce policy and ensure :<a href="#section-3.1-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.1-3.1">
+            <p id="section-3.1-3.1.1">Input Guardrails (Prompt Shielding)<a href="#section-3.1-3.1.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.1-3.1.2.1">
+                <p id="section-3.1-3.1.2.1.1">Goal: Detect and block malicious user behavior from the intent request before it reaches the network AI Agent.<a href="#section-3.1-3.1.2.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-3.1-3.1.2.2">
+                <p id="section-3.1-3.1.2.2.1">Key Enforcements: Preventing prompt injections, filtering out Personally Identifiable Information (PII),
+                  blocking hate speech, and stopping jailbreak attempts.<a href="#section-3.1-3.1.2.2.1" class="pilcrow">¶</a></p>
+</li>
+            </ul>
+</li>
+          <li class="normal" id="section-3.1-3.2">
+            <p id="section-3.1-3.2.1">Output Guardrails (Response Validation)<a href="#section-3.1-3.2.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.1-3.2.2.1">
+                <p id="section-3.1-3.2.2.1.1">Goal: Verify that the generated configurations or policy is accurate, compliant, and safe for the end-user.<a href="#section-3.1-3.2.2.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-3.1-3.2.2.2">
+                <p id="section-3.1-3.2.2.2.1">Key Enforcements: Preventing hallucinations (fact-checking against internal knowledge bases), blocking
+                  toxic or biased outputs, and ensuring intellectual property (IP) compliance.<a href="#section-3.1-3.2.2.2.1" class="pilcrow">¶</a></p>
+</li>
+            </ul>
+</li>
+          <li class="normal" id="section-3.1-3.3">
+            <p id="section-3.1-3.3.1">Continuous Auditing (Logging &amp; Analytics)<a href="#section-3.1-3.3.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.1-3.3.2.1">
+                <p id="section-3.1-3.3.2.1.1">Goal: Provide a transparent audit trail for compliance officers and regulators.<a href="#section-3.1-3.3.2.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-3.1-3.3.2.2">
+                <p id="section-3.1-3.3.2.2.1">Key Enforcements: Maintaining detailed logs of inputs, safety violations, system interventions, and
+                  Agent Behavior drift over time.<a href="#section-3.1-3.3.2.2.1" class="pilcrow">¶</a></p>
+</li>
+            </ul>
+</li>
+        </ul>
+<div class="alignLeft art-text artwork" id="section-3.1-4">
+<pre>
+  +---------------------+
+  |  External&amp;Internal  |          +-----------------+
+  |  Policy/Knowledge   |          |                 |
+  |   (GDPR, Threat     |          |   AI Guardrail  |
+  |       Model)        |          |    Assistant    |
+  +--------+------------+          |                 |
+           |              Evaluation                 |
+  +--------V------------+  Report  |  +------------+ |
+  |  Agent Evalation    |----------&gt;  |ICON Control| |
+  |     Process         |          |  +------------+ |
+  |  (Compliance&amp;       |          |  +------------+ |
+  |   Drift)            |          |  |   ICON     | |
+  +--------+------------+          |  |Intervention| |
+           |                       |  +------------+ |
+  +--------+------------+          |                 |
+  | ICON Observability  |          |                 |
+  |     Process         |          +-----------------+
+  |(Continuous Logging) |                |Automaated or
+  +--------+------------+                |Human Triggered
+           |                             |Control&amp;Intervention
+ +---------|-----------------------------V---------------------+
+ |         |       Agent Enforcement Plane                     |
+ |         |                                                   |
+ | +-------+-------+   +------------+       +----------------+ |
+ | |Input Guardrail|   |  Domain    |       |Output Guardrail| |
+ | |(Prompt Shield,|   |  Specific  |       |(Config&amp;Scope   | |
+ | | PII, Authz)   |   |  Network   |       | Validation PEP | |
+ | +---------------+   |Change Agent|       +-----|----------+ |
+ |                     +------------+             |            |
+ +------------------------------------------------|------------+
+                                    +-------------V---------+
+                                    |     Packet/Optical    |
+                                    |      Controller       |
+                                    +-----------------------+
+                                              |
+                                    +---------V------------+
+                                    |  IP/Optical Network  |
+                                    +----------------------+
+</pre><a href="#section-3.1-4" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="agent-failure-detection-and-incremental-improvement-with-ai-guardrail-support">
+<section id="section-3.2">
+        <h3 id="name-agent-failure-detection-and">
+<a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-agent-failure-detection-and" class="section-name selfRef">Agent Failure Detection and Incremental Improvement with AI Guardrail Support</a>
+        </h3>
+<p id="section-3.2-1">Network active and reactive assurance, both at the single- layer (IP
 or Optical) and multi-layer (IP over Optical), are critical
 components in maintaining the health and stability of modern IP,
 Optical, and IPoDWDM networks.  This process involves the
@@ -1395,18 +1494,18 @@ By employing AINetOps techniques, network engineers can quickly
 pinpoint the root cause of problems, whether they originate in the IP
 layer, the optical layer, or across both.  This reactive approach is
 essential for minimizing downtime and maintaining the quality of
-service expected by network users.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
-<p id="section-3.1-2">In single-layer troubleshooting, the focus is on isolating and
+service expected by network users.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2-2">In single-layer troubleshooting, the focus is on isolating and
 resolving issues within a specific layer of the network.  Multi-layer
 troubleshooting, on the other hand, requires a more integrated
 approach, as it involves identifying and resolving issues that span
 across multiple layers of the network.  This could include problems
-where an issue in the optical layer affects the IP layer.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
-<p id="section-3.1-3">In active assurance, network faults have already occurred.  These
+where an issue in the optical layer affects the IP layer.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
+<p id="section-3.2-3">In active assurance, network faults have already occurred.  These
 faults may include impairments such as optical fiber
 cuts, IP packet drops, IP link latency issues, or Threshold Crossing
-Alarms (TCA), among others.<a href="#section-3.1-3" class="pilcrow">¶</a></p>
-<p id="section-3.1-4">As illustrated in Figure 3, active assurance assumes that a fault
+Alarms (TCA), among others.<a href="#section-3.2-3" class="pilcrow">¶</a></p>
+<p id="section-3.2-4">As illustrated in Figure 3, active assurance assumes that a fault
 occurs in the IP/Optical network (Step A) and is subsequently
 detected automatically by higher-layer controllers (Step B). These
 controllers may employ detection methods that include monitoring
@@ -1427,10 +1526,10 @@ to identify operational anomalies or performance drifts. In Step H,
 these operational anomalies and performance drifts will be captured
 by AI Guardrail Assistant, so that human operator can use captured information
 and AI Guardrial Assitant to check and validate user input,tools invocation,
-agent output, interrupt, and rollover from unanticipated behaviors.<a href="#section-3.1-4" class="pilcrow">¶</a></p>
+agent output, interrupt, and rollover from unanticipated behaviors.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
 <span id="name-multi-layer-active-assuranc"></span><div id="assurance-guardrail">
 <figure id="figure-1">
-          <div class="alignCenter art-text artwork" id="section-3.1-5.1">
+          <div class="alignCenter art-text artwork" id="section-3.2-5.1">
 <pre>
 +------------+   +-------------------+
 |    AIOps   |(C)|  Domain Specific  | (I)|------------+
@@ -1477,11 +1576,11 @@ Legend:
 </section>
 </div>
 <div id="network-anomaly-detection-with-ai-guardrail-support">
-<section id="section-3.2">
+<section id="section-3.3">
         <h3 id="name-network-anomaly-detection-w">
-<a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-network-anomaly-detection-w" class="section-name selfRef">Network Anomaly Detection with AI Guardrail Support</a>
+<a href="#section-3.3" class="section-number selfRef">3.3. </a><a href="#name-network-anomaly-detection-w" class="section-name selfRef">Network Anomaly Detection with AI Guardrail Support</a>
         </h3>
-<p id="section-3.2-1">Network anomaly detection is a critical component of modern network
+<p id="section-3.3-1">Network anomaly detection is a critical component of modern network
 security and management, aimed at identifying deviations from normal
 network behavior that may indicate potential threats or operational
 issues.  With the increasing complexity of networks and the growing
@@ -1501,8 +1600,8 @@ the detected Symptoms are signaling a real problem (a.k.a. requires
 action) or if they are to be treated as false positives (a.k.a.
 suppressing the alarm),perform detailed postmortem analysis of Problems
 with the objective to identify useful adjustments to the prevention and detection
-mechanisms.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
-<p id="section-3.2-2">After the adjustments are generated, it will be sent to AI Guardrail
+mechanisms.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
+<p id="section-3.3-2">After the adjustments are generated, it will be sent to AI Guardrail
 Assistant and the AI Guardrail  Assistant apply adjustments to the Network
 Anomaly Detection Agent, the cycle starts again. Alternatively,  Any
 remediation action flagged as "high-impact" by the Network Anomaly Detection
@@ -1511,10 +1610,10 @@ requiring manual administrative approval via an external management console
 before execution. If consecutive-point monitoring in the Agent Observability
 Module flags that the AI baseline has drifted or been poisoned by bad telemetry,
 the AI guardrail can switch the network back to traditional, static
-threshold-based detection.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
+threshold-based detection.<a href="#section-3.3-2" class="pilcrow">¶</a></p>
 <span id="name-network-anomaly-detection-o"></span><div id="fault-guardrail">
 <figure id="figure-2">
-          <div class="alignCenter art-text artwork" id="section-3.2-3.1">
+          <div class="alignCenter art-text artwork" id="section-3.3-3.1">
 <pre>
 +----------------------------+
 |     Agent Observability    |(D)Optimization
@@ -1566,106 +1665,6 @@ Legend:
 </div>
 </section>
 </div>
-<div id="ai-driven-policy-enforcement-and-compliance-auditing-using-ai-guardrail">
-<section id="section-3.3">
-        <h3 id="name-ai-driven-policy-enforcemen">
-<a href="#section-3.3" class="section-number selfRef">3.3. </a><a href="#name-ai-driven-policy-enforcemen" class="section-name selfRef">AI-Driven Policy Enforcement and Compliance Auditing using AI Guardrail</a>
-        </h3>
-<p id="section-3.3-1">This use case leverages Network Change AI Agent to automate the enforcement of network policies and
-auditing of compliance with regulatory standards,ethical, and organizational boundaries and internal
-guidelines. By continuously monitoring network Change AI Agent Behavior, AI Guardrail ensures that policies
-are consistently applied and compliance requirements are met. This use case addresses both single-layer
-(e.g., IP) and multi-layer (e.g., IP over optical) scenarios, as well as cross-domain environments.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
-<p id="section-3.3-2">The AI Guardrail system analyzes real-time telemetry (e.g., trace, logs, metrics, audit information),
-historical data, and external inputs (e.g., regulatory updates, threat intelligence) to enforce
-policies and audit compliance. For example, AI Guardrail can detect unauthorized changes to firewall
-rules, enforce encryption standards for sensitive data, or ensure that network configurations align with
-policy/compliance requirements such as GDPR requirements. If violations are detected, AI Guardrail can
-automatically remediate issues or alert operators for manual intervention. AI Guardrails generally operate
-at three distinct operational levels to enforce policy and ensure :<a href="#section-3.3-2" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.3-3.1">
-            <p id="section-3.3-3.1.1">Input Guardrails (Prompt Shielding)<a href="#section-3.3-3.1.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.3-3.1.2.1">
-                <p id="section-3.3-3.1.2.1.1">Goal: Detect and block malicious user behavior from the intent request before it reaches the network AI Agent.<a href="#section-3.3-3.1.2.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-3.3-3.1.2.2">
-                <p id="section-3.3-3.1.2.2.1">Key Enforcements: Preventing prompt injections, filtering out Personally Identifiable Information (PII),
-                  blocking hate speech, and stopping jailbreak attempts.<a href="#section-3.3-3.1.2.2.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
-</li>
-          <li class="normal" id="section-3.3-3.2">
-            <p id="section-3.3-3.2.1">Output Guardrails (Response Validation)<a href="#section-3.3-3.2.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.3-3.2.2.1">
-                <p id="section-3.3-3.2.2.1.1">Goal: Verify that the generated configurations or policy is accurate, compliant, and safe for the end-user.<a href="#section-3.3-3.2.2.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-3.3-3.2.2.2">
-                <p id="section-3.3-3.2.2.2.1">Key Enforcements: Preventing hallucinations (fact-checking against internal knowledge bases), blocking
-                  toxic or biased outputs, and ensuring intellectual property (IP) compliance.<a href="#section-3.3-3.2.2.2.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
-</li>
-          <li class="normal" id="section-3.3-3.3">
-            <p id="section-3.3-3.3.1">Continuous Auditing (Logging &amp; Analytics)<a href="#section-3.3-3.3.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.3-3.3.2.1">
-                <p id="section-3.3-3.3.2.1.1">Goal: Provide a transparent audit trail for compliance officers and regulators.<a href="#section-3.3-3.3.2.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-3.3-3.3.2.2">
-                <p id="section-3.3-3.3.2.2.1">Key Enforcements: Maintaining detailed logs of inputs, safety violations, system interventions, and
-                  Agent Behavior drift over time.<a href="#section-3.3-3.3.2.2.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
-</li>
-        </ul>
-<span id="name-ai-driven-policy-enforcement"></span><div id="audit-guardrail">
-<figure id="figure-3">
-          <div class="alignCenter art-text artwork" id="section-3.3-4.1">
-<pre>
-         +-----------+       +-------------+
-         | Evaluation+-------&gt; AI Guardrail|
-         | Process   |       |  Assistant  |
-         +-----------+       +-------------+
-
-               ^                |
-           (B) |                | (C)
-               |                v
-     +------------------------------------+
-     |     Domain Specific Network        |
-     |            Change Agent            |
-     |    (Policy Enforcement&amp;Compliance) |
-     +----------------^-------------------+
-                   (A)|
-  +-------------------v---------------------+
-  |  packet controller (P-PNC),             |
-  |  optical controller (O-PNC),            |
-  |  and/or higher layer controllers (MDSC) |
-  +-----------------------------------------+
-                      ^
-                 (A)  |
-                      v
-        +-----------------------------+
-        |                             |
-        |       IP/Optical Network    |
-        |                             |
-        +-----------------------------+
-
-   Legend:
-   (A) Policy enforcement commands (e.g., block traffic, adjust QoS)
-   (B) Agent Observability Information Feedback
-   (C) Compliance reports and alerts
-
-</pre>
-</div>
-<figcaption><a href="#figure-3" class="selfRef">Figure 3</a>:
-<a href="#name-ai-driven-policy-enforcement" class="selfRef">AI-Driven Policy Enforcement and Compliance Auditing using AI Guardrail</a>
-          </figcaption></figure>
-</div>
-</section>
-</div>
 <div id="agentic-ai-driven-resilience-testing-using-ai-guardrail">
 <section id="section-3.4">
         <h3 id="name-agentic-ai-driven-resilienc">
@@ -1693,7 +1692,7 @@ policies) and retests. And then Network Agent Behavior related to Tools Excution
 can be collected and report to the AI Guardrail. The AI Guardrail can use Evaluate process
 to Evaluate how well the Fault management Network Agent are run to support Network resilience test.<a href="#section-3.4-2" class="pilcrow">¶</a></p>
 <span id="name-agentic-ai-driven-resilience"></span><div id="resilience-guardrail">
-<figure id="figure-4">
+<figure id="figure-3">
           <div class="alignCenter art-text artwork" id="section-3.4-3.1">
 <pre>
             +--------------------------------------+
@@ -1734,7 +1733,7 @@ Legend
 
 </pre>
 </div>
-<figcaption><a href="#figure-4" class="selfRef">Figure 4</a>:
+<figcaption><a href="#figure-3" class="selfRef">Figure 3</a>:
 <a href="#name-agentic-ai-driven-resilience" class="selfRef">Agentic AI-Driven Resilience Testing using AI Guardrail</a>
           </figcaption></figure>
 </div>
