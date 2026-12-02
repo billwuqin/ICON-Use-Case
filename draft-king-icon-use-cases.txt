@@ -59,8 +59,7 @@ Copyright Notice
 Table of Contents
 
    1.  Introduction
-     1.1.  Background
-     1.2.  Scope
+     1.1.  Scope
    2.  Conventions and Definitions
    3.  ICON Use-cases
      3.1.  Network Active Assurance with Network AI Agent and AI
@@ -69,33 +68,109 @@ Table of Contents
      3.3.  AI-Driven Policy Enforcement and Compliance Auditing using
            AI Guardrail
      3.4.  Agentic AI-Driven Resilience Testing using AI Guardrail
-   4.  Agent Observability, Intervention, and Control
-   5.  Security Considerations
-   6.  References
-     6.1.  Normative References
-     6.2.  Informative References
+   4.  Security Considerations
+   5.  References
+     5.1.  Normative References
+     5.2.  Informative References
    Appendix A.  IANA Considerations
    Acknowledgments
    Authors' Addresses
 
 1.  Introduction
 
-   AAA
+   Because AI-native operations may be non-deterministic, network
+   management agents can misbehave or deviate from expected behavior.
+   Static AI guardrails, operating at the input/output or pre-action
+   filter level, are insufficient for the full operational lifecycle:
+   they often cannot detect, interrupt, or recover from unanticipated
+   behaviors occurring at machine speed.
 
-1.1.  Background
+   This document therefore addresses the continuous observability of
+   network management agent behavior, the ability of human operators to
+   intervene when an agent goes wrong (e.g., task suspension, rollback
+   to a last known safe state, or termination), and the control of what
+   an agent is permitted to do before and during action execution.  The
+   ICON effort [ICON] is exploring the use cases, requirements, and
+   solutions in this space; the key challenges identified include:
 
-   Efficient and coordinated use of resources is paramount for
-   maintaining optimal performance and reliability of many network
-   environments.  The applicability of Artificial Intelligence is well-
-   established, and the use cases are outlined in this document.
+   *  Limited transparency in agent planning and decision-making.
 
-1.2.  Scope
+   *  Difficulty attributing accountability to a specific agent entity
+      or human.
+
+   *  Lack of a standardized way to benchmark network management agents.
+
+   *  Lack of human oversight of long-running autonomous workflows.
+
+   *  Lack of rollback and termination commands, and of a bidirectional
+      interaction channel between the human operator and the network
+      management agent.
+
+   The following aspects apply across the use cases identified above:
+
+   *  Architecture
+
+      Observability, evaluation, intervention, and control components
+      attach to the agents introduced in the use cases above (e.g., the
+      AIOps-Assistant front-end and the Gen-AI multi-agent dynamic
+      workflows).  Agent behavior is captured as trajectory records:
+      structured traces of the reasoning sequence, actions, and
+      observations an agent follows to reach its conclusion.  A human
+      oversight channel allows operators to monitor these records,
+      inject policy, and take corrective action.
+
+   *  Interfaces and APIs
+
+      Two interoperability interfaces are identified: a telemetry
+      interface carrying the traces, logs, and metrics that characterize
+      agent behavior and operational state, and a human-agent
+      interaction interface through which operators intervene in and
+      control agent operation.
+
+   *  Protocols
+
+      Telemetry protocol extensions are needed for agent behavior
+      observability.  Where possible, solutions should be built in a
+      modular way using existing IETF protocols (e.g., NETCONF [RFC6241]
+      or RESTCONF [RFC8040] for provisioning intervention and control
+      policies), with protocol choices made only after the functional
+      requirements have been agreed.  Coordination with the
+      OpenTelemetry community is also anticipated.
+
+   *  Data Models
+
+      A common schema and information model for agent observability is a
+      key gap: trace, log, and metric structures for agent behavior,
+      trajectory records supporting auditability and accountability, and
+      policy elements for intervention and for control.  Such models
+      would complement the AI agent audit log and governance parameters
+      proposed in [I-D.smith-opsawg-ai-network-governance].
+
+   *  Processes and Procedures
+
+      Human operators retain authority for monitoring, policy injection,
+      emergency interruption, and corrective actions, consistent with
+      the human-in-the-loop framework of [I-D.irtf-nmrg-llm-nm].
+      Evaluation processes use trajectory records to assess how an agent
+      solved a problem and whether it operated within its permitted
+      boundaries.
+
+   *  Alignment with IETF
+
+      This work aligns with the ICON effort [ICON], discussed at an IETF
+      126 side meeting, and with the AINETOPS mailing list activity
+      described in Section 1.2.  Agent discovery, trust and
+      authorization, and agent-to-agent communication are explicitly out
+      of scope of ICON; those aspects are addressed by the DAWN and
+      AGENTPROTO activities discussed in Section 5.13.
+
+1.1.  Scope
 
    This document describes use cases and identifies associated
    requirements.  It is intended to scope, ground, and prioritize
-   subsequent normative work, such as YANG data models, protocol
-   extensions, and operational guidance, rather than to serve as a
-   standalone endpoint.
+   subsequent normative work, such as Data models, protocol extensions,
+   and operational guidance, rather than to serve as a standalone
+   endpoint.
 
    The specification of AI and ML algorithms, AI model architectures,
    and training methodologies is out of scope for this document.  The
@@ -268,7 +343,7 @@ Table of Contents
    identification of Symptoms.  The key objective for the validation and
    refinement stage is clearly to decide if the detected Symptoms are
    signaling a real problem (a.k.a. requires action) or if they are to
-   be treated as false positives (a.k.a.  suppressing the alarm),perform
+   be treated as false positives (a.k.a. suppressing the alarm),perform
    detailed postmortem analysis of Problems with the objective to
    identify useful adjustments to the prevention and detection
    mechanisms.
@@ -482,108 +557,13 @@ Legend
 
   Figure 4: Agentic AI-Driven Resilience Testing using AI Guardrail
 
-4.  Agent Observability, Intervention, and Control
-
-   The considerations in this section are cross-cutting: they apply to
-   several of the operational benefits and use cases described in this
-   document rather than constituting a single use case.  In particular,
-   closed-loop automation (Section 5.9), the Gen-AI multi-agent dynamic
-   workflows of Section 6.1 and Section 6.2, the multi-agent
-   architectures of Section 6.15, and the agentic networks described in
-   Section 6.16.3 all rely on increasing levels of agent autonomy.
-   Because AI-native operations may be non-deterministic, network
-   management agents can misbehave or deviate from expected behavior.
-   Static AI guardrails, operating at the input/output or pre-action
-   filter level, are insufficient for the full operational lifecycle:
-   they often cannot detect, interrupt, or recover from unanticipated
-   behaviors occurring at machine speed.
-
-   This section therefore addresses the continuous observability of
-   network management agent behavior, the ability of human operators to
-   intervene when an agent goes wrong (e.g., task suspension, rollback
-   to a last known safe state, or termination), and the control of what
-   an agent is permitted to do before and during action execution.  The
-   ICON effort [ICON] is exploring the use cases, requirements, and
-   solutions in this space; the key challenges identified include:
-
-   *  Limited transparency in agent planning and decision-making.
-
-   *  Difficulty attributing accountability to a specific agent entity
-      or human.
-
-   *  Lack of a standardized way to benchmark network management agents.
-
-   *  Lack of human oversight of long-running autonomous workflows.
-
-   *  Lack of rollback and termination commands, and of a bidirectional
-      interaction channel between the human operator and the network
-      management agent.
-
-   The following aspects apply across the use cases identified above:
-
-   *  Architecture
-
-      Observability, evaluation, intervention, and control components
-      attach to the agents introduced in the use cases above (e.g., the
-      AIOps-Assistant front-end and the Gen-AI multi-agent dynamic
-      workflows).  Agent behavior is captured as trajectory records:
-      structured traces of the reasoning sequence, actions, and
-      observations an agent follows to reach its conclusion.  A human
-      oversight channel allows operators to monitor these records,
-      inject policy, and take corrective action.
-
-   *  Interfaces and APIs
-
-      Two interoperability interfaces are identified: a telemetry
-      interface carrying the traces, logs, and metrics that characterize
-      agent behavior and operational state, and a human-agent
-      interaction interface through which operators intervene in and
-      control agent operation.
-
-   *  Protocols
-
-      Telemetry protocol extensions are needed for agent behavior
-      observability.  Where possible, solutions should be built in a
-      modular way using existing IETF protocols (e.g., NETCONF [RFC6241]
-      or RESTCONF [RFC8040] for provisioning intervention and control
-      policies), with protocol choices made only after the functional
-      requirements have been agreed.  Coordination with the
-      OpenTelemetry community is also anticipated.
-
-   *  Data Models
-
-      A common schema and information model for agent observability is a
-      key gap: trace, log, and metric structures for agent behavior,
-      trajectory records supporting auditability and accountability, and
-      policy elements for intervention and for control.  Such models
-      would complement the AI agent audit log and governance parameters
-      proposed in [I-D.smith-opsawg-ai-network-governance].
-
-   *  Processes and Procedures
-
-      Human operators retain authority for monitoring, policy injection,
-      emergency interruption, and corrective actions, consistent with
-      the human-in-the-loop framework of [I-D.irtf-nmrg-llm-nm].
-      Evaluation processes use trajectory records to assess how an agent
-      solved a problem and whether it operated within its permitted
-      boundaries.
-
-   *  Alignment with IETF
-
-      This work aligns with the ICON effort [ICON], discussed at an IETF
-      126 side meeting, and with the AINETOPS mailing list activity
-      described in Section 1.2.  Agent discovery, trust and
-      authorization, and agent-to-agent communication are explicitly out
-      of scope of ICON; those aspects are addressed by the DAWN and
-      AGENTPROTO activities discussed in Section 5.13.
-
-5.  Security Considerations
+4.  Security Considerations
 
    To be discussed in future versions of this document.
 
-6.  References
+5.  References
 
-6.1.  Normative References
+5.1.  Normative References
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -594,7 +574,7 @@ Legend
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
-6.2.  Informative References
+5.2.  Informative References
 
    [I-D.irtf-nmrg-llm-nm]
               Cui, Y., Xing, M., and L. Zhang, "A Framework for LLM-
