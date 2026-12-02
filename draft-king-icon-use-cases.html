@@ -1158,15 +1158,21 @@ provided to multi-Agent interaction scenarios.<a href="#section-abstract-1" clas
         </h2>
 <nav class="toc"><ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1">
-            <p id="section-toc.1-1.1.1" class="keepWithNext"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
+            <p id="section-toc.1-1.1.1"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.1">
-                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-scope" class="internal xref">Scope</a></p>
+                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-key-operational-challenges" class="internal xref">Key Operational Challenges</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.2">
+                <p id="section-toc.1-1.1.2.2.1" class="keepWithNext"><a href="#section-1.2" class="auto internal xref">1.2</a>.  <a href="#name-relationship-to-other-ietf-" class="internal xref">Relationship to Other IETF and IRTF Work</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.3">
+                <p id="section-toc.1-1.1.2.3.1" class="keepWithNext"><a href="#section-1.3" class="auto internal xref">1.3</a>.  <a href="#name-scope" class="internal xref">Scope</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
-            <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-conventions-and-definitions" class="internal xref">Conventions and Definitions</a></p>
+            <p id="section-toc.1-1.2.1"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-conventions-and-definitions" class="internal xref">Conventions and Definitions</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
             <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-icon-use-cases" class="internal xref">ICON Use-cases</a></p>
@@ -1217,118 +1223,97 @@ provided to multi-Agent interaction scenarios.<a href="#section-abstract-1" clas
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
-<p id="section-1-1">Because AI-native operations may be non-deterministic, network
-management agents can misbehave or deviate from expected behavior.
-Static AI guardrails, operating at the input/output or pre-action
-filter level, are insufficient for the full operational lifecycle:
-they often cannot detect, interrupt, or recover from unanticipated
-behaviors occurring at machine speed.<a href="#section-1-1" class="pilcrow">¶</a></p>
-<p id="section-1-2">This document therefore addresses the continuous observability of
-network management agent behavior, the ability of human operators to
-intervene when an agent goes wrong (e.g., task suspension, rollback
-to a last known safe state, or termination), and the control of what
-an agent is permitted to do before and during action execution.  The
-ICON effort <span>[<a href="#ICON" class="cite xref">ICON</a>]</span> is exploring the use cases, requirements, and
-solutions in this space; the key challenges identified include:<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-1">The integration of artificial intelligence into network operations promises greater
+automation, faster troubleshooting, and adaptive resource management. However,
+because AI-native operations are inherently non-deterministic, autonomous network
+management agents can misbehave or deviate from expected operational boundaries.
+Static AI guardrails—typically operating at the input/output or pre-action filter
+level—are insufficient across the full operational lifecycle, as they often fail
+to detect, interrupt, or recover from unanticipated behaviors occurring at machine
+speed.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">This document defines the use cases for the Agent Observability, Intervention and Control<span>[<a href="#ICON" class="cite xref">ICON</a>]</span>.
+Specifically, it addresses three core pillars necessary for safe autonomous network management:<a href="#section-1-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-1-3.1">
-          <p id="section-1-3.1.1">Limited transparency in agent planning and decision-making.<a href="#section-1-3.1.1" class="pilcrow">¶</a></p>
+          <p id="section-1-3.1.1">Continuous Observability: Capturing real-time visibility into agent reasoning, state, and operational behavior.<a href="#section-1-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-1-3.2">
-          <p id="section-1-3.2.1">Difficulty attributing accountability to a specific agent entity
-or human.<a href="#section-1-3.2.1" class="pilcrow">¶</a></p>
+          <p id="section-1-3.2.1">Runtime Intervention: Enabling human operators to step in when an agent deviates from intent (e.g., via agent
+intervention, rollback to a last known safe state, or immediate termination).<a href="#section-1-3.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-1-3.3">
-          <p id="section-1-3.3.1">Lack of a standardized way to benchmark network management agents.<a href="#section-1-3.3.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-1-3.4">
-          <p id="section-1-3.4.1">Lack of human oversight of long-running autonomous workflows.<a href="#section-1-3.4.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-1-3.5">
-          <p id="section-1-3.5.1">Lack of rollback and termination commands, and of a bidirectional
-interaction channel between the human operator and the network
-management agent.<a href="#section-1-3.5.1" class="pilcrow">¶</a></p>
+          <p id="section-1-3.3.1">Dynamic Control: Governing and constraining what an agent is permitted to do both before and during action execution.<a href="#section-1-3.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-1-4">The following aspects apply across the use cases identified above:<a href="#section-1-4" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-1-5.1">
-          <p id="section-1-5.1.1">Architecture<a href="#section-1-5.1.1" class="pilcrow">¶</a></p>
-<p id="section-1-5.1.2">
-Observability, evaluation, intervention, and control components
-attach to the agents introduced in the use cases above (e.g., the
-AIOps-Assistant front-end and the Gen-AI multi-agent dynamic
-workflows).  Agent behavior is captured as trajectory records:
-structured traces of the reasoning sequence, actions, and
-observations an agent follows to reach its conclusion.  A human
-oversight channel allows operators to monitor these records,
-inject policy, and take corrective action.<a href="#section-1-5.1.2" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-1-5.2">
-          <p id="section-1-5.2.1">Interfaces and APIs<a href="#section-1-5.2.1" class="pilcrow">¶</a></p>
-<p id="section-1-5.2.2">
-Two interoperability interfaces are identified: a telemetry
-interface carrying the traces, logs, and metrics that characterize
-agent behavior and operational state, and a human-agent
-interaction interface through which operators intervene in and
-control agent operation.<a href="#section-1-5.2.2" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-1-5.3">
-          <p id="section-1-5.3.1">Protocols<a href="#section-1-5.3.1" class="pilcrow">¶</a></p>
-<p id="section-1-5.3.2">
-Telemetry protocol extensions are needed for agent behavior
-observability.  Where possible, solutions should be built in a
-modular way using existing IETF protocols (e.g., NETCONF <span>[<a href="#RFC6241" class="cite xref">RFC6241</a>]</span>
-or RESTCONF <span>[<a href="#RFC8040" class="cite xref">RFC8040</a>]</span> for provisioning intervention and control
-policies), with protocol choices made only after the functional
-requirements have been agreed.  Coordination with the
-OpenTelemetry community is also anticipated.<a href="#section-1-5.3.2" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-1-5.4">
-          <p id="section-1-5.4.1">Data Models<a href="#section-1-5.4.1" class="pilcrow">¶</a></p>
-<p id="section-1-5.4.2">
-A common schema and information model for agent observability is a
-key gap: trace, log, and metric structures for agent behavior,
-trajectory records supporting auditability and accountability, and
-policy elements for intervention and for control.  Such models
-would complement the AI agent audit log and governance parameters
-proposed in <span>[<a href="#I-D.smith-opsawg-ai-network-governance" class="cite xref">I-D.smith-opsawg-ai-network-governance</a>]</span>.<a href="#section-1-5.4.2" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-1-5.5">
-          <p id="section-1-5.5.1">Processes and Procedures<a href="#section-1-5.5.1" class="pilcrow">¶</a></p>
-<p id="section-1-5.5.2">
-Human operators retain authority for monitoring, policy injection,
-emergency interruption, and corrective actions, consistent with
-the human-in-the-loop framework of <span>[<a href="#I-D.irtf-nmrg-llm-nm" class="cite xref">I-D.irtf-nmrg-llm-nm</a>]</span>.
-Evaluation processes use trajectory records to assess how an agent
-solved a problem and whether it operated within its permitted
-boundaries.<a href="#section-1-5.5.2" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="section-1-5.6">
-          <p id="section-1-5.6.1">Alignment with IETF<a href="#section-1-5.6.1" class="pilcrow">¶</a></p>
-<p id="section-1-5.6.2">
-This work aligns with the ICON effort <span>[<a href="#ICON" class="cite xref">ICON</a>]</span>, discussed at an IETF
-126 side meeting, and with the AINETOPS mailing list activity
-described in Section 1.2.  Agent discovery, trust and
-authorization, and agent-to-agent communication are explicitly out
-of scope of ICON; those aspects are addressed by the DAWN and
-AGENTPROTO activities discussed in Section 5.13.<a href="#section-1-5.6.2" class="pilcrow">¶</a></p>
-</li>
-      </ul>
-<div id="scope">
+<div id="key-operational-challenges">
 <section id="section-1.1">
-        <h3 id="name-scope">
-<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-scope" class="section-name selfRef">Scope</a>
+        <h3 id="name-key-operational-challenges">
+<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-key-operational-challenges" class="section-name selfRef">Key Operational Challenges</a>
         </h3>
-<p id="section-1.1-1">This document describes use cases and identifies associated
+<p id="section-1.1-1">Based on initial use case analysis across AI-assisted and multi-agent network workflows, the ICON effort identifies
+the following key gaps in existing operational tooling:<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-1.1-2.1">
+            <p id="section-1.1-2.1.1">Limited Decision Transparency: Insufficient visibility into the step-by-step planning, tool selection, and reasoning
+processes of autonomous agents.<a href="#section-1.1-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.1-2.2">
+            <p id="section-1.1-2.2.1">Unclear Accountability: Difficulty attributing specific network state changes or faults to a particular agent
+instance, sub-agent, or delegating human operator.<a href="#section-1.1-2.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.1-2.3">
+            <p id="section-1.1-2.3.1">Lack of Standardized Benchmarking: Absence of common metrics and evaluation criteria to reliably assess agent
+safety, reliability, and boundary compliance.<a href="#section-1.1-2.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.1-2.4">
+            <p id="section-1.1-2.4.1">Insufficient Oversight of Long-Running Workflows: Inadequate mechanisms for human operators to track and supervise
+multi-step, asynchronous, or long-lived autonomous workflows.<a href="#section-1.1-2.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.1-2.5">
+            <p id="section-1.1-2.5.1">Missing Intervention Primitives: Lack of standardized rollback and termination commands, as well as a dedicated
+bidirectional interaction channel between human operators and network management agents.<a href="#section-1.1-2.5.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="relationship-to-other-ietf-and-irtf-work">
+<section id="section-1.2">
+        <h3 id="name-relationship-to-other-ietf-">
+<a href="#section-1.2" class="section-number selfRef">1.2. </a><a href="#name-relationship-to-other-ietf-" class="section-name selfRef">Relationship to Other IETF and IRTF Work</a>
+        </h3>
+<p id="section-1.2-1">This document aligns with the ICON initiative <span>[<a href="#ICON" class="cite xref">ICON</a>]</span>
+* introduced during an IETF 126 side meeting—and complements ongoing discussions on the AINETOPS mailing list.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
+<p id="section-1.2-2">To maintain a focused scope, several adjacent problem areas are explicitly excluded from ICON and are instead addressed by related efforts:<a href="#section-1.2-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-1.2-3.1">
+            <p id="section-1.2-3.1.1">Agent Discovery, Trust, and Authorization: Covered by the DAWN WG activity.<a href="#section-1.2-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.2-3.2">
+            <p id="section-1.2-3.2.1">Agent-to-Agent Communication: Covered by the AGENTPROTO WG activity.<a href="#section-1.2-3.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.2-3.3">
+            <p id="section-1.2-3.3.1">Agent Use of Delegation and Interaction Traceability: Covered by the AUDIT BOF activity<a href="#section-1.2-3.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.2-3.4">
+            <p id="section-1.2-3.4.1">Agent-to-Agent and Agent to Controller communication for Intent based management: Covered by the AINETOPS activity<a href="#section-1.2-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="scope">
+<section id="section-1.3">
+        <h3 id="name-scope">
+<a href="#section-1.3" class="section-number selfRef">1.3. </a><a href="#name-scope" class="section-name selfRef">Scope</a>
+        </h3>
+<p id="section-1.3-1">This document describes use cases and identifies associated
 requirements.  It is intended to scope, ground, and prioritize
 subsequent normative work, such as Data models, protocol
 extensions, and operational guidance, rather than to serve as a
-standalone endpoint.<a href="#section-1.1-1" class="pilcrow">¶</a></p>
-<p id="section-1.1-2">The specification of AI and ML algorithms, AI model architectures, and
+standalone endpoint.<a href="#section-1.3-1" class="pilcrow">¶</a></p>
+<p id="section-1.3-2">The specification of AI and ML algorithms, AI model architectures, and
 training methodologies is out of scope for this document.  The use
 cases and requirements described here are intentionally agnostic to
-any particular AI technique or implementation.<a href="#section-1.1-2" class="pilcrow">¶</a></p>
+any particular AI technique or implementation.<a href="#section-1.3-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1364,35 +1349,35 @@ natural language, recognizing patterns, and making decisions.<a href="#section-2
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-icon-use-cases" class="section-name selfRef">ICON Use-cases</a>
       </h2>
 <p id="section-3-1">{Editor's note: This is a work in progress. More use cases will be added, and existing ones will be revised.}<a href="#section-3-1" class="pilcrow">¶</a></p>
-<p id="section-3-2">This section further expands Section 5 by exploring scenarios and use cases for applying AINetOps in network
+<p id="section-3-2">This section explores scenarios and use cases for applying ICON technology in network
 operations, focusing on their architectural, procedural, and protocol-level requirements.  Each use case
-highlights how AINetOps can be leveraged to address challenges in network management and optimization, while
+highlights how ICON can be leveraged to address non-deterministic challenges in network operation, while
 identifying the relevant IETF protocols, interfaces, and data models that are evolved or need enhancement.<a href="#section-3-2" class="pilcrow">¶</a></p>
 <p id="section-3-3">For every use case described, the following dimensions are examined to provide a comprehensive understanding
 of its implications and requirements.<a href="#section-3-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3-4.1">
           <p id="section-3-4.1.1">Architecture: The high-level architecture necessary to support the use case, including control-plane and
-              data-plane interactions, as well as integration points for AI-driven systems.<a href="#section-3-4.1.1" class="pilcrow">¶</a></p>
+              enforcement-plane interactions, as well as integration points for Agent-driven systems.<a href="#section-3-4.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-4.2">
-          <p id="section-3-4.2.1">Interfaces and APIs: The key interfaces between AI systems and network elements, including management APIs
-                      (e.g., NETCONF, RESTCONF, gNMI) and telemetry interfaces.<a href="#section-3-4.2.1" class="pilcrow">¶</a></p>
+          <p id="section-3-4.2.1">Interfaces and APIs: The key interfaces between Agent driven systems and Agent Supervisory system, including management APIs
+                      (e.g., Policy interface) and Agent Observability interfaces.<a href="#section-3-4.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-4.3">
           <p id="section-3-4.3.1">Protocols: IETF protocols involved in enabling the use case, and potential extensions to existing protocols
-           to accommodate AI-driven operations.<a href="#section-3-4.3.1" class="pilcrow">¶</a></p>
+           to accommodate Agent-driven operations.<a href="#section-3-4.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-4.4">
-          <p id="section-3-4.4.1">Data Models: The data models required to represent network state, telemetry, policies, and configurations.<a href="#section-3-4.4.1" class="pilcrow">¶</a></p>
+          <p id="section-3-4.4.1">Data Models: The data models required to represent agent internal states, execution paths, and Performance and Behavioral Drift.<a href="#section-3-4.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-4.5">
           <p id="section-3-4.5.1">Processes and Procedures: Workflow considerations for integrating AI systems into existing operational practices,
-                          including training, validation, and deployment.<a href="#section-3-4.5.1" class="pilcrow">¶</a></p>
+                          including observability, evaluation, intervention and control.<a href="#section-3-4.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-4.6">
           <p id="section-3-4.6.1">Alignment with IETF Standards: Analysis of how existing IETF standards can be leveraged or extended to support the
-                               use case.<a href="#section-3-4.6.1" class="pilcrow">¶</a></p>
+                               use cases.<a href="#section-3-4.6.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <div id="network-active-assurance-with-network-ai-agent-and-ai-guardrail-support">
@@ -1793,25 +1778,9 @@ Legend
 <a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
-<dt id="I-D.irtf-nmrg-llm-nm">[I-D.irtf-nmrg-llm-nm]</dt>
-        <dd>
-<span class="refAuthor">Cui, Y.</span>, <span class="refAuthor">Xing, M.</span>, and <span class="refAuthor">L. Zhang</span>, <span class="refTitle">"A Framework for LLM-Assisted Network Management with Human-in-the-Loop"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-irtf-nmrg-llm-nm-00</span>, <time datetime="2025-03-13" class="refDate">13 March 2025</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-irtf-nmrg-llm-nm-00">https://datatracker.ietf.org/doc/html/draft-irtf-nmrg-llm-nm-00</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="I-D.smith-opsawg-ai-network-governance">[I-D.smith-opsawg-ai-network-governance]</dt>
-        <dd>
-<span class="refAuthor">Smith, A.</span> and <span class="refAuthor">N. Pai</span>, <span class="refTitle">"Governance Framework for AI-Mediated Autonomous Network Device Management"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-smith-opsawg-ai-network-governance-01</span>, <time datetime="2026-09-27" class="refDate">27 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-smith-opsawg-ai-network-governance-01">https://datatracker.ietf.org/doc/html/draft-smith-opsawg-ai-network-governance-01</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="ICON">[ICON]</dt>
         <dd>
 <span class="refTitle">"Observability, Intervention and Control of Network Management Agent"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://github.com/billwuqin/Agent-Observability-Intervention-Control">https://github.com/billwuqin/Agent-Observability-Intervention-Control</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC6241">[RFC6241]</dt>
-        <dd>
-<span class="refAuthor">Enns, R., Ed.</span>, <span class="refAuthor">Bjorklund, M., Ed.</span>, <span class="refAuthor">Schoenwaelder, J., Ed.</span>, and <span class="refAuthor">A. Bierman, Ed.</span>, <span class="refTitle">"Network Configuration Protocol (NETCONF)"</span>, <span class="seriesInfo">RFC 6241</span>, <span class="seriesInfo">DOI 10.17487/RFC6241</span>, <time datetime="2011-06" class="refDate">June 2011</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6241">https://www.rfc-editor.org/rfc/rfc6241</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC8040">[RFC8040]</dt>
-        <dd>
-<span class="refAuthor">Bierman, A.</span>, <span class="refAuthor">Bjorklund, M.</span>, and <span class="refAuthor">K. Watsen</span>, <span class="refTitle">"RESTCONF Protocol"</span>, <span class="seriesInfo">RFC 8040</span>, <span class="seriesInfo">DOI 10.17487/RFC8040</span>, <time datetime="2017-01" class="refDate">January 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8040">https://www.rfc-editor.org/rfc/rfc8040</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9232">[RFC9232]</dt>
       <dd>

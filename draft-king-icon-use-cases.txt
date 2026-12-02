@@ -65,7 +65,9 @@ Copyright Notice
 Table of Contents
 
    1.  Introduction
-     1.1.  Scope
+     1.1.  Key Operational Challenges
+     1.2.  Relationship to Other IETF and IRTF Work
+     1.3.  Scope
    2.  Conventions and Definitions
    3.  ICON Use-cases
      3.1.  Network Active Assurance with Network AI Agent and AI
@@ -84,93 +86,80 @@ Table of Contents
 
 1.  Introduction
 
-   Because AI-native operations may be non-deterministic, network
-   management agents can misbehave or deviate from expected behavior.
-   Static AI guardrails, operating at the input/output or pre-action
-   filter level, are insufficient for the full operational lifecycle:
-   they often cannot detect, interrupt, or recover from unanticipated
-   behaviors occurring at machine speed.
+   The integration of artificial intelligence into network operations
+   promises greater automation, faster troubleshooting, and adaptive
+   resource management.  However, because AI-native operations are
+   inherently non-deterministic, autonomous network management agents
+   can misbehave or deviate from expected operational boundaries.
+   Static AI guardrails—typically operating at the input/output or pre-
+   action filter level—are insufficient across the full operational
+   lifecycle, as they often fail to detect, interrupt, or recover from
+   unanticipated behaviors occurring at machine speed.
 
-   This document therefore addresses the continuous observability of
-   network management agent behavior, the ability of human operators to
-   intervene when an agent goes wrong (e.g., task suspension, rollback
-   to a last known safe state, or termination), and the control of what
-   an agent is permitted to do before and during action execution.  The
-   ICON effort [ICON] is exploring the use cases, requirements, and
-   solutions in this space; the key challenges identified include:
+   This document defines the use cases for the Agent Observability,
+   Intervention and Control[ICON].  Specifically, it addresses three
+   core pillars necessary for safe autonomous network management:
 
-   *  Limited transparency in agent planning and decision-making.
+   *  Continuous Observability: Capturing real-time visibility into
+      agent reasoning, state, and operational behavior.
 
-   *  Difficulty attributing accountability to a specific agent entity
-      or human.
+   *  Runtime Intervention: Enabling human operators to step in when an
+      agent deviates from intent (e.g., via agent intervention, rollback
+      to a last known safe state, or immediate termination).
 
-   *  Lack of a standardized way to benchmark network management agents.
+   *  Dynamic Control: Governing and constraining what an agent is
+      permitted to do both before and during action execution.
 
-   *  Lack of human oversight of long-running autonomous workflows.
+1.1.  Key Operational Challenges
 
-   *  Lack of rollback and termination commands, and of a bidirectional
-      interaction channel between the human operator and the network
-      management agent.
+   Based on initial use case analysis across AI-assisted and multi-agent
+   network workflows, the ICON effort identifies the following key gaps
+   in existing operational tooling:
 
-   The following aspects apply across the use cases identified above:
+   *  Limited Decision Transparency: Insufficient visibility into the
+      step-by-step planning, tool selection, and reasoning processes of
+      autonomous agents.
 
-   *  Architecture
+   *  Unclear Accountability: Difficulty attributing specific network
+      state changes or faults to a particular agent instance, sub-agent,
+      or delegating human operator.
 
-      Observability, evaluation, intervention, and control components
-      attach to the agents introduced in the use cases above (e.g., the
-      AIOps-Assistant front-end and the Gen-AI multi-agent dynamic
-      workflows).  Agent behavior is captured as trajectory records:
-      structured traces of the reasoning sequence, actions, and
-      observations an agent follows to reach its conclusion.  A human
-      oversight channel allows operators to monitor these records,
-      inject policy, and take corrective action.
+   *  Lack of Standardized Benchmarking: Absence of common metrics and
+      evaluation criteria to reliably assess agent safety, reliability,
+      and boundary compliance.
 
-   *  Interfaces and APIs
+   *  Insufficient Oversight of Long-Running Workflows: Inadequate
+      mechanisms for human operators to track and supervise multi-step,
+      asynchronous, or long-lived autonomous workflows.
 
-      Two interoperability interfaces are identified: a telemetry
-      interface carrying the traces, logs, and metrics that characterize
-      agent behavior and operational state, and a human-agent
-      interaction interface through which operators intervene in and
-      control agent operation.
+   *  Missing Intervention Primitives: Lack of standardized rollback and
+      termination commands, as well as a dedicated bidirectional
+      interaction channel between human operators and network management
+      agents.
 
-   *  Protocols
+1.2.  Relationship to Other IETF and IRTF Work
 
-      Telemetry protocol extensions are needed for agent behavior
-      observability.  Where possible, solutions should be built in a
-      modular way using existing IETF protocols (e.g., NETCONF [RFC6241]
-      or RESTCONF [RFC8040] for provisioning intervention and control
-      policies), with protocol choices made only after the functional
-      requirements have been agreed.  Coordination with the
-      OpenTelemetry community is also anticipated.
+   This document aligns with the ICON initiative [ICON] * introduced
+   during an IETF 126 side meeting—and complements ongoing discussions
+   on the AINETOPS mailing list.
 
-   *  Data Models
+   To maintain a focused scope, several adjacent problem areas are
+   explicitly excluded from ICON and are instead addressed by related
+   efforts:
 
-      A common schema and information model for agent observability is a
-      key gap: trace, log, and metric structures for agent behavior,
-      trajectory records supporting auditability and accountability, and
-      policy elements for intervention and for control.  Such models
-      would complement the AI agent audit log and governance parameters
-      proposed in [I-D.smith-opsawg-ai-network-governance].
+   *  Agent Discovery, Trust, and Authorization: Covered by the DAWN WG
+      activity.
 
-   *  Processes and Procedures
+   *  Agent-to-Agent Communication: Covered by the AGENTPROTO WG
+      activity.
 
-      Human operators retain authority for monitoring, policy injection,
-      emergency interruption, and corrective actions, consistent with
-      the human-in-the-loop framework of [I-D.irtf-nmrg-llm-nm].
-      Evaluation processes use trajectory records to assess how an agent
-      solved a problem and whether it operated within its permitted
-      boundaries.
+   *  Agent Use of Delegation and Interaction Traceability: Covered by
+      the AUDIT BOF activity
 
-   *  Alignment with IETF
+   *  Agent-to-Agent and Agent to Controller communication for Intent
+      based management: Covered by the AINETOPS activity
 
-      This work aligns with the ICON effort [ICON], discussed at an IETF
-      126 side meeting, and with the AINETOPS mailing list activity
-      described in Section 1.2.  Agent discovery, trust and
-      authorization, and agent-to-agent communication are explicitly out
-      of scope of ICON; those aspects are addressed by the DAWN and
-      AGENTPROTO activities discussed in Section 5.13.
-
-1.1.  Scope
+1.3.  Scope
 
    This document describes use cases and identifies associated
    requirements.  It is intended to scope, ground, and prioritize
@@ -203,39 +192,40 @@ Table of Contents
    {Editor's note: This is a work in progress.  More use cases will be
    added, and existing ones will be revised.}
 
-   This section further expands Section 5 by exploring scenarios and use
-   cases for applying AINetOps in network operations, focusing on their
-   architectural, procedural, and protocol-level requirements.  Each use
-   case highlights how AINetOps can be leveraged to address challenges
-   in network management and optimization, while identifying the
-   relevant IETF protocols, interfaces, and data models that are evolved
-   or need enhancement.
+   This section explores scenarios and use cases for applying ICON
+   technology in network operations, focusing on their architectural,
+   procedural, and protocol-level requirements.  Each use case
+   highlights how ICON can be leveraged to address non-deterministic
+   challenges in network operation, while identifying the relevant IETF
+   protocols, interfaces, and data models that are evolved or need
+   enhancement.
 
    For every use case described, the following dimensions are examined
    to provide a comprehensive understanding of its implications and
    requirements.
 
    *  Architecture: The high-level architecture necessary to support the
-      use case, including control-plane and data-plane interactions, as
-      well as integration points for AI-driven systems.
+      use case, including control-plane and enforcement-plane
+      interactions, as well as integration points for Agent-driven
+      systems.
 
-   *  Interfaces and APIs: The key interfaces between AI systems and
-      network elements, including management APIs (e.g., NETCONF,
-      RESTCONF, gNMI) and telemetry interfaces.
+   *  Interfaces and APIs: The key interfaces between Agent driven
+      systems and Agent Supervisory system, including management APIs
+      (e.g., Policy interface) and Agent Observability interfaces.
 
    *  Protocols: IETF protocols involved in enabling the use case, and
-      potential extensions to existing protocols to accommodate AI-
+      potential extensions to existing protocols to accommodate Agent-
       driven operations.
 
-   *  Data Models: The data models required to represent network state,
-      telemetry, policies, and configurations.
+   *  Data Models: The data models required to represent agent internal
+      states, execution paths, and Performance and Behavioral Drift.
 
    *  Processes and Procedures: Workflow considerations for integrating
       AI systems into existing operational practices, including
-      training, validation, and deployment.
+      observability, evaluation, intervention and control.
 
    *  Alignment with IETF Standards: Analysis of how existing IETF
-      standards can be leveraged or extended to support the use case.
+      standards can be leveraged or extended to support the use cases.
 
 3.1.  Network Active Assurance with Network AI Agent and AI Guardrail
       Support
@@ -582,33 +572,9 @@ Legend
 
 5.2.  Informative References
 
-   [I-D.irtf-nmrg-llm-nm]
-              Cui, Y., Xing, M., and L. Zhang, "A Framework for LLM-
-              Assisted Network Management with Human-in-the-Loop", Work
-              in Progress, Internet-Draft, draft-irtf-nmrg-llm-nm-00, 13
-              March 2025, <https://datatracker.ietf.org/doc/html/draft-
-              irtf-nmrg-llm-nm-00>.
-
-   [I-D.smith-opsawg-ai-network-governance]
-              Smith, A. and N. Pai, "Governance Framework for AI-
-              Mediated Autonomous Network Device Management", Work in
-              Progress, Internet-Draft, draft-smith-opsawg-ai-network-
-              governance-01, 27 September 2026,
-              <https://datatracker.ietf.org/doc/html/draft-smith-opsawg-
-              ai-network-governance-01>.
-
    [ICON]     "Observability, Intervention and Control of Network
               Management Agent", 2026, <https://github.com/billwuqin/
               Agent-Observability-Intervention-Control>.
-
-   [RFC6241]  Enns, R., Ed., Bjorklund, M., Ed., Schoenwaelder, J., Ed.,
-              and A. Bierman, Ed., "Network Configuration Protocol
-              (NETCONF)", RFC 6241, DOI 10.17487/RFC6241, June 2011,
-              <https://www.rfc-editor.org/rfc/rfc6241>.
-
-   [RFC8040]  Bierman, A., Bjorklund, M., and K. Watsen, "RESTCONF
-              Protocol", RFC 8040, DOI 10.17487/RFC8040, January 2017,
-              <https://www.rfc-editor.org/rfc/rfc8040>.
 
    [RFC9232]  Song, H., Qin, F., Martinez-Julia, P., Ciavaglia, L., and
               A. Wang, "Network Telemetry Framework", RFC 9232,
