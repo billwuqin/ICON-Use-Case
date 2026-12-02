@@ -11,7 +11,7 @@ Expires: 5 June 2027                                Lancaster University
                                                          2 December 2026
 
 
-          Artificial Intelligence (AI) for Network Operations
+      Use Cases for Agent Observability, Intervention and Control
                     draft-king-icon-use-cases-latest
 
 Abstract
