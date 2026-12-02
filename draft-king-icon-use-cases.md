@@ -78,11 +78,20 @@ Specifically, it addresses three core pillars necessary for safe autonomous netw
 Based on initial use case analysis across AI-assisted and multi-agent network workflows, the ICON effort identifies
 the following key gaps in existing operational tooling:
 
-* Limited Decision Transparency: Insufficient visibility into the step-by-step planning, tool selection, and reasoning processes of autonomous agents.
-* Unclear Accountability: Difficulty attributing specific network state changes or faults to a particular agent instance, sub-agent, or delegating human operator.
-* Lack of Standardized Benchmarking: Absence of common metrics and evaluation criteria to reliably assess agent safety, reliability, and boundary compliance.
-* Insufficient Oversight of Long-Running Workflows: Inadequate mechanisms for human operators to track and supervise multi-step, asynchronous, or long-lived autonomous workflows.
-* Missing Intervention Primitives: Lack of standardized rollback and termination commands, as well as a dedicated bidirectional interaction channel between human operators and network management agents.
+* Limited Decision Transparency: Insufficient visibility into the step-by-step planning, tool selection, and reasoning
+  processes of autonomous agents.
+
+* Unclear Accountability: Difficulty attributing specific network state changes or faults to a particular agent
+  instance, sub-agent, or delegating human operator.
+
+* Lack of Standardized Benchmarking: Absence of common metrics and evaluation criteria to reliably assess agent
+  safety, reliability, and boundary compliance.
+
+* Insufficient Oversight of Long-Running Workflows: Inadequate mechanisms for human operators to track and supervise
+  multi-step, asynchronous, or long-lived autonomous workflows.
+
+* Missing Intervention Primitives: Lack of standardized rollback and termination commands, as well as a dedicated
+  bidirectional interaction channel between human operators and network management agents.
 
 ## Relationship to Other IETF and IRTF Work
 
@@ -128,30 +137,30 @@ natural language, recognizing patterns, and making decisions.
 
 {Editor's note: This is a work in progress. More use cases will be added, and existing ones will be revised.}
 
-This section further expands Section 5 by exploring scenarios and use cases for applying AINetOps in network
+This section explores scenarios and use cases for applying ICON technology in network
 operations, focusing on their architectural, procedural, and protocol-level requirements.  Each use case
-highlights how AINetOps can be leveraged to address challenges in network management and optimization, while
+highlights how ICON can be leveraged to address non-deterministic challenges in network operation, while
 identifying the relevant IETF protocols, interfaces, and data models that are evolved or need enhancement.
 
 For every use case described, the following dimensions are examined to provide a comprehensive understanding
 of its implications and requirements.
 
 * Architecture: The high-level architecture necessary to support the use case, including control-plane and
-                data-plane interactions, as well as integration points for AI-driven systems.
+                enforcement-plane interactions, as well as integration points for Agent-driven systems.
 
-* Interfaces and APIs: The key interfaces between AI systems and network elements, including management APIs
-                        (e.g., NETCONF, RESTCONF, gNMI) and telemetry interfaces.
+* Interfaces and APIs: The key interfaces between Agent driven systems and Agent Supervisory system, including management APIs
+                        (e.g., Policy interface) and Agent Observability interfaces.
 
 * Protocols: IETF protocols involved in enabling the use case, and potential extensions to existing protocols
-             to accommodate AI-driven operations.
+             to accommodate Agent-driven operations.
 
-* Data Models: The data models required to represent network state, telemetry, policies, and configurations.
+* Data Models: The data models required to represent agent internal states, execution paths, and Performance and Behavioral Drift.
 
 * Processes and Procedures: Workflow considerations for integrating AI systems into existing operational practices,
-                            including training, validation, and deployment.
+                            including observability, evaluation, intervention and control.
 
 * Alignment with IETF Standards: Analysis of how existing IETF standards can be leveraged or extended to support the
-                                 use case.
+                                 use cases.
 
 ##  Network Active Assurance with Network AI Agent and AI Guardrail Support
 
