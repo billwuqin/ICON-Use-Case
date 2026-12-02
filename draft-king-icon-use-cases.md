@@ -276,25 +276,25 @@ Human-on-the-Loop Escalation:
     +----------------------+-------+        | |    ICON     | |
              |Agent Event  | Optimization   | |Intervention | |
              |Notification +----------------> +-------------+ |
-             |(Trace,Drift)                 +--------+--------+
+             |(Trace,Drift)                 +---------+-------+
              |                            Control&Intervention
-  +----------|---------------------------------------V---------+
-  |          |     +--------------------------------+          |
-  |          |     | Network Domain Agent           |          |
-  |          |     |(e.g.,Fault Agent, Optimization |          |
-  |          |     | Agent, Change Agent, TE Agent) |          |
-  |          |     +--------------------------------+          |
-  |          |                                                 |
-  |          |                                                 |
-  |          |     +-------------------------------+           |
-  |          |     |                               |           |
-  |          |     |      Agent Gateway            |           |
-  |          +---+-+ (Agent Enforcement Plane)     |           |
+  +----------|----------------------------------------|--------+
+  |          |     +--------------------------------+ |        |
+  |          |     | Network Domain Agent           | |        |
+  |          |     |(e.g.,Fault Agent, Optimization | |        |
+  |          |     | Agent, Change Agent, TE Agent) | |        |
+  |          |     +--------------------------------+ |        |
+  |          |                                        |        |
+  |          |                                        |        |
+  |          |     +-------------------------------+  |        |
+  |          |     |                               |  |        |
+  |          |     |      Agent Gateway            |  |        |
+  |          +-----+ (Agent Enforcement Plane)     +--+        |
   |                |                               |           |
   |                +-------------------------------+           |
   |                                                            |
   |+----------------------+              +-----------------+   |
-  || Data Collection +ayer|              | Response Layer  |   |
+  || Data Collection Layer|              | Response Layer  |   |
   |+-----------------^----+              +---+-------------+   |
   +------------------|-----------------------|-----------------+
                   Network Telemetry          |Remediation
