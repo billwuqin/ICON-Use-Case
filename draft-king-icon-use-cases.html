@@ -1459,8 +1459,8 @@ at three distinct operational levels to enforce policy and ensure :<a href="#sec
  |         |                                                   |
  | +-------+-------+   +------------+       +----------------+ |
  | |Input Guardrail|   |  Domain    |       |Output Guardrail| |
- | |(Prompt Shield,|   |  Specific  |       |(Config&amp;Scope   | |
- | | PII, Authz)   |   |  Network   |       | Validation PEP | |
+ | |(Prompt Shield,|---&gt;  Specific  |-------&gt;(Config&amp;Scope   | |
+ | | PII, Authz)   |   |  Network   |       | Validation PEP)| |
  | +---------------+   |Change Agent|       +-----|----------+ |
  |                     +------------+             |            |
  +------------------------------------------------|------------+
