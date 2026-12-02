@@ -43,7 +43,12 @@ informative:
 
 --- abstract
 
-ABC
+This document depicts use cases for Agent Observability, Intervention and
+Control based on Network Operator experiements. The use cases are
+break down into the follwing two categories.  Category 1 use cases
+present situations where AI gudardrail protection is provided to a single
+Agent senarios.  Category 2 use cases presents where AI guardrail protection is
+provided to multi-Agent interaction scenarios.
 
 --- middle
 
