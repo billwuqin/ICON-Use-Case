@@ -244,17 +244,19 @@ at three distinct operational levels to enforce policy and ensure :
 
 ## Agent Failure Detection and Incremental Improvement with AI Guardrail Support
 
-Agent Event Notifications (ICON Observability): 
+Agent Event Notifications (ICON Observability):
 * The agent exports reasoning traces, tool-call logs, and baseline drift metrics to the Observability Collector.
 
-Failure Evaluation & Attribution: 
+Failure Evaluation & Attribution:
 * The Failure Detector and Attribution Engine identify false positives or misclassifications and generate updates to the cause-and-failure mapping table.
 
 ICON Control & Intervention:
+
   - Control: Pushes updated cause-and-failure mapping tables and sensitivity bounds to improve the agent incrementally.
+
   - Intervention: Intercepts high-impact remediations or baseline drift at the MCP Server/Gateway, halting execution or switching back to static thresholds.
 
-Human-on-the-Loop Escalation: 
+Human-on-the-Loop Escalation:
 
 * Queues high-impact remediation actions for manual operator approval via the external management console before execution.
 
