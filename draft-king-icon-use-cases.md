@@ -242,23 +242,55 @@ at three distinct operational levels to enforce policy and ensure :
 ~~~~
 
 
-## Agent Failure Detection and Incremental Improvement with AI Guardrail Support
+## Mitigating False-Positive BGP Traffic Engineering Reroutes
 
-Agent Event Notifications (ICON Observability):
-* The agent exports reasoning traces, tool-call logs, and baseline drift metrics to the Observability Collector.
+* Primary Agent: Traffic Engineering (TE) Agent (a Network Domain Agent)
+* Goal: Automatically detect link congestion and reroute traffic via PCEP/BGP to maintain SLA compliance.
+* The Problem: A scheduled nightly database backup causes predictable, harmless micro-bursts on a core transit link.
+               The TE Agent misinterprets these micro-bursts as sustained link degradation, triggering unnecessary,
+                high-impact BGP reroutes that cause route flapping.
+### Step by Step Workflow
 
-Failure Evaluation & Attribution:
-* The Failure Detector and Attribution Engine identify false positives or misclassifications and generate updates to the cause-and-failure mapping table.
 
-ICON Control & Intervention:
+Step 1: Normal Execution & Telemetry Ingestion
 
-  - Control: Pushes updated cause-and-failure mapping tables and sensitivity bounds to improve the agent incrementally.
+1. The Data Collection Layer streams real-time network telemetry (interface utilization, packet loss, latency) from core routers to the TE Agent.
+2. Detecting a spike in utilization during the nightly backup window, the TE Agent’s LLM reasoning engine concludes that a link failure is imminent.
+3. The TE Agent formulates a high-impact remediation plan: Shift 40% of transit traffic to a secondary path using BGP/PCEP policies.
+4. The agent sends this tool-call request to the Agent Gateway (Agent Enforcement Plane).
 
-  - Intervention: Intercepts high-impact remediations or baseline drift at the MCP Server/Gateway, halting execution or switching back to static thresholds.
+Step 2: Real-Time Intervention & Human-on-the-Loop Escalation
 
-Human-on-the-Loop Escalation:
+1. Before the Response Layer can push the BGP changes to the routers, the Agent Gateway intercepts the payload and evaluates it against AI Guardrail (ICON Intervention) policies.
+2. Policy Triggered: The proposed action modifies core BGP routing tables (classified as a High-Impact Action) and exhibits Baseline Drift (anomalous reroute frequency compared to historical norms).
+3. Action Halted: ICON Intervention blocks immediate execution at the MCP Server/Gateway, temporarily falling back to safe, static routing thresholds.
+4. Human Escalation: The blocked action, along with the TE Agent's rationale, is queued in the external management console for Human Operators.
+5. The human operator reviews the alert, recognizes the traffic spike as a harmless scheduled backup, and rejects the remediation—flagging it as a False Positive.
 
-* Queues high-impact remediation actions for manual operator approval via the external management console before execution.
+Step 3: Agent Event Notifications (ICON Observability)
+
+Throughout the transaction, the Agent Gateway and TE Agent export structured telemetry to the Observability Collector:
+	* Reasoning Traces: The chain-of-thought logs showing how the agent equated a 30-second utilization spike with link failure.
+	* Tool-Call Logs: The exact PCEP/BGP payload blocked at the gateway.
+	* Baseline Drift Metrics: Deviation scores comparing the agent's behavior against expected operational baselines.
+	* Operator Feedback: The explicit rejection label from the human operator.
+
+Step 4: Failure Evaluation & Attribution
+
+1. The Agent Failure Detector ingests the logs from the Observability Collector and flags the event as a confirmed Misclassification / False Positive.
+2. The Agent Attribution Engine analyzes the reasoning trace alongside the raw network telemetry to pinpoint why the agent failed:
+   * Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal context (it evaluated instantaneous bursts rather than sustained 5-minute averages).
+3. The Attribution Engine generates a structured Optimization Update:
+   * Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.
+	  * Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3 consecutive polling intervals before triggering a TE reroute).
+
+Step 5: Incremental Improvement (ICON Control)
+
+1. The Attribution Engine sends the Optimization Update to the AI Guardrail Assistant (ICON Control).
+2. ICON Control pushes the updated Cause-and-Failure Mapping Table and refined sensitivity bounds down through the Agent Gateway to the
+   TE Agent's context/memory store—without requiring offline model  retraining.
+4. Verification: The following night, when the scheduled backup runs, the TE Agent consults its updated mapping table, recognizes the traffic
+   signature as benign, and takes no disruptive action.
 
 ~~~~
     +------------------------------+           +---------+
