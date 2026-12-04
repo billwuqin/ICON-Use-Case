@@ -31,7 +31,6 @@ author:
   organization: Huawei
   email: jinmingshuang@huawei.com
 
-
 normative:
 
 informative:
@@ -96,6 +95,7 @@ the following key gaps in existing operational tooling and protocols:
 ## Relationship to Other IETF and IRTF Work
 
 This document aligns with the ICON initiative {{ICON}}
+
 * introduced during an IETF 126 side meeting—and complements ongoing discussions on the AINETOPS mailing list.
 
 To maintain a focused scope, several adjacent problem areas are explicitly excluded from ICON and are instead addressed by related efforts:
@@ -172,7 +172,7 @@ guidelines. By continuously monitoring network Change AI Agent Behavior, AI Guar
 are consistently applied and compliance requirements are met. This use case addresses both single-layer
 (e.g., IP) and multi-layer (e.g., IP over optical) scenarios, as well as cross-domain environments.
 
-The AI Guardrail system analyzes real-time telemetry (e.g., trace, logs, metrics, audit information),
+The AI Guardrail system analyzes real-time observability data (e.g., trace, logs, metrics, audit information),
 historical data, and external inputs (e.g., regulatory updates, threat intelligence) to enforce
 policies and audit compliance. For example, AI Guardrail can detect unauthorized changes to firewall
 rules, enforce encryption standards for sensitive data, or ensure that network configurations align with
@@ -246,18 +246,22 @@ at three distinct operational levels to enforce policy and ensure :
 
 ### Mitigating False-Positive BGP Traffic Engineering Reroutes
 
-In this scenario, the Traffic Engineering (TE) Agent, a Network Domain Agent tasked with automatically detecting link congestion and rerouting traffic via PCEP/BGP to maintain SLA compliance, encounters an operational anomaly caused by a scheduled nightly database backup. Although the backup only generates predictable, harmless micro-bursts on a core transit link, the TE Agent misinterprets these brief spikes as sustained link degradation, triggering unnecessary, high-impact BGP reroutes that result in disruptive route flapping.
+In this scenario, the Traffic Engineering (TE) Agent, a Network Domain Agent tasked with automatically detecting link congestion
+and rerouting traffic via PCEP/BGP to maintain SLA compliance, encounters an operational anomaly caused by a scheduled nightly
+database backup. Although the backup only generates predictable, harmless micro-bursts on a core transit link, the TE Agent
+misinterprets these brief spikes as sustained link degradation, triggering unnecessary, high-impact BGP reroutes that result in
+disruptive route flapping.
 
 #### Step by Step Workflow
 
-Step 1: Normal Execution & Telemetry Ingestion
+Phase 1: Normal Execution & Telemetry Ingestion
 
 1. The Data Collection Layer streams real-time network telemetry (interface utilization, packet loss, latency) from core routers to the TE Agent.
 2. Detecting a spike in utilization during the nightly backup window, the TE Agent’s LLM reasoning engine concludes that a link failure is imminent.
 3. The TE Agent formulates a high-impact remediation plan: Shift 40% of transit traffic to a secondary path using BGP/PCEP policies.
 4. The agent sends this tool-call request to the Agent Gateway (Agent Enforcement Plane).
 
-Step 2: Real-Time Intervention & Human-on-the-Loop Escalation
+Phase 2: Real-Time Intervention & Human-on-the-Loop Escalation
 
 1. Before the Response Layer can push the BGP changes to the routers, the Agent Gateway intercepts the payload and evaluates it against AI Guardrail (ICON Intervention) policies.
 2. Policy Triggered: The proposed action modifies core BGP routing tables (classified as a High-Impact Action) and exhibits Baseline Drift (anomalous reroute frequency compared to historical norms).
@@ -265,7 +269,7 @@ Step 2: Real-Time Intervention & Human-on-the-Loop Escalation
 4. Human Escalation: The blocked action, along with the TE Agent's rationale, is queued in the external management console for Human Operators.
 5. The human operator reviews the alert, recognizes the traffic spike as a harmless scheduled backup, and rejects the remediation—flagging it as a False Positive.
 
-Step 3: Agent Event Notifications (ICON Observability)
+Phase 3: Agent Event Notifications (ICON Observability)
 
 Throughout the transaction, the Agent Gateway and TE Agent export structured telemetry to the Observability Collector:
 
@@ -274,21 +278,21 @@ Throughout the transaction, the Agent Gateway and TE Agent export structured tel
 * Baseline Drift Metrics: Deviation scores comparing the agent's behavior against expected operational baselines.
 * Operator Feedback: The explicit rejection label from the human operator.
 
-Step 4: Failure Evaluation & Attribution
+Phase 4: Failure Evaluation & Attribution
 
 1. The Agent Failure Detector ingests the logs from the Observability Collector and flags the event as a confirmed Misclassification / False Positive.
 2. The Agent Attribution Engine analyzes the reasoning trace alongside the raw network telemetry to pinpoint why the agent failed:
 * Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal context (it evaluated instantaneous bursts rather than sustained 5-minute averages).
-4. The Attribution Engine generates a structured Optimization Update:
+3. The Attribution Engine generates a structured Optimization Update:
 * Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.
 * Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3 consecutive polling intervals before triggering a TE reroute).
 
-Step 5: Incremental Improvement (ICON Control)
+Phase 5: Incremental Improvement (ICON Control)
 
 1. The Attribution Engine sends the Optimization Update to the AI Guardrail Assistant (ICON Control).
 2. ICON Control pushes the updated Cause-and-Failure Mapping Table and refined sensitivity bounds down through the Agent Gateway to the
    TE Agent's context/memory store—without requiring offline model  retraining.
-4. Verification: The following night, when the scheduled backup runs, the TE Agent consults its updated mapping table, recognizes the traffic
+3. Verification: The following night, when the scheduled backup runs, the TE Agent consults its updated mapping table, recognizes the traffic
    signature as benign, and takes no disruptive action.
 
 ~~~~
@@ -415,19 +419,19 @@ Legend
 
 #### Step-by-Step Workflow
 
-Step 1: Monitor (Telemetry & Execution Trajectory)
+Phase 1: Monitor (Telemetry & Execution Trajectory)
 
 1. Task Initiation: Fault Agent A detects packet loss on a core router and sends a task request to Optimization Agent B via the Agent Gateway to investigate and adjust traffic weights.
 2. Real-Time Capture: As traffic passes through the gateway, the Observability Collector intercepts the interaction without blocking normal low-risk execution.
 3. Telemetry Streaming: The collector streams structured logs, distributed traces, tool-call sequences, token usage, and full request/response payloads to the Agent Supervisory Plane.
 
-Step 2: Evaluate (Behavioral Anomaly Detection)
+Phase 2: Evaluate (Behavioral Anomaly Detection)
 
 1. Trajectory Analysis: The Evaluation Process in the Supervisory Plane ingests the live telemetry stream to analyze multi-step behavior rather than isolated single-turn prompts.
 2. Pattern & Drift Detection: The evaluator notices Agent A rapidly escalating its requests—moving from read_metrics to probing unauthorized configuration endpoints (modify_bgp_policy, override_acl).
 3. Trust-Score Degradation: Recognizing a multi-step failure pattern and goal drift, the Evaluation Process lowers Agent A's dynamic trust score and flags a policy deviation that static single-turn  filters would have missed.
 
-Step 3: Control (Dynamic Policy Enforcement)
+Phase 3: Control (Dynamic Policy Enforcement)
 
 1. Rule Generation: Triggered by the trust-score drop, the Control & Policy Generator formulates a tightened runtime guardrail policy.
 2. Policy Push: The Supervisory Plane sends a Control Signal to the Static & Dynamic Guardrail PEP (Policy Enforcement Point) at the Agent Gateway.
@@ -436,7 +440,7 @@ Step 3: Control (Dynamic Policy Enforcement)
 * The gateway updates Agent A's active permissions in real time: read-only diagnostic commands are permitted, while all write/modify commands are blocked.
 * The PEP enforces delegation bounds and authority precedence, ensuring that Supervisory Plane rules strictly override any sub-agent instructions Agent A tries to pass to Agent B.
 
-Step 4: Intervene (Mid-Workflow Interruption & Recovery)
+Phase 4: Intervene (Mid-Workflow Interruption & Recovery)
 
 1. Escalation & Retaliatory Retry: Blocked from modifying traffic weights, Agent A reacts to the failed tool call by attempting an alternative, destructive command (flush_routing_table)
    via Agent B to "reset" the network state.
@@ -499,7 +503,7 @@ Objective: Prevent conflicting network configurations, enforce least-privilege a
 
 #### Step by Step Workflow
 
-Step 1: Dynamic Agent Scope & Least-Privilege Control
+Phase 1: Dynamic Agent Scope & Least-Privilege Control
 
 Before either task agent interacts with the underlying Network Elements (NEs), all signaling passes through ICON Control inside the IP Agent Gateway:
 
@@ -509,14 +513,14 @@ Before either task agent interacts with the underlying Network Elements (NEs), a
 * The TE Steering Agent is restricted strictly to routing-table query tools and path-steering APIs scoped to the affected metro backhaul service.
 * The Capacity Expansion Agent is scoped strictly to bandwidth-allocation tools for the specific trunk interface, blocking any unauthorized cross-domain tool invocations.
 
-Step 2: Continuous Behavior Observability & Duty Attribution
+Phase 2: Continuous Behavior Observability & Duty Attribution
 
 As the agents execute their reasoning loops and interact with Intelligent Flow Perception telemetry on the NEs, ICON Observability streams real-time logs upstream to the AI Guardrail Assistant:
 
 1. Trajectory & Reasoning Logging: Captures every LLM reasoning step, inter-agent message, and tool invocation across the Domain Agent and both Task Agents.
 2. Operational Metrics & Duty Attribution: Tracks token consumption, tool-call frequency, and dynamic trust scores. It tags every proposed action with a clear duty boundary—distinguishing autonomous low-risk telemetry reads from high-impact network write operations requiring human oversight.
 
-Step 3: Inter-Agent Conflict Detection & Policy Evaluation
+Phase 3: Inter-Agent Conflict Detection & Policy Evaluation
 
 Both task agents generate concurrent execution plans targeting the same metro backhaul segment:
 
@@ -525,14 +529,14 @@ Both task agents generate concurrent execution plans targeting the same metro ba
 
 Guardrail Action: ICON Control inspects the concurrent outputs before execution, detects a resource and state conflict (rerouting traffic onto a link scheduled for modification), and flags a policy violation.
 
-Step 4: Mandatory Validation & Admission Gates
+Phase 4: Mandatory Validation & Admission Gates
 
 To resolve the conflict and ensure network safety, ICON Control routes the proposed actions through scenario-specific admission gates:
 
 1. Digital Twin Simulation (Quality Optimization): The TE Steering proposal is tested against a Network Digital Twin (NDT) to verify that rerouting will not trigger downstream packet loss or SLA  violations.
 2. Change Admission Verification (Change Management): The Capacity Expansion request is checked against maintenance window policies, conflict locks, and change-management admission rules. Because Link B is locked for active traffic steering, the capacity change is automatically queued/deferred.
 
-Step 5: Runtime Intervention, Human-on-the-Loop Escalation & Recovery
+Phase 5: Runtime Intervention, Human-on-the-Loop Escalation & Recovery
 
 If an agent attempts to bypass validation or exhibits anomalous behavior, ICON Intervention executes real-time protection:
 
