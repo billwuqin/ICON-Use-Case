@@ -73,6 +73,7 @@ Table of Contents
      3.1.  AI-Driven Policy Enforcement and Compliance Evaluation
            using AI Guardrail
      3.2.  Mitigating False-Positive BGP Traffic Engineering Reroutes
+       3.2.1.  Step by Step Workflow
      3.3.  Agentic AI-Driven Resilience Testing using AI Guardrail
    4.  Security Considerations
    5.  References
@@ -317,17 +318,16 @@ Table of Contents
 
 3.2.  Mitigating False-Positive BGP Traffic Engineering Reroutes
 
-   *  Primary Agent: Traffic Engineering (TE) Agent (a Network Domain
-      Agent)
+   In this scenario, the Traffic Engineering (TE) Agent, a Network
+   Domain Agent tasked with automatically detecting link congestion and
+   rerouting traffic via PCEP/BGP to maintain SLA compliance, encounters
+   an operational anomaly caused by a scheduled nightly database backup.
+   Although the backup only generates predictable, harmless micro-bursts
+   on a core transit link, the TE Agent misinterprets these brief spikes
+   as sustained link degradation, triggering unnecessary, high-impact
+   BGP reroutes that result in disruptive route flapping.
 
-   *  Goal: Automatically detect link congestion and reroute traffic via
-      PCEP/BGP to maintain SLA compliance.
-
-   *  The Problem: A scheduled nightly database backup causes
-      predictable, harmless micro-bursts on a core transit link.  The TE
-      Agent misinterprets these micro-bursts as sustained link
-      degradation, triggering unnecessary, high-impact BGP reroutes that
-      cause route flapping. ### Step by Step Workflow
+3.2.1.  Step by Step Workflow
 
    Step 1: Normal Execution & Telemetry Ingestion
 
