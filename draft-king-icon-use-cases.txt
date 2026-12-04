@@ -80,7 +80,6 @@ Table of Contents
        3.2.1.  Closed-Loop Runtime AI Guardrails via Agent Gateway
        3.2.2.  AI Guardrail Protection for Multi-Scenario Multi-Agent
                Autonomy
-       3.2.3.  Scenario Overview
    4.  Security Considerations
    5.  References
      5.1.  Normative References
@@ -671,7 +670,7 @@ Legend
 
 3.2.2.  AI Guardrail Protection for Multi-Scenario Multi-Agent Autonomy
 
-3.2.3.  Scenario Overview
+3.2.2.1.  Scenario Overview
 
    During a high-traffic surge on a metro backhaul network, a Service
    Assurance Agent detects latency degradation and triggers the IP
@@ -688,7 +687,7 @@ Legend
    accountability via the IP Agent Gateway (ICON Governance Hub) and AI
    Guardrail Assistant.
 
-3.2.3.1.  Step by Step Workflow
+3.2.2.2.  Step by Step Workflow
 
    Step 1: Dynamic Agent Scope & Least-Privilege Control
 
