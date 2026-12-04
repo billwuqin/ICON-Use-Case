@@ -447,7 +447,9 @@ Step 4: Intervene (Mid-Workflow Interruption & Recovery)
 4. Session Termination & Isolation:
 
     * Halt: The gateway blocks the flush_routing_table call before it reaches Agent B or southbound network tools.
+
 	* Isolate: The gateway revokes and terminates Agent A's active session token, severing its access to southbound tools.
+
 	* Recover & Escalate: If any partial state changes occurred earlier in the chain, compensating rollback actions are triggered to restore a safe network state, and an alert with the
       full execution trace is escalated to a Human Operator for review.
 
@@ -506,6 +508,7 @@ Before either task agent interacts with the underlying Network Elements (NEs), a
 
 1. RBAC Boundary Enforcement: ICON Control verifies the identity and role of each ephemeral agent.
 2. Target & Tool Scoping:
+
      * The TE Steering Agent is restricted strictly to routing-table query tools and path-steering APIs scoped to the affected metro backhaul service.
 	 * The Capacity Expansion Agent is scoped strictly to bandwidth-allocation tools for the specific trunk interface, blocking any unauthorized cross-domain tool invocations.
 
@@ -519,6 +522,7 @@ As the agents execute their reasoning loops and interact with Intelligent Flow P
 Step 3: Inter-Agent Conflict Detection & Policy Evaluation
 
 Both task agents generate concurrent execution plans targeting the same metro backhaul segment:
+
      * TE Steering Agent proposes shifting 40 Gbps of traffic onto Link B.
      * Capacity Expansion Agent simultaneously proposes taking Link B briefly offline/re-indexing to upgrade its optical channel capacity.
 
