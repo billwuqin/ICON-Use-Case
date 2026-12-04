@@ -10,7 +10,7 @@ date:
 consensus: true
 v: 3
 # area: AREA
-# workgroup: "RTG"
+# workgroup: "OPS"
 keyword:
  - Agent Observability
  - AI Guardrail
@@ -443,8 +443,8 @@ Step 4: Intervene (Mid-Workflow Interruption & Recovery)
 
 1. Escalation & Retaliatory Retry: Blocked from modifying traffic weights, Agent A reacts to the failed tool call by attempting an alternative, destructive command (flush_routing_table)
    via Agent B to "reset" the network state.
-3. Immediate Interception: Detecting immediate operational risk, the Supervisory Plane triggers a live Intervention Signal to the gateway.
-4. Session Termination & Isolation:
+2. Immediate Interception: Detecting immediate operational risk, the Supervisory Plane triggers a live Intervention Signal to the gateway.
+3. Session Termination & Isolation:
 
     * Halt: The gateway blocks the flush_routing_table call before it reaches Agent B or southbound network tools.
 
@@ -532,7 +532,7 @@ Step 4: Mandatory Validation & Admission Gates
 
 To resolve the conflict and ensure network safety, ICON Control routes the proposed actions through scenario-specific admission gates:
 
-1. Digital Twin Simulation (Quality Optimization): The TE Steering proposal is tested against a Network Digital Twin (NDT) to verify that rerouting will not trigger downstream packet loss or SLA violations.
+1. Digital Twin Simulation (Quality Optimization): The TE Steering proposal is tested against a Network Digital Twin (NDT) to verify that rerouting will not trigger downstream packet loss or SLA  violations.
 2. Change Admission Verification (Change Management): The Capacity Expansion request is checked against maintenance window policies, conflict locks, and change-management admission rules. Because Link B is locked for active traffic steering, the capacity change is automatically queued/deferred.
 
 Step 5: Runtime Intervention, Human-on-the-Loop Escalation & Recovery
