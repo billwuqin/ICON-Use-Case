@@ -1264,7 +1264,7 @@ intervention, rollback to a last known safe state, or immediate termination).<a 
 <a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-key-operational-challenges" class="section-name selfRef">Key Operational Challenges</a>
         </h3>
 <p id="section-1.1-1">Based on initial use case analysis across AI-assisted and multi-agent network workflows, the ICON effort identifies
-the following key gaps in existing operational tooling:<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+the following key gaps in existing operational tooling and protocols:<a href="#section-1.1-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-1.1-2.1">
             <p id="section-1.1-2.1.1">Limited Decision Transparency: Insufficient visibility into the step-by-step planning, tool selection, and reasoning
@@ -1543,39 +1543,33 @@ at three distinct operational levels to enforce policy and ensure :<a href="#sec
             </ol>
 <p id="section-3.1.2.1-5">Step 3: Agent Event Notifications (ICON Observability)<a href="#section-3.1.2.1-5" class="pilcrow">¶</a></p>
 <p id="section-3.1.2.1-6">Throughout the transaction, the Agent Gateway and TE Agent export structured telemetry to the Observability Collector:<a href="#section-3.1.2.1-6" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-3.1.2.1-7">
-<pre>
-    * Reasoning Traces: The chain-of-thought logs showing how the agent equated a 30-second utilization spike with link failure.
-    * Tool-Call Logs: The exact PCEP/BGP payload blocked at the gateway.
-    * Baseline Drift Metrics: Deviation scores comparing the agent's behavior against expected operational baselines.
-    * Operator Feedback: The explicit rejection label from the human operator.
-</pre><a href="#section-3.1.2.1-7" class="pilcrow">¶</a>
-</div>
+<ul class="normal">
+<li class="normal" id="section-3.1.2.1-7.1">
+                <p id="section-3.1.2.1-7.1.1">Reasoning Traces: The chain-of-thought logs showing how the agent equated a 30-second utilization spike with link failure.<a href="#section-3.1.2.1-7.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-3.1.2.1-7.2">
+                <p id="section-3.1.2.1-7.2.1">Tool-Call Logs: The exact PCEP/BGP payload blocked at the gateway.<a href="#section-3.1.2.1-7.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-3.1.2.1-7.3">
+                <p id="section-3.1.2.1-7.3.1">Baseline Drift Metrics: Deviation scores comparing the agent's behavior against expected operational baselines.<a href="#section-3.1.2.1-7.3.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-3.1.2.1-7.4">
+                <p id="section-3.1.2.1-7.4.1">Operator Feedback: The explicit rejection label from the human operator.<a href="#section-3.1.2.1-7.4.1" class="pilcrow">¶</a></p>
+</li>
+            </ul>
 <p id="section-3.1.2.1-8">Step 4: Failure Evaluation &amp; Attribution<a href="#section-3.1.2.1-8" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="normal type-1" id="section-3.1.2.1-9">
 <li id="section-3.1.2.1-9.1">
                 <p id="section-3.1.2.1-9.1.1">The Agent Failure Detector ingests the logs from the Observability Collector and flags the event as a confirmed Misclassification / False Positive.<a href="#section-3.1.2.1-9.1.1" class="pilcrow">¶</a></p>
 </li>
               <li id="section-3.1.2.1-9.2">
-                <p id="section-3.1.2.1-9.2.1">The Agent Attribution Engine analyzes the reasoning trace alongside the raw network telemetry to pinpoint why the agent failed:<a href="#section-3.1.2.1-9.2.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.1.2.1-9.2.2.1">
-                    <p id="section-3.1.2.1-9.2.2.1.1">Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal context (it evaluated instantaneous bursts rather than sustained 5-minute averages).<a href="#section-3.1.2.1-9.2.2.1.1" class="pilcrow">¶</a></p>
-</li>
-                </ul>
+                <p id="section-3.1.2.1-9.2.1">The Agent Attribution Engine analyzes the reasoning trace alongside the raw network telemetry to pinpoint why the agent failed:
+* Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal context (it evaluated instantaneous bursts rather than sustained 5-minute averages).<a href="#section-3.1.2.1-9.2.1" class="pilcrow">¶</a></p>
 </li>
               <li id="section-3.1.2.1-9.3">
-                <p id="section-3.1.2.1-9.3.1">The Attribution Engine generates a structured Optimization Update:<a href="#section-3.1.2.1-9.3.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.1.2.1-9.3.2.1">
-                    <p id="section-3.1.2.1-9.3.2.1.1">Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.<a href="#section-3.1.2.1-9.3.2.1.1" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-3.1.2.1-9.3.2.1.2">
-<pre>
- * Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3 consecutive polling intervals before triggering a TE reroute).
-</pre><a href="#section-3.1.2.1-9.3.2.1.2" class="pilcrow">¶</a>
-</div>
-</li>
-                </ul>
+                <p id="section-3.1.2.1-9.3.1">The Attribution Engine generates a structured Optimization Update:
+* Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.
+* Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3 consecutive polling intervals before triggering a TE reroute).<a href="#section-3.1.2.1-9.3.1" class="pilcrow">¶</a></p>
 </li>
             </ol>
 <p id="section-3.1.2.1-10">Step 5: Incremental Improvement (ICON Control)<a href="#section-3.1.2.1-10" class="pilcrow">¶</a></p>
@@ -1793,48 +1787,44 @@ Legend
 </li>
               <li id="section-3.2.1.2-6.3">
                 <p id="section-3.2.1.2-6.3.1">Scope &amp; Precedence Enforcement:<a href="#section-3.2.1.2-6.3.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.2.1.2-6.3.2.1">
-                    <p id="section-3.2.1.2-6.3.2.1.1">The gateway updates Agent A's active permissions in real time: read-only diagnostic commands are permitted, while all write/modify commands are blocked.<a href="#section-3.2.1.2-6.3.2.1.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.2.1.2-6.3.2.1.2.1">
-                        <p id="section-3.2.1.2-6.3.2.1.2.1.1">The PEP enforces delegation bounds and authority precedence, ensuring that Supervisory Plane rules strictly override any sub-agent instructions Agent A tries to pass to Agent B.<a href="#section-3.2.1.2-6.3.2.1.2.1.1" class="pilcrow">¶</a></p>
-</li>
-                    </ul>
-</li>
-                </ul>
 </li>
             </ol>
-<p id="section-3.2.1.2-7">Step 4: Intervene (Mid-Workflow Interruption &amp; Recovery)<a href="#section-3.2.1.2-7" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.2.1.2-8">
-<li id="section-3.2.1.2-8.1">
-                <p id="section-3.2.1.2-8.1.1">Escalation &amp; Retaliatory Retry: Blocked from modifying traffic weights, Agent A reacts to the failed tool call by attempting an alternative, destructive command (flush_routing_table)
-via Agent B to "reset" the network state.<a href="#section-3.2.1.2-8.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.2.1.2-8.2">
-                <p id="section-3.2.1.2-8.2.1">Immediate Interception: Detecting immediate operational risk, the Supervisory Plane triggers a live Intervention Signal to the gateway.<a href="#section-3.2.1.2-8.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.2.1.2-8.3">
-                <p id="section-3.2.1.2-8.3.1">Session Termination &amp; Isolation:<a href="#section-3.2.1.2-8.3.1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-3.2.1.2-8.3.2.1">
-                    <p id="section-3.2.1.2-8.3.2.1.1">Halt: The gateway blocks the flush_routing_table call before it reaches Agent B or southbound network tools.<a href="#section-3.2.1.2-8.3.2.1.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.2.1.2-8.3.2.1.2.1">
-                        <p id="section-3.2.1.2-8.3.2.1.2.1.1">Isolate: The gateway revokes and terminates Agent A's active session token, severing its access to southbound tools.<a href="#section-3.2.1.2-8.3.2.1.2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-3.2.1.2-7.1">
+                <p id="section-3.2.1.2-7.1.1">The gateway updates Agent A's active permissions in real time: read-only diagnostic commands are permitted, while all write/modify commands are blocked.<a href="#section-3.2.1.2-7.1.1" class="pilcrow">¶</a></p>
 </li>
-                      <li class="normal" id="section-3.2.1.2-8.3.2.1.2.2">
-                        <p id="section-3.2.1.2-8.3.2.1.2.2.1">Recover &amp; Escalate: If any partial state changes occurred earlier in the chain, compensating rollback actions are triggered to restore a safe network state, and an alert with the
-full execution trace is escalated to a Human Operator for review.<a href="#section-3.2.1.2-8.3.2.1.2.2.1" class="pilcrow">¶</a></p>
+              <li class="normal" id="section-3.2.1.2-7.2">
+                <p id="section-3.2.1.2-7.2.1">The PEP enforces delegation bounds and authority precedence, ensuring that Supervisory Plane rules strictly override any sub-agent instructions Agent A tries to pass to Agent B.<a href="#section-3.2.1.2-7.2.1" class="pilcrow">¶</a></p>
 </li>
-                    </ul>
+            </ul>
+<p id="section-3.2.1.2-8">Step 4: Intervene (Mid-Workflow Interruption &amp; Recovery)<a href="#section-3.2.1.2-8" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.1.2-9">
+<li id="section-3.2.1.2-9.1">
+                <p id="section-3.2.1.2-9.1.1">Escalation &amp; Retaliatory Retry: Blocked from modifying traffic weights, Agent A reacts to the failed tool call by attempting an alternative, destructive command (flush_routing_table)
+via Agent B to "reset" the network state.<a href="#section-3.2.1.2-9.1.1" class="pilcrow">¶</a></p>
 </li>
-                </ul>
+              <li id="section-3.2.1.2-9.2">
+                <p id="section-3.2.1.2-9.2.1">Immediate Interception: Detecting immediate operational risk, the Supervisory Plane triggers a live Intervention Signal to the gateway.<a href="#section-3.2.1.2-9.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.1.2-9.3">
+                <p id="section-3.2.1.2-9.3.1">Session Termination &amp; Isolation:<a href="#section-3.2.1.2-9.3.1" class="pilcrow">¶</a></p>
 </li>
             </ol>
+<ul class="normal">
+<li class="normal" id="section-3.2.1.2-10.1">
+                <p id="section-3.2.1.2-10.1.1">Halt: The gateway blocks the flush_routing_table call before it reaches Agent B or southbound network tools.<a href="#section-3.2.1.2-10.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-3.2.1.2-10.2">
+                <p id="section-3.2.1.2-10.2.1">Isolate: The gateway revokes and terminates Agent A's active session token, severing its access to southbound tools.<a href="#section-3.2.1.2-10.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-3.2.1.2-10.3">
+                <p id="section-3.2.1.2-10.3.1">Recover &amp; Escalate: If any partial state changes occurred earlier in the chain, compensating rollback actions are triggered to restore a safe network state, and an alert with the
+full execution trace is escalated to a Human Operator for review.<a href="#section-3.2.1.2-10.3.1" class="pilcrow">¶</a></p>
+</li>
+            </ul>
 <span id="name-closed-loop-runtime-ai-guard"></span><div id="agent-gateway">
 <figure id="figure-3">
-              <div class="alignCenter art-text artwork" id="section-3.2.1.2-9.1">
+              <div class="alignCenter art-text artwork" id="section-3.2.1.2-11.1">
 <pre>
    +----------------------------------------------+
    |                                              |
@@ -1912,61 +1902,61 @@ full execution trace is escalated to a Human Operator for review.<a href="#secti
 </li>
               <li id="section-3.2.2.2-3.2">
                 <p id="section-3.2.2.2-3.2.1">Target &amp; Tool Scoping:<a href="#section-3.2.2.2-3.2.1" class="pilcrow">¶</a></p>
+</li>
+            </ol>
 <ul class="normal">
-<li class="normal" id="section-3.2.2.2-3.2.2.1">
-                    <p id="section-3.2.2.2-3.2.2.1.1">The TE Steering Agent is restricted strictly to routing-table query tools and path-steering APIs scoped to the affected metro backhaul service.<a href="#section-3.2.2.2-3.2.2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-3.2.2.2-4.1">
+                <p id="section-3.2.2.2-4.1.1">The TE Steering Agent is restricted strictly to routing-table query tools and path-steering APIs scoped to the affected metro backhaul service.<a href="#section-3.2.2.2-4.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-3.2.2.2-4.2">
+                <p id="section-3.2.2.2-4.2.1">The Capacity Expansion Agent is scoped strictly to bandwidth-allocation tools for the specific trunk interface, blocking any unauthorized cross-domain tool invocations.<a href="#section-3.2.2.2-4.2.1" class="pilcrow">¶</a></p>
+</li>
+            </ul>
+<p id="section-3.2.2.2-5">Step 2: Continuous Behavior Observability &amp; Duty Attribution<a href="#section-3.2.2.2-5" class="pilcrow">¶</a></p>
+<p id="section-3.2.2.2-6">As the agents execute their reasoning loops and interact with Intelligent Flow Perception telemetry on the NEs, ICON Observability streams real-time logs upstream to the AI Guardrail Assistant:<a href="#section-3.2.2.2-6" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.2.2-7">
+<li id="section-3.2.2.2-7.1">
+                <p id="section-3.2.2.2-7.1.1">Trajectory &amp; Reasoning Logging: Captures every LLM reasoning step, inter-agent message, and tool invocation across the Domain Agent and both Task Agents.<a href="#section-3.2.2.2-7.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.2.2-7.2">
+                <p id="section-3.2.2.2-7.2.1">Operational Metrics &amp; Duty Attribution: Tracks token consumption, tool-call frequency, and dynamic trust scores. It tags every proposed action with a clear duty boundary—distinguishing autonomous low-risk telemetry reads from high-impact network write operations requiring human oversight.<a href="#section-3.2.2.2-7.2.1" class="pilcrow">¶</a></p>
+</li>
+            </ol>
+<p id="section-3.2.2.2-8">Step 3: Inter-Agent Conflict Detection &amp; Policy Evaluation<a href="#section-3.2.2.2-8" class="pilcrow">¶</a></p>
+<p id="section-3.2.2.2-9">Both task agents generate concurrent execution plans targeting the same metro backhaul segment:<a href="#section-3.2.2.2-9" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-3.2.2.2-3.2.2.1.2.1">
-                        <p id="section-3.2.2.2-3.2.2.1.2.1.1">The Capacity Expansion Agent is scoped strictly to bandwidth-allocation tools for the specific trunk interface, blocking any unauthorized cross-domain tool invocations.<a href="#section-3.2.2.2-3.2.2.1.2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-3.2.2.2-10.1">
+                <p id="section-3.2.2.2-10.1.1">TE Steering Agent proposes shifting 40 Gbps of traffic onto Link B.<a href="#section-3.2.2.2-10.1.1" class="pilcrow">¶</a></p>
 </li>
-                    </ul>
+              <li class="normal" id="section-3.2.2.2-10.2">
+                <p id="section-3.2.2.2-10.2.1">Capacity Expansion Agent simultaneously proposes taking Link B briefly offline/re-indexing to upgrade its optical channel capacity.<a href="#section-3.2.2.2-10.2.1" class="pilcrow">¶</a></p>
 </li>
-                </ul>
+            </ul>
+<p id="section-3.2.2.2-11">Guardrail Action: ICON Control inspects the concurrent outputs before execution, detects a resource and state conflict (rerouting traffic onto a link scheduled for modification), and flags a policy violation.<a href="#section-3.2.2.2-11" class="pilcrow">¶</a></p>
+<p id="section-3.2.2.2-12">Step 4: Mandatory Validation &amp; Admission Gates<a href="#section-3.2.2.2-12" class="pilcrow">¶</a></p>
+<p id="section-3.2.2.2-13">To resolve the conflict and ensure network safety, ICON Control routes the proposed actions through scenario-specific admission gates:<a href="#section-3.2.2.2-13" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.2.2-14">
+<li id="section-3.2.2.2-14.1">
+                <p id="section-3.2.2.2-14.1.1">Digital Twin Simulation (Quality Optimization): The TE Steering proposal is tested against a Network Digital Twin (NDT) to verify that rerouting will not trigger downstream packet loss or SLA  violations.<a href="#section-3.2.2.2-14.1.1" class="pilcrow">¶</a></p>
 </li>
-            </ol>
-<p id="section-3.2.2.2-4">Step 2: Continuous Behavior Observability &amp; Duty Attribution<a href="#section-3.2.2.2-4" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-5">As the agents execute their reasoning loops and interact with Intelligent Flow Perception telemetry on the NEs, ICON Observability streams real-time logs upstream to the AI Guardrail Assistant:<a href="#section-3.2.2.2-5" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.2.2.2-6">
-<li id="section-3.2.2.2-6.1">
-                <p id="section-3.2.2.2-6.1.1">Trajectory &amp; Reasoning Logging: Captures every LLM reasoning step, inter-agent message, and tool invocation across the Domain Agent and both Task Agents.<a href="#section-3.2.2.2-6.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.2.2.2-6.2">
-                <p id="section-3.2.2.2-6.2.1">Operational Metrics &amp; Duty Attribution: Tracks token consumption, tool-call frequency, and dynamic trust scores. It tags every proposed action with a clear duty boundary—distinguishing autonomous low-risk telemetry reads from high-impact network write operations requiring human oversight.<a href="#section-3.2.2.2-6.2.1" class="pilcrow">¶</a></p>
-</li>
-            </ol>
-<p id="section-3.2.2.2-7">Step 3: Inter-Agent Conflict Detection &amp; Policy Evaluation<a href="#section-3.2.2.2-7" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-8">Both task agents generate concurrent execution plans targeting the same metro backhaul segment:<a href="#section-3.2.2.2-8" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-3.2.2.2-9">
-<pre>
- * TE Steering Agent proposes shifting 40 Gbps of traffic onto Link B.
- * Capacity Expansion Agent simultaneously proposes taking Link B briefly offline/re-indexing to upgrade its optical channel capacity.
-</pre><a href="#section-3.2.2.2-9" class="pilcrow">¶</a>
-</div>
-<p id="section-3.2.2.2-10">Guardrail Action: ICON Control inspects the concurrent outputs before execution, detects a resource and state conflict (rerouting traffic onto a link scheduled for modification), and flags a policy violation.<a href="#section-3.2.2.2-10" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-11">Step 4: Mandatory Validation &amp; Admission Gates<a href="#section-3.2.2.2-11" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-12">To resolve the conflict and ensure network safety, ICON Control routes the proposed actions through scenario-specific admission gates:<a href="#section-3.2.2.2-12" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.2.2.2-13">
-<li id="section-3.2.2.2-13.1">
-                <p id="section-3.2.2.2-13.1.1">Digital Twin Simulation (Quality Optimization): The TE Steering proposal is tested against a Network Digital Twin (NDT) to verify that rerouting will not trigger downstream packet loss or SLA  violations.<a href="#section-3.2.2.2-13.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.2.2.2-13.2">
-                <p id="section-3.2.2.2-13.2.1">Change Admission Verification (Change Management): The Capacity Expansion request is checked against maintenance window policies, conflict locks, and change-management admission rules. Because Link B is locked for active traffic steering, the capacity change is automatically queued/deferred.<a href="#section-3.2.2.2-13.2.1" class="pilcrow">¶</a></p>
+              <li id="section-3.2.2.2-14.2">
+                <p id="section-3.2.2.2-14.2.1">Change Admission Verification (Change Management): The Capacity Expansion request is checked against maintenance window policies, conflict locks, and change-management admission rules. Because Link B is locked for active traffic steering, the capacity change is automatically queued/deferred.<a href="#section-3.2.2.2-14.2.1" class="pilcrow">¶</a></p>
 </li>
             </ol>
-<p id="section-3.2.2.2-14">Step 5: Runtime Intervention, Human-on-the-Loop Escalation &amp; Recovery<a href="#section-3.2.2.2-14" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-15">If an agent attempts to bypass validation or exhibits anomalous behavior, ICON Intervention executes real-time protection:<a href="#section-3.2.2.2-15" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.2.2.2-16">
-<li id="section-3.2.2.2-16.1">
-                <p id="section-3.2.2.2-16.1.1">Pre-Execution Command Interception: When the Capacity Expansion Agent attempts to push an unverified configuration command during the active TE steering window, ICON Intervention intercepts and blocks the malformed/conflicting command before it reaches the NEs.<a href="#section-3.2.2.2-16.1.1" class="pilcrow">¶</a></p>
+<p id="section-3.2.2.2-15">Step 5: Runtime Intervention, Human-on-the-Loop Escalation &amp; Recovery<a href="#section-3.2.2.2-15" class="pilcrow">¶</a></p>
+<p id="section-3.2.2.2-16">If an agent attempts to bypass validation or exhibits anomalous behavior, ICON Intervention executes real-time protection:<a href="#section-3.2.2.2-16" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.2.2-17">
+<li id="section-3.2.2.2-17.1">
+                <p id="section-3.2.2.2-17.1.1">Pre-Execution Command Interception: When the Capacity Expansion Agent attempts to push an unverified configuration command during the active TE steering window, ICON Intervention intercepts and blocks the malformed/conflicting command before it reaches the NEs.<a href="#section-3.2.2.2-17.1.1" class="pilcrow">¶</a></p>
 </li>
-              <li id="section-3.2.2.2-16.2">
-                <p id="section-3.2.2.2-16.2.1">Human-on-the-Loop Escalation: Because capacity expansion carries high operational risk, the AI Guardrail Assistant compiles a concise Risk Summary (highlighting the conflict, NDT simulation results, and trust scores) and routes it to the Plan Dept / Human Operator for explicit approval.<a href="#section-3.2.2.2-16.2.1" class="pilcrow">¶</a></p>
+              <li id="section-3.2.2.2-17.2">
+                <p id="section-3.2.2.2-17.2.1">Human-on-the-Loop Escalation: Because capacity expansion carries high operational risk, the AI Guardrail Assistant compiles a concise Risk Summary (highlighting the conflict, NDT simulation results, and trust scores) and routes it to the Plan Dept / Human Operator for explicit approval.<a href="#section-3.2.2.2-17.2.1" class="pilcrow">¶</a></p>
 </li>
-              <li id="section-3.2.2.2-16.3">
-                <p id="section-3.2.2.2-16.3.1">Automated Agent Rollback: Once approved and executed after the traffic surge subsides, ICON Observability monitors post-change NE telemetry. If Intelligent Flow Perception detects unexpected jitter or policy non-compliance, ICON Intervention triggers an immediate Agent Rollback, reverting the NE configuration to its last known safe state and logging the incident for audit.<a href="#section-3.2.2.2-16.3.1" class="pilcrow">¶</a></p>
+              <li id="section-3.2.2.2-17.3">
+                <p id="section-3.2.2.2-17.3.1">Automated Agent Rollback: Once approved and executed after the traffic surge subsides, ICON Observability monitors post-change NE telemetry. If Intelligent Flow Perception detects unexpected jitter or policy non-compliance, ICON Intervention triggers an immediate Agent Rollback, reverting the NE configuration to its last known safe state and logging the incident for audit.<a href="#section-3.2.2.2-17.3.1" class="pilcrow">¶</a></p>
 </li>
             </ol>
-<div class="alignLeft art-text artwork" id="section-3.2.2.2-17">
+<div class="alignLeft art-text artwork" id="section-3.2.2.2-18">
 <pre>
                          +----------------------+
                          |AI Guardrail Assistant|
@@ -2011,7 +2001,7 @@ full execution trace is escalated to a Human Operator for review.<a href="#secti
         |         NEs: Intelligent Flow Perception        |
         |                                                 |
         +-------------------------------------------------+
-</pre><a href="#section-3.2.2.2-17" class="pilcrow">¶</a>
+</pre><a href="#section-3.2.2.2-18" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
