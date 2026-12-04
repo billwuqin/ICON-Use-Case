@@ -17,7 +17,7 @@ keyword:
  - Artificial Intelligence
  - Use Cases
 
-author: 
+author:
 -
   fullname: Reza Rokui
   organization: Ciena
