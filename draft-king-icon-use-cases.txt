@@ -302,7 +302,7 @@ Table of Contents
      +--------+------------+          |                 |
      | ICON Observability  |          |                 |
      |     Process         |          +-----------------+
-     |(Continuous Logging) |                |Automaated or
+     |(Continuous Logging) |                |Automated or
      +--------+------------+                |Human Triggered
               |                             |Control&Intervention
     +---------|-----------------------------V---------------------+
