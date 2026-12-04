@@ -268,6 +268,7 @@ Step 2: Real-Time Intervention & Human-on-the-Loop Escalation
 Step 3: Agent Event Notifications (ICON Observability)
 
 Throughout the transaction, the Agent Gateway and TE Agent export structured telemetry to the Observability Collector:
+
 	* Reasoning Traces: The chain-of-thought logs showing how the agent equated a 30-second utilization spike with link failure.
 	* Tool-Call Logs: The exact PCEP/BGP payload blocked at the gateway.
 	* Baseline Drift Metrics: Deviation scores comparing the agent's behavior against expected operational baselines.
@@ -277,9 +278,12 @@ Step 4: Failure Evaluation & Attribution
 
 1. The Agent Failure Detector ingests the logs from the Observability Collector and flags the event as a confirmed Misclassification / False Positive.
 2. The Agent Attribution Engine analyzes the reasoning trace alongside the raw network telemetry to pinpoint why the agent failed:
+
    * Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal context (it evaluated instantaneous bursts rather than sustained 5-minute averages).
-3. The Attribution Engine generates a structured Optimization Update:
+4. The Attribution Engine generates a structured Optimization Update:
+
    * Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.
+
 	  * Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3 consecutive polling intervals before triggering a TE reroute).
 
 Step 5: Incremental Improvement (ICON Control)
@@ -431,6 +435,7 @@ Step 3: Control (Dynamic Policy Enforcement)
 1. Rule Generation: Triggered by the trust-score drop, the Control & Policy Generator formulates a tightened runtime guardrail policy.
 2. Policy Push: The Supervisory Plane sends a Control Signal to the Static & Dynamic Guardrail PEP (Policy Enforcement Point) at the Agent Gateway.
 3. Scope & Precedence Enforcement:
+
     * The gateway updates Agent A's active permissions in real time: read-only diagnostic commands are permitted, while all write/modify commands are blocked.
 	* The PEP enforces delegation bounds and authority precedence, ensuring that Supervisory Plane rules strictly override any sub-agent instructions Agent A tries to pass to Agent B.
 
@@ -440,6 +445,7 @@ Step 4: Intervene (Mid-Workflow Interruption & Recovery)
    via Agent B to "reset" the network state.
 3. Immediate Interception: Detecting immediate operational risk, the Supervisory Plane triggers a live Intervention Signal to the gateway.
 4. Session Termination & Isolation:
+
     * Halt: The gateway blocks the flush_routing_table call before it reaches Agent B or southbound network tools.
 	* Isolate: The gateway revokes and terminates Agent A's active session token, severing its access to southbound tools.
 	* Recover & Escalate: If any partial state changes occurred earlier in the chain, compensating rollback actions are triggered to restore a safe network state, and an alert with the
