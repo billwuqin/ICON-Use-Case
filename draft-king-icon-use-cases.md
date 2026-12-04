@@ -76,7 +76,7 @@ Specifically, it addresses three core pillars necessary for safe autonomous netw
 ## Key Operational Challenges
 
 Based on initial use case analysis across AI-assisted and multi-agent network workflows, the ICON effort identifies
-the following key gaps in existing operational tooling:
+the following key gaps in existing operational tooling and protocols:
 
 * Limited Decision Transparency: Insufficient visibility into the step-by-step planning, tool selection, and reasoning
   processes of autonomous agents.
@@ -269,22 +269,19 @@ Step 3: Agent Event Notifications (ICON Observability)
 
 Throughout the transaction, the Agent Gateway and TE Agent export structured telemetry to the Observability Collector:
 
-	* Reasoning Traces: The chain-of-thought logs showing how the agent equated a 30-second utilization spike with link failure.
-	* Tool-Call Logs: The exact PCEP/BGP payload blocked at the gateway.
-	* Baseline Drift Metrics: Deviation scores comparing the agent's behavior against expected operational baselines.
-	* Operator Feedback: The explicit rejection label from the human operator.
+* Reasoning Traces: The chain-of-thought logs showing how the agent equated a 30-second utilization spike with link failure.
+* Tool-Call Logs: The exact PCEP/BGP payload blocked at the gateway.
+* Baseline Drift Metrics: Deviation scores comparing the agent's behavior against expected operational baselines.
+* Operator Feedback: The explicit rejection label from the human operator.
 
 Step 4: Failure Evaluation & Attribution
 
 1. The Agent Failure Detector ingests the logs from the Observability Collector and flags the event as a confirmed Misclassification / False Positive.
 2. The Agent Attribution Engine analyzes the reasoning trace alongside the raw network telemetry to pinpoint why the agent failed:
-
-   * Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal context (it evaluated instantaneous bursts rather than sustained 5-minute averages).
+* Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal context (it evaluated instantaneous bursts rather than sustained 5-minute averages).
 4. The Attribution Engine generates a structured Optimization Update:
-
-   * Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.
-
-	  * Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3 consecutive polling intervals before triggering a TE reroute).
+* Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.
+* Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3 consecutive polling intervals before triggering a TE reroute).
 
 Step 5: Incremental Improvement (ICON Control)
 
@@ -436,8 +433,8 @@ Step 3: Control (Dynamic Policy Enforcement)
 2. Policy Push: The Supervisory Plane sends a Control Signal to the Static & Dynamic Guardrail PEP (Policy Enforcement Point) at the Agent Gateway.
 3. Scope & Precedence Enforcement:
 
-    * The gateway updates Agent A's active permissions in real time: read-only diagnostic commands are permitted, while all write/modify commands are blocked.
-	* The PEP enforces delegation bounds and authority precedence, ensuring that Supervisory Plane rules strictly override any sub-agent instructions Agent A tries to pass to Agent B.
+* The gateway updates Agent A's active permissions in real time: read-only diagnostic commands are permitted, while all write/modify commands are blocked.
+* The PEP enforces delegation bounds and authority precedence, ensuring that Supervisory Plane rules strictly override any sub-agent instructions Agent A tries to pass to Agent B.
 
 Step 4: Intervene (Mid-Workflow Interruption & Recovery)
 
@@ -446,12 +443,12 @@ Step 4: Intervene (Mid-Workflow Interruption & Recovery)
 2. Immediate Interception: Detecting immediate operational risk, the Supervisory Plane triggers a live Intervention Signal to the gateway.
 3. Session Termination & Isolation:
 
-    * Halt: The gateway blocks the flush_routing_table call before it reaches Agent B or southbound network tools.
+* Halt: The gateway blocks the flush_routing_table call before it reaches Agent B or southbound network tools.
 
-	* Isolate: The gateway revokes and terminates Agent A's active session token, severing its access to southbound tools.
+* Isolate: The gateway revokes and terminates Agent A's active session token, severing its access to southbound tools.
 
-	* Recover & Escalate: If any partial state changes occurred earlier in the chain, compensating rollback actions are triggered to restore a safe network state, and an alert with the
-      full execution trace is escalated to a Human Operator for review.
+* Recover & Escalate: If any partial state changes occurred earlier in the chain, compensating rollback actions are triggered to restore a safe network state, and an alert with the
+  full execution trace is escalated to a Human Operator for review.
 
 ~~~~
    +----------------------------------------------+
@@ -509,8 +506,8 @@ Before either task agent interacts with the underlying Network Elements (NEs), a
 1. RBAC Boundary Enforcement: ICON Control verifies the identity and role of each ephemeral agent.
 2. Target & Tool Scoping:
 
-     * The TE Steering Agent is restricted strictly to routing-table query tools and path-steering APIs scoped to the affected metro backhaul service.
-	 * The Capacity Expansion Agent is scoped strictly to bandwidth-allocation tools for the specific trunk interface, blocking any unauthorized cross-domain tool invocations.
+* The TE Steering Agent is restricted strictly to routing-table query tools and path-steering APIs scoped to the affected metro backhaul service.
+* The Capacity Expansion Agent is scoped strictly to bandwidth-allocation tools for the specific trunk interface, blocking any unauthorized cross-domain tool invocations.
 
 Step 2: Continuous Behavior Observability & Duty Attribution
 
@@ -523,8 +520,8 @@ Step 3: Inter-Agent Conflict Detection & Policy Evaluation
 
 Both task agents generate concurrent execution plans targeting the same metro backhaul segment:
 
-     * TE Steering Agent proposes shifting 40 Gbps of traffic onto Link B.
-     * Capacity Expansion Agent simultaneously proposes taking Link B briefly offline/re-indexing to upgrade its optical channel capacity.
+* TE Steering Agent proposes shifting 40 Gbps of traffic onto Link B.
+* Capacity Expansion Agent simultaneously proposes taking Link B briefly offline/re-indexing to upgrade its optical channel capacity.
 
 Guardrail Action: ICON Control inspects the concurrent outputs before execution, detects a resource and state conflict (rerouting traffic onto a link scheduled for modification), and flags a policy violation.
 
