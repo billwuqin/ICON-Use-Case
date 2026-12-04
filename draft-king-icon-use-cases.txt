@@ -730,10 +730,10 @@ Legend
    Step 3: Inter-Agent Conflict Detection & Policy Evaluation
 
    Both task agents generate concurrent execution plans targeting the
-   same metro backhaul segment: * TE Steering Agent proposes shifting 40
-   Gbps of traffic onto Link B.  * Capacity Expansion Agent
-   simultaneously proposes taking Link B briefly offline/re-indexing to
-   upgrade its optical channel capacity.
+   same metro backhaul segment:
+
+ * TE Steering Agent proposes shifting 40 Gbps of traffic onto Link B.
+ * Capacity Expansion Agent simultaneously proposes taking Link B briefly offline/re-indexing to upgrade its optical channel capacity.
 
    Guardrail Action: ICON Control inspects the concurrent outputs before
    execution, detects a resource and state conflict (rerouting traffic
