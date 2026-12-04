@@ -127,11 +127,31 @@ any particular AI technique or implementation.
 
 The following terms are used in this document:
 
-* AI:
-: Artificial Intelligence aims to create systems capable of performing
-tasks that typically require human intelligence, such as understanding
-natural language, recognizing patterns, and making decisions.
+*  AI (Artificial Intelligence):
+: Systems capable of performing tasks
+  that typically require human intelligence, such as understanding
+  natural language, recognizing patterns, and making decisions.
 
+*  ICON Supervisor (Agent Supervision System):
+: The Control
+  Observability, and guardrail enforcement entity (or human-on-the-
+  loop interface) that monitors agent execution trajectories and
+  issues runtime intervention signals.
+
+*  Supervised Agent:
+: An autonomous network management agent whose
+  planning, tool invocations, and peer delegations are subject to
+  continuous observation, policy constraints, and runtime
+  intervention.
+
+*  AI Guardrail:
+:  A dynamic policy enforcement and safety verification
+  function that evaluates agent intent, reasoning provenance, and
+  proposed network state changes against operational boundaries.
+
+*  Agent Gateway: A mediation and policy-enforcement intermediary
+  governing cross-agent and cross-domain interactions in multi-agent
+  deployments.
 
 # ICON Use-cases
 
