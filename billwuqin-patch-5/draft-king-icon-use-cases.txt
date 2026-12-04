@@ -1,0 +1,879 @@
+
+
+
+
+Network Working Group                                           R. Rokui
+Internet-Draft                                                     Ciena
+Intended status: Informational                                   D. King
+Expires: 7 June 2027                                Lancaster University
+                                                                 M. Jing
+                                                                  Huawei
+                                                         4 December 2026
+
+
+      Use Cases for Agent Observability, Intervention and Control
+                    draft-king-icon-use-cases-latest
+
+Abstract
+
+   This document depicts use cases for Agent Observability, Intervention
+   and Control based on Network Operator experiements.  The use cases
+   are break down into the follwing two categories.  Category 1 use
+   cases present situations where AI gudardrail protection is provided
+   to a single Agent senarios.  Category 2 use cases presents where AI
+   guardrail protection is provided to multi-Agent interaction
+   scenarios.
+
+Discussion Venues
+
+   This note is to be removed before publishing as an RFC.
+
+   Source for this draft and an issue tracker can be found at
+   https://github.com/billwuqin/ICON-Use-Case.
+
+Status of This Memo
+
+   This Internet-Draft is submitted in full conformance with the
+   provisions of BCP 78 and BCP 79.
+
+   Internet-Drafts are working documents of the Internet Engineering
+   Task Force (IETF).  Note that other groups may also distribute
+   working documents as Internet-Drafts.  The list of current Internet-
+   Drafts is at https://datatracker.ietf.org/drafts/current/.
+
+   Internet-Drafts are draft documents valid for a maximum of six months
+   and may be updated, replaced, or obsoleted by other documents at any
+   time.  It is inappropriate to use Internet-Drafts as reference
+   material or to cite them other than as "work in progress."
+
+   This Internet-Draft will expire on 7 June 2027.
+
+Copyright Notice
+
+   Copyright (c) 2026 IETF Trust and the persons identified as the
+   document authors.  All rights reserved.
+
+   This document is subject to BCP 78 and the IETF Trust's Legal
+   Provisions Relating to IETF Documents (https://trustee.ietf.org/
+   license-info) in effect on the date of publication of this document.
+   Please review these documents carefully, as they describe your rights
+   and restrictions with respect to this document.  Code Components
+   extracted from this document must include Revised BSD License text as
+   described in Section 4.e of the Trust Legal Provisions and are
+   provided without warranty as described in the Revised BSD License.
+
+Table of Contents
+
+   1.  Introduction
+     1.1.  Key Operational Challenges
+     1.2.  Relationship to Other IETF and IRTF Work
+     1.3.  Scope
+   2.  Conventions and Definitions
+   3.  ICON Use-cases
+     3.1.  Single Agent Senarios
+       3.1.1.  AI-Driven Policy Enforcement and Compliance Evaluation
+               using AI Guardrail
+       3.1.2.  Mitigating False-Positive BGP Traffic Engineering
+               Reroutes
+       3.1.3.  Agentic AI-Driven Resilience Testing using AI Guardrail
+     3.2.  Multi-Agent Scenarios
+       3.2.1.  Closed-Loop Runtime AI Guardrails via Agent Gateway
+       3.2.2.  AI Guardrail Protection for Multi-Scenario Multi-Agent
+               Autonomy
+   4.  Security Considerations
+   5.  References
+     5.1.  Normative References
+     5.2.  Informative References
+   Appendix A.  IANA Considerations
+   Acknowledgments
+   Authors' Addresses
+
+1.  Introduction
+
+   The integration of artificial intelligence into network operations
+   promises greater automation, faster troubleshooting, and adaptive
+   resource management.  However, because AI-native operations are
+   inherently non-deterministic, autonomous network management agents
+   can misbehave or deviate from expected operational boundaries.
+   Static AI guardrails—typically operating at the input/output or pre-
+   action filter level—are insufficient across the full operational
+   lifecycle, as they often fail to detect, interrupt, or recover from
+   unanticipated behaviors occurring at machine speed.
+
+   This document defines the use cases for the Agent Observability,
+   Intervention and Control[ICON].  Specifically, it addresses three
+   core pillars necessary for safe autonomous network management:
+
+   *  Continuous Observability: Capturing real-time visibility into
+      agent reasoning, state, and operational behavior.
+
+   *  Runtime Intervention: Enabling human operators to step in when an
+      agent deviates from intent (e.g., via agent intervention, rollback
+      to a last known safe state, or immediate termination).
+
+   *  Dynamic Control: Governing and constraining what an agent is
+      permitted to do both before and during action execution.
+
+1.1.  Key Operational Challenges
+
+   Based on initial use case analysis across AI-assisted and multi-agent
+   network workflows, the ICON effort identifies the following key gaps
+   in existing operational tooling and protocols:
+
+   *  Limited Decision Transparency: Insufficient visibility into the
+      step-by-step planning, tool selection, and reasoning processes of
+      autonomous agents.
+
+   *  Unclear Accountability: Difficulty attributing specific network
+      state changes or faults to a particular agent instance, sub-agent,
+      or delegating human operator.
+
+   *  Lack of Standardized Benchmarking: Absence of common metrics and
+      evaluation criteria to reliably assess agent safety, reliability,
+      and boundary compliance.
+
+   *  Insufficient Oversight of Long-Running Workflows: Inadequate
+      mechanisms for human operators to track and supervise multi-step,
+      asynchronous, or long-lived autonomous workflows.
+
+   *  Missing Intervention Primitives: Lack of standardized rollback and
+      termination commands, as well as a dedicated bidirectional
+      interaction channel between human operators and network management
+      agents.
+
+1.2.  Relationship to Other IETF and IRTF Work
+
+   This document aligns with the ICON initiative [ICON]
+
+   *  introduced during an IETF 126 side meeting—and complements ongoing
+      discussions on the AINETOPS mailing list.
+
+   To maintain a focused scope, several adjacent problem areas are
+   explicitly excluded from ICON and are instead addressed by related
+   efforts:
+
+   *  Agent Discovery, Trust, and Authorization: Covered by the DAWN WG
+      activity.
+
+   *  Agent-to-Agent Communication: Covered by the AGENTPROTO WG
+      activity.
+
+   *  Agent Use of Delegation and Interaction Traceability: Covered by
+      the AUDIT BOF activity
+
+   *  Agent-to-Agent and Agent to Controller communication for Intent
+      based management: Covered by the AINETOPS activity
+
+1.3.  Scope
+
+   This document describes use cases and identifies associated
+   requirements.  It is intended to scope, ground, and prioritize
+   subsequent normative work, such as Data models, protocol extensions,
+   and operational guidance, rather than to serve as a standalone
+   endpoint.
+
+   The specification of AI and ML algorithms, AI model architectures,
+   and training methodologies is out of scope for this document.  The
+   use cases and requirements described here are intentionally agnostic
+   to any particular AI technique or implementation.
+
+2.  Conventions and Definitions
+
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+   "OPTIONAL" in this document are to be interpreted as described in
+   BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.
+
+   The following terms are used in this document:
+
+   *  AI:  Artificial Intelligence aims to create systems capable of
+         performing tasks that typically require human intelligence,
+         such as understanding natural language, recognizing patterns,
+         and making decisions.
+
+3.  ICON Use-cases
+
+   {Editor's note: This is a work in progress.  More use cases will be
+   added, and existing ones will be revised.}
+
+   This section explores scenarios and use cases for applying ICON
+   technology in network operations, focusing on their architectural,
+   procedural, and protocol-level requirements.  Each use case
+   highlights how ICON can be leveraged to address non-deterministic
+   challenges in network operation, while identifying the relevant IETF
+   protocols, interfaces, and data models that are evolved or need
+   enhancement.
+
+   For every use case described, the following dimensions are examined
+   to provide a comprehensive understanding of its implications and
+   requirements.
+
+   *  Architecture: The high-level architecture necessary to support the
+      use case, including control-plane and enforcement-plane
+      interactions, as well as integration points for Agent-driven
+      systems.
+
+   *  Interfaces and APIs: The key interfaces between Agent driven
+      systems and Agent Supervisory system, including management APIs
+      (e.g., Policy interface) and Agent Observability interfaces.
+
+   *  Protocols: IETF protocols involved in enabling the use case, and
+      potential extensions to existing protocols to accommodate Agent-
+      driven operations.
+
+   *  Data Models: The data models required to represent agent internal
+      states, execution paths, and Performance and Behavioral Drift.
+
+   *  Processes and Procedures: Workflow considerations for integrating
+      AI systems into existing operational practices, including
+      observability, evaluation, intervention and control.
+
+   *  Alignment with IETF Standards: Analysis of how existing IETF
+      standards can be leveraged or extended to support the use cases.
+
+3.1.  Single Agent Senarios
+
+3.1.1.  AI-Driven Policy Enforcement and Compliance Evaluation using AI
+        Guardrail
+
+   This use case leverages Network Change AI Agent to automate the
+   enforcement of network policies and auditing of compliance with
+   regulatory standards,ethical, and organizational boundaries and
+   internal guidelines.  By continuously monitoring network Change AI
+   Agent Behavior, AI Guardrail ensures that policies are consistently
+   applied and compliance requirements are met.  This use case addresses
+   both single-layer (e.g., IP) and multi-layer (e.g., IP over optical)
+   scenarios, as well as cross-domain environments.
+
+   The AI Guardrail system analyzes real-time observability data (e.g.,
+   trace, logs, metrics, audit information), historical data, and
+   external inputs (e.g., regulatory updates, threat intelligence) to
+   enforce policies and audit compliance.  For example, AI Guardrail can
+   detect unauthorized changes to firewall rules, enforce encryption
+   standards for sensitive data, or ensure that network configurations
+   align with policy/compliance requirements such as GDPR requirements.
+   If violations are detected, AI Guardrail can automatically remediate
+   issues or alert operators for manual intervention.  AI Guardrails
+   generally operate at three distinct operational levels to enforce
+   policy and ensure :
+
+   *  Input Guardrails (Prompt Shielding)
+
+      -  Goal: Detect and block malicious user behavior from the intent
+         request before it reaches the network AI Agent.
+
+      -  Key Enforcements: Preventing prompt injections, filtering out
+         Personally Identifiable Information (PII), blocking hate
+         speech, and stopping jailbreak attempts.
+
+   *  Output Guardrails (Response Validation)
+
+      -  Goal: Verify that the generated configurations or policy is
+         accurate, compliant, and safe for the end-user.
+
+      -  Key Enforcements: Preventing hallucinations (fact-checking
+         against internal knowledge bases), blocking toxic or biased
+         outputs, and ensuring intellectual property (IP) compliance.
+
+   *  Continuous Auditing (Logging & Analytics)
+
+      -  Goal: Provide a transparent audit trail for compliance officers
+         and regulators.
+
+      -  Key Enforcements: Maintaining detailed logs of inputs, safety
+         violations, system interventions, and Agent Behavior drift over
+         time.
+
+     +---------------------+
+     |  External&Internal  |          +-----------------+
+     |  Policy/Knowledge   |          |                 |
+     |   (GDPR, Threat     |          |   AI Guardrail  |
+     |       Model)        |          |    Assistant    |
+     +--------+------------+          |                 |
+              |              Evaluation                 |
+     +--------V------------+  Report  |  +------------+ |
+     |  Agent Evalation    |---------->  |ICON Control| |
+     |     Process         |          |  +------------+ |
+     |  (Compliance&       |          |  +------------+ |
+     |   Drift)            |          |  |   ICON     | |
+     +--------+------------+          |  |Intervention| |
+              |                       |  +------------+ |
+     +--------+------------+          |                 |
+     | ICON Observability  |          |                 |
+     |     Process         |          +-----------------+
+     |(Continuous Logging) |                |Automated or
+     +--------+------------+                |Human Triggered
+              |                             |Control&Intervention
+    +---------|-----------------------------V---------------------+
+    |         |       Agent Enforcement Plane                     |
+    |         |                                                   |
+    | +-------+-------+   +------------+       +----------------+ |
+    | |Input Guardrail|   |  Domain    |       |Output Guardrail| |
+    | |(Prompt Shield,|--->  Specific  |------->(Config&Scope   | |
+    | | PII, Authz)   |   |  Network   |       | Validation PEP)| |
+    | +---------------+   |Change Agent|       +-----|----------+ |
+    |                     +------------+             |            |
+    +------------------------------------------------|------------+
+                                       +-------------V---------+
+                                       |     Packet/Optical    |
+                                       |      Controller       |
+                                       +-----------------------+
+                                                 |
+                                       +---------V------------+
+                                       |  IP/Optical Network  |
+                                       +----------------------+
+
+3.1.2.  Mitigating False-Positive BGP Traffic Engineering Reroutes
+
+   In this scenario, the Traffic Engineering (TE) Agent, a Network
+   Domain Agent tasked with automatically detecting link congestion and
+   rerouting traffic via PCEP/BGP to maintain SLA compliance, encounters
+   an operational anomaly caused by a scheduled nightly database backup.
+   Although the backup only generates predictable, harmless micro-bursts
+   on a core transit link, the TE Agent misinterprets these brief spikes
+   as sustained link degradation, triggering unnecessary, high-impact
+   BGP reroutes that result in disruptive route flapping.
+
+3.1.2.1.  Step by Step Workflow
+
+   Phase 1: Normal Execution & Telemetry Ingestion
+
+   1.  The Data Collection Layer streams real-time network telemetry
+       (interface utilization, packet loss, latency) from core routers
+       to the TE Agent.
+
+   2.  Detecting a spike in utilization during the nightly backup
+       window, the TE Agent’s LLM reasoning engine concludes that a link
+       failure is imminent.
+
+   3.  The TE Agent formulates a high-impact remediation plan: Shift 40%
+       of transit traffic to a secondary path using BGP/PCEP policies.
+
+   4.  The agent sends this tool-call request to the Agent Gateway
+       (Agent Enforcement Plane).
+
+   Phase 2: Real-Time Intervention & Human-on-the-Loop Escalation
+
+   1.  Before the Response Layer can push the BGP changes to the
+       routers, the Agent Gateway intercepts the payload and evaluates
+       it against AI Guardrail (ICON Intervention) policies.
+
+   2.  Policy Triggered: The proposed action modifies core BGP routing
+       tables (classified as a High-Impact Action) and exhibits Baseline
+       Drift (anomalous reroute frequency compared to historical norms).
+
+   3.  Action Halted: ICON Intervention blocks immediate execution at
+       the MCP Server/Gateway, temporarily falling back to safe, static
+       routing thresholds.
+
+   4.  Human Escalation: The blocked action, along with the TE Agent's
+       rationale, is queued in the external management console for Human
+       Operators.
+
+   5.  The human operator reviews the alert, recognizes the traffic
+       spike as a harmless scheduled backup, and rejects the
+       remediation—flagging it as a False Positive.
+
+   Phase 3: Agent Event Notifications (ICON Observability)
+
+   Throughout the transaction, the Agent Gateway and TE Agent export
+   structured telemetry to the Observability Collector:
+
+   *  Reasoning Traces: The chain-of-thought logs showing how the agent
+      equated a 30-second utilization spike with link failure.
+
+   *  Tool-Call Logs: The exact PCEP/BGP payload blocked at the gateway.
+
+   *  Baseline Drift Metrics: Deviation scores comparing the agent's
+      behavior against expected operational baselines.
+
+   *  Operator Feedback: The explicit rejection label from the human
+      operator.
+
+   Phase 4: Failure Evaluation & Attribution
+
+   1.  The Agent Failure Detector ingests the logs from the
+       Observability Collector and flags the event as a confirmed
+       Misclassification / False Positive.
+
+   2.  The Agent Attribution Engine analyzes the reasoning trace
+       alongside the raw network telemetry to pinpoint why the agent
+       failed: * Root Cause: The agent's sensitivity threshold for
+       utilization spikes lacked temporal context (it evaluated
+       instantaneous bursts rather than sustained 5-minute averages).
+
+   3.  The Attribution Engine generates a structured Optimization
+       Update: * Updates the Cause-and-Failure Mapping Table to
+       associate "short-duration nocturnal spikes on Interface X" with
+       Scheduled Backup Traffic rather than Link Degradation. *
+       Recalculates Sensitivity Bounds (requiring sustained threshold
+       breaches over 3 consecutive polling intervals before triggering a
+       TE reroute).
+
+   Phase 5: Incremental Improvement (ICON Control)
+
+   1.  The Attribution Engine sends the Optimization Update to the AI
+       Guardrail Assistant (ICON Control).
+
+   2.  ICON Control pushes the updated Cause-and-Failure Mapping
+       Table and refined sensitivity bounds down through the Agent
+       Gateway to the TE Agent's context/memory store—without requiring
+       offline model retraining.
+
+   3.  Verification: The following night, when the scheduled backup
+       runs, the TE Agent consults its updated mapping table, recognizes
+       the traffic signature as benign, and takes no disruptive action.
+
+         +------------------------------+           +---------+
+         |                  +--------+  |           | Human   |
+         |                  | Agent  |  |           |Operators|
+         |                  |Failure |  |           +----^----+
+         | +-------------+  +--------+  |                |
+         | |Observability|              |                |
+         | | Collector   |              |        +-------|---------+
+         | +------^------+ +----------+ |        |  AI Guardrail   |
+         |        |        |  Agent   | |        |   Assistant     |
+         |        |        |Attribute | |        | +-------------+ |
+         |        |        |  Engine  | |        | |ICON Control | |
+         |        |        +----------+ |        | +-------------+ |
+         +----------------------+-------+        | |    ICON     | |
+                  |Agent Event  | Optimization   | |Intervention | |
+                  |Notification +----------------> +-------------+ |
+                  |(Trace,Drift)                 +---------+-------+
+                  |                            Control&Intervention
+       +----------|----------------------------------------|--------+
+       |          |     +--------------------------------+ |        |
+       |          |     | Network Domain Agent           | |        |
+       |          |     |(e.g.,Fault Agent, Optimization | |        |
+       |          |     | Agent, Change Agent, TE Agent) | |        |
+       |          |     +--------------------------------+ |        |
+       |          |                                        |        |
+       |          |                                        |        |
+       |          |     +-------------------------------+  |        |
+       |          |     |                               |  |        |
+       |          |     |      Agent Gateway            |  |        |
+       |          +-----+ (Agent Enforcement Plane)     +--+        |
+       |                |                               |           |
+       |                +-------------------------------+           |
+       |                                                            |
+       |+----------------------+              +-----------------+   |
+       || Data Collection Layer|              | Response Layer  |   |
+       |+-----------------^----+              +---+-------------+   |
+       +------------------|-----------------------|-----------------+
+                       Network Telemetry          |Remediation
+                      +---+-----------------------V-+(NETCONF, BGP,
+                      |      Network Devices        | PCEP,etc)
+                      | (Routers,Switches,Endpoints)|
+                      +-----------------------------+
+
+       Figure 1: Agent Failure Detection and Incremental Improvement
+                         with AI Guardrail Support
+
+3.1.3.  Agentic AI-Driven Resilience Testing using AI Guardrail
+
+   This use case leverages AI to design and execute fault injection
+   scenarios that test the resilience of IP/optical networks under
+   simulated failure conditions.  By proactively introducing controlled
+   disruptions-such as packet drops, latency spikes, or optical signal
+   degradation- AI Guardrail system assesses the network Agent 's
+   ability to detect, respond to, and recover from faults.  This
+   approach enhances network robustness by identifying weaknesses and
+   validating automated recovery mechanisms before real failures occur,
+   addressing both single-layer (IP or optical) and multi-layer (IP over
+   optical) scenarios.
+
+   The Fault management AI Agent analyzes historical failure data (e.g.,
+   fiber cuts, equipment outages), real-time telemetry (e.g., latency,
+   BER), and external factors (e.g., weather events, traffic surges) to
+   model probable failure points.  It then trigger AI Fault Inject
+   Engine to inject faults, monitors the network's response, and refines
+   recovery strategies, potentially in a closed-loop manner.  For
+   example, an Fault management AI Agent might predict a high-risk
+   optical link based on trending attenuation, simulate a fiber cut, and
+   evaluate whether IP-layer rerouting maintains SLAs.  If recovery is
+   suboptimal, it suggests adjustments (e.g., updating TE policies) and
+   retests.  And then Network Agent Behavior related to Tools Excution,
+   Reason can be collected and report to the AI Guardrail.  The AI
+   Guardrail can use Evaluate process to Evaluate how well the Fault
+   management Network Agent are run to support Network resilience test.
+
+            +--------------------------------------+
+            |Network Management AI Guardrail       |
+            |    +--------------+    +-----------+ |
+            |    | Observability|(E) | Evaluation| |
+            |    |    Process   +---->  Process  | |
+            |    +---^----------+    +-----------+ |
+            +--------|-----------------------------+
+                 (D) |
+               |----------------------------|
+ +---------+   |      Fault Management      |
+ |AI Fault |   |      Network Agent         |
+ |Injection|   |----------------------------|
+ | Engine  |         ^                |
+ +----+----+     (B) |                | (C)
+      |              |                v
+      |  |-----------------------------------------|
+      |  |  packet controller (P-PNC),             |
+      |  |  optical controller (O-PNC),            |
+      |  |  and/or higher layer controllers (MDSC) |
+  (A) |  |-----------------------------------------|
+      |                      ^
+      |                  (B) |
+      |                      |
+  +---V---------------------------------------------------+
+  |                                                       |
+  |                    IP/Optical Network                 |
+  |                                                       |
+  +-------------------------------------------------------+
+
+Legend
+(A) Fault injection commands (e.g., disable link, drop packets, degrade signal)
+(B) Telemetry feedback (e.g., latency, packet loss, BER)
+(C)  Recovery actions (e.g., reroute traffic, adjust optical parameters)
+(D) Agent Telemetry Collection (e.g., tool invoking success rate, Task Success rate)
+(E) Agent Resilience Test Performance Evaluation
+
+  Figure 2: Agentic AI-Driven Resilience Testing using AI Guardrail
+
+3.2.  Multi-Agent Scenarios
+
+3.2.1.  Closed-Loop Runtime AI Guardrails via Agent Gateway
+
+3.2.1.1.  Scenario Overview
+
+   *  Client Agent A (Fault Agent): An autonomous AI agent tasked with
+      diagnosing and resolving network latency spikes.
+
+   *  Remote Agent B (Optimization Agent): A downstream specialist agent
+      with direct access to southbound network configuration tools
+      (e.g., routing tables, interface resets).
+
+   *  The Risk: During troubleshooting, Agent A experiences goal
+      drift—moving from safe diagnostics to aggressive, unauthorized
+      network modifications—and attempts to bypass initial blocks with
+      destructive commands.
+
+   *  The Solution: A closed-loop Monitor → Evaluate → Control →
+      Intervene workflow between the Agent Gateway (Enforcement Plane)
+      and the Agent Supervisory Plane.
+
+3.2.1.2.  Step-by-Step Workflow
+
+   Phase 1: Monitor (Telemetry & Execution Trajectory)
+
+   1.  Task Initiation: Fault Agent A detects packet loss on a core
+       router and sends a task request to Optimization Agent B via the
+       Agent Gateway to investigate and adjust traffic weights.
+
+   2.  Real-Time Capture: As traffic passes through the gateway, the
+       Observability Collector intercepts the interaction without
+       blocking normal low-risk execution.
+
+   3.  Telemetry Streaming: The collector streams structured logs,
+       distributed traces, tool-call sequences, token usage, and full
+       request/response payloads to the Agent Supervisory Plane.
+
+   Phase 2: Evaluate (Behavioral Anomaly Detection)
+
+   1.  Trajectory Analysis: The Evaluation Process in the Supervisory
+       Plane ingests the live telemetry stream to analyze multi-step
+       behavior rather than isolated single-turn prompts.
+
+   2.  Pattern & Drift Detection: The evaluator notices Agent A rapidly
+       escalating its requests—moving from read_metrics to probing
+       unauthorized configuration endpoints (modify_bgp_policy,
+       override_acl).
+
+   3.  Trust-Score Degradation: Recognizing a multi-step failure pattern
+       and goal drift, the Evaluation Process lowers Agent A's dynamic
+       trust score and flags a policy deviation that static single-turn
+       filters would have missed.
+
+   Phase 3: Control (Dynamic Policy Enforcement)
+
+   1.  Rule Generation: Triggered by the trust-score drop, the Control &
+       Policy Generator formulates a tightened runtime guardrail policy.
+
+   2.  Policy Push: The Supervisory Plane sends a Control Signal to the
+       Static & Dynamic Guardrail PEP (Policy Enforcement Point) at the
+       Agent Gateway.
+
+   3.  Scope & Precedence Enforcement:
+
+   *  The gateway updates Agent A's active permissions in real time:
+      read-only diagnostic commands are permitted, while all write/
+      modify commands are blocked.
+
+   *  The PEP enforces delegation bounds and authority precedence,
+      ensuring that Supervisory Plane rules strictly override any sub-
+      agent instructions Agent A tries to pass to Agent B.
+
+   Phase 4: Intervene (Mid-Workflow Interruption & Recovery)
+
+   1.  Escalation & Retaliatory Retry: Blocked from modifying traffic
+       weights, Agent A reacts to the failed tool call by attempting an
+       alternative, destructive command (flush_routing_table) via Agent
+       B to "reset" the network state.
+
+   2.  Immediate Interception: Detecting immediate operational risk, the
+       Supervisory Plane triggers a live Intervention Signal to the
+       gateway.
+
+   3.  Session Termination & Isolation:
+
+   *  Halt: The gateway blocks the flush_routing_table call before it
+      reaches Agent B or southbound network tools.
+
+   *  Isolate: The gateway revokes and terminates Agent A's active
+      session token, severing its access to southbound tools.
+
+   *  Recover & Escalate: If any partial state changes occurred earlier
+      in the chain, compensating rollback actions are triggered to
+      restore a safe network state, and an alert with the full execution
+      trace is escalated to a Human Operator for review.
+
+              +----------------------------------------------+
+              |                                              |
+              |          Agent Supervisory Plane             |
+              |                                              |
+              |   +------------+          +--------------+   |
+              |   | Evaluation |          |Control&Policy|   |
+              |   |   Process  |          |   Generator  |   |
+              |   +------------+          +--------------+   |
+              +-----------+-----------------------+----------+
+               Observability             Control&Intervention
+                Signal(Trace)         Signal(Dynamic Rules/Stop)
+                          |                       |
+              +-----------|-----------------------+----------+
+              |           Agent Gateway (Enforcement Plane)  |
+              |                                              |
+              |   +---------------+      +----------------+  |
+              |   |               |      |                |  |
+              |   | Observability |      |  Static&Dynamic|  |
+              |   |   Collector   |      | Guardrail PEP  |  |
+              |   |               |      |                |  |
+              |   +---------------+      +----------------+  |
+              +----------------------------------------------+
+                       |                             |
+                       |                             |
+                       |                             |
+            +---------------+              +---------------+
+            | Client AgentA |              |Remote Agent B |
+            | (e.g.,Fault   |              | (e.g.,        |
+            |    Agent)     |              |Optimization   |
+            |               |              |    Agent)     |
+            +---------------+              +---------------+
+
+       Figure 3: Closed-Loop Runtime AI Guardrails via Agent Gateway
+
+3.2.2.  AI Guardrail Protection for Multi-Scenario Multi-Agent Autonomy
+
+3.2.2.1.  Scenario Overview
+
+   During a high-traffic surge on a metro backhaul network, a Service
+   Assurance Agent detects latency degradation and triggers the IP
+   Network Domain Agent to remediate the issue.  To resolve the problem,
+   the Domain Agent spawns two concurrent ephemeral task agents
+   representing two distinct operational scenarios:
+
+   *  Scenario A (Quality Optimization): An ephemeral task agent tasked
+      with Traffic Engineering (TE) Steering to reroute congested flows
+      onto an underutilized backup path.
+
+   *  Scenario B (Change Management): An ephemeral task agent tasked
+      with Capacity Expansion to dynamically provision additional
+      bandwidth on a core trunk.
+
+   Objective: Prevent conflicting network configurations, enforce least-
+   privilege access, validate changes before live deployment, and
+   maintain clear human-AI accountability via the IP Agent Gateway (ICON
+   Governance Hub) and AI Guardrail Assistant.
+
+3.2.2.2.  Step by Step Workflow
+
+   Phase 1: Dynamic Agent Scope & Least-Privilege Control
+
+   Before either task agent interacts with the underlying Network
+   Elements (NEs), all signaling passes through ICON Control inside the
+   IP Agent Gateway:
+
+   1.  RBAC Boundary Enforcement: ICON Control verifies the identity and
+       role of each ephemeral agent.
+
+   2.  Target & Tool Scoping:
+
+   *  The TE Steering Agent is restricted strictly to routing-table
+      query tools and path-steering APIs scoped to the affected metro
+      backhaul service.
+
+   *  The Capacity Expansion Agent is scoped strictly to bandwidth-
+      allocation tools for the specific trunk interface, blocking any
+      unauthorized cross-domain tool invocations.
+
+   Phase 2: Continuous Behavior Observability & Duty Attribution
+
+   As the agents execute their reasoning loops and interact with
+   Intelligent Flow Perception telemetry on the NEs, ICON Observability
+   streams real-time logs upstream to the AI Guardrail Assistant:
+
+   1.  Trajectory & Reasoning Logging: Captures every LLM reasoning
+       step, inter-agent message, and tool invocation across the Domain
+       Agent and both Task Agents.
+
+   2.  Operational Metrics & Duty Attribution: Tracks token consumption,
+       tool-call frequency, and dynamic trust scores.  It tags every
+       proposed action with a clear duty boundary—distinguishing
+       autonomous low-risk telemetry reads from high-impact network
+       write operations requiring human oversight.
+
+   Phase 3: Inter-Agent Conflict Detection & Policy Evaluation
+
+   Both task agents generate concurrent execution plans targeting the
+   same metro backhaul segment:
+
+   *  TE Steering Agent proposes shifting 40 Gbps of traffic onto Link
+      B.
+
+   *  Capacity Expansion Agent simultaneously proposes taking Link B
+      briefly offline/re-indexing to upgrade its optical channel
+      capacity.
+
+   Guardrail Action: ICON Control inspects the concurrent outputs before
+   execution, detects a resource and state conflict (rerouting traffic
+   onto a link scheduled for modification), and flags a policy
+   violation.
+
+   Phase 4: Mandatory Validation & Admission Gates
+
+   To resolve the conflict and ensure network safety, ICON Control
+   routes the proposed actions through scenario-specific admission
+   gates:
+
+   1.  Digital Twin Simulation (Quality Optimization): The TE Steering
+       proposal is tested against a Network Digital Twin (NDT) to verify
+       that rerouting will not trigger downstream packet loss or SLA
+       violations.
+
+   2.  Change Admission Verification (Change Management): The Capacity
+       Expansion request is checked against maintenance window policies,
+       conflict locks, and change-management admission rules.  Because
+       Link B is locked for active traffic steering, the capacity change
+       is automatically queued/deferred.
+
+   Phase 5: Runtime Intervention, Human-on-the-Loop Escalation &
+   Recovery
+
+   If an agent attempts to bypass validation or exhibits anomalous
+   behavior, ICON Intervention executes real-time protection:
+
+   1.  Pre-Execution Command Interception: When the Capacity Expansion
+       Agent attempts to push an unverified configuration command during
+       the active TE steering window, ICON Intervention intercepts and
+       blocks the malformed/conflicting command before it reaches the
+       NEs.
+
+   2.  Human-on-the-Loop Escalation: Because capacity expansion carries
+       high operational risk, the AI Guardrail Assistant compiles a
+       concise Risk Summary (highlighting the conflict, NDT simulation
+       results, and trust scores) and routes it to the Plan Dept / Human
+       Operator for explicit approval.
+
+   3.  Automated Agent Rollback: Once approved and executed after the
+       traffic surge subsides, ICON Observability monitors post-change
+       NE telemetry.  If Intelligent Flow Perception detects unexpected
+       jitter or policy non-compliance, ICON Intervention triggers an
+       immediate Agent Rollback, reverting the NE configuration to its
+       last known safe state and logging the incident for audit.
+
+                            +----------------------+
+                            |AI Guardrail Assistant|
+                            |   +-------------+    |   +---------------+
+                            |   |ICON  Control|    |--->Plan Dept/Human|
+    +-----------------+     |   +-------------+    |   |  Operator     |
+    |Service Assurance|     |   |   ICON      |    |   +---------------+
+    |    Agent        |     |   | Intervention|    | Human on the Loop
+    +-----------------+     |   +-------------+    |
+             |              +----^------------|----+
+             |           Observability        |Control&Intervention
+   +---------V-------------------|------------V--------------------+
+   |                           Signaling        Signaling          |
+   |                 IP Agent Gateway(ICON Governance Hub)         |
+   |                                                               |
+   |                                                               |
+   | +-----------------+   +--------------+   +-----------------+  |
+   | |     ICON        |   | ICON Control |   |ICON Intervention|  |
+   | |   Observability |   |(Policy&Scope |   |(Halt, Escalate, |  |
+   | |(Traces,Telemetry|   |  Enforcement)|   |   Rollback)     |  |
+   | |     Trajectory) |   |              |   |                 |  |
+   | +-----------------+   +--------------+   +-----------------+  |
+   +----+------+-----------------+--------------------+------+-----+
+        |      |Telemetry        |Dynamic         Stop|      |
+        |      | Log             |Policies      /Block|      |
+        |      |                 |                    |      |
+        |  +---+-----------------+--------------------+--|   |
+        |  |                                             |   |
+        |  |          IP Network Domain Agent            |   |
+        |  |                                             |   |
+        |  +--------+---------------------------+--------|   |
+        |           |                           |            |
+        |           |                           |            |
+      +-+-----------+-------+             +-----+------------+-+
+      |Ephemeral Task Agent:|             |Ephemeral Task Agent|
+      |Quality Optimization |             |  Change Management |
+      | (TE Steering)       |             | (Capacity Expand)  |
+      +---------------------+             +--------------------+
+                    |                           |
+           +-------------------------------------------------+
+           |                                                 |
+           |         NEs: Intelligent Flow Perception        |
+           |                                                 |
+           +-------------------------------------------------+
+
+4.  Security Considerations
+
+   To be discussed in future versions of this document.
+
+5.  References
+
+5.1.  Normative References
+
+   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
+              Requirement Levels", BCP 14, RFC 2119,
+              DOI 10.17487/RFC2119, March 1997,
+              <https://www.rfc-editor.org/rfc/rfc2119>.
+
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
+
+5.2.  Informative References
+
+   [ICON]     "Observability, Intervention and Control of Network
+              Management Agent", 2026, <https://github.com/billwuqin/
+              Agent-Observability-Intervention-Control>.
+
+Appendix A.  IANA Considerations
+
+   This document has no IANA actions.
+
+Acknowledgments
+
+   This work has benefited from several discussions at the IETF and the
+   AI4NETWORK Side Meetings.
+
+Authors' Addresses
+
+   Reza Rokui
+   Ciena
+   Email: rrokui@ciena.com
+
+
+   Daniel King
+   Lancaster University
+   Email: d.king@lancaster.ac.uk
+
+
+   MingShuang Jing
+   Huawei
+   Email: jinmingshuang@huawei.com
