@@ -414,7 +414,6 @@ Legend
 
 #### Step-by-Step Workflow
 
-
 Step 1: Monitor (Telemetry & Execution Trajectory)
 
 1. Task Initiation: Fault Agent A detects packet loss on a core router and sends a task request to Optimization Agent B via the Agent Gateway to investigate and adjust traffic weights.
@@ -425,7 +424,7 @@ Step 2: Evaluate (Behavioral Anomaly Detection)
 
 1. Trajectory Analysis: The Evaluation Process in the Supervisory Plane ingests the live telemetry stream to analyze multi-step behavior rather than isolated single-turn prompts.
 2. Pattern & Drift Detection: The evaluator notices Agent A rapidly escalating its requests—moving from read_metrics to probing unauthorized configuration endpoints (modify_bgp_policy, override_acl).
-3. Trust-Score Degradation: Recognizing a multi-step failure pattern and goal drift, the Evaluation Process lowers Agent A's dynamic trust score and flags a policy deviation that static single-turn filters would have missed.
+3. Trust-Score Degradation: Recognizing a multi-step failure pattern and goal drift, the Evaluation Process lowers Agent A's dynamic trust score and flags a policy deviation that static single-turn  filters would have missed.
 
 Step 3: Control (Dynamic Policy Enforcement)
 
@@ -438,7 +437,7 @@ Step 3: Control (Dynamic Policy Enforcement)
 Step 4: Intervene (Mid-Workflow Interruption & Recovery)
 
 1. Escalation & Retaliatory Retry: Blocked from modifying traffic weights, Agent A reacts to the failed tool call by attempting an alternative, destructive command (flush_routing_table)
-   via Agent B to   "reset" the network state.
+   via Agent B to "reset" the network state.
 3. Immediate Interception: Detecting immediate operational risk, the Supervisory Plane triggers a live Intervention Signal to the gateway.
 4. Session Termination & Isolation:
     * Halt: The gateway blocks the flush_routing_table call before it reaches Agent B or southbound network tools.
@@ -480,6 +479,97 @@ Step 4: Intervene (Mid-Workflow Interruption & Recovery)
  +---------------+              +---------------+
 ~~~~
 {: #agent-gateway title="Closed-Loop Runtime AI Guardrails via Agent Gateway" artwork-align="center"}
+
+### AI Guardrail Protection for Multi-Scenario Multi-Agent Autonomy
+
+### Scenario Overview
+
+During a high-traffic surge on a metro backhaul network, a Service Assurance Agent detects latency degradation and triggers the IP Network Domain Agent to remediate the issue. To resolve the problem, the Domain Agent spawns two concurrent ephemeral task agents representing two distinct operational scenarios:
+* Scenario A (Quality Optimization): An ephemeral task agent tasked with Traffic Engineering (TE) Steering to reroute congested flows onto an underutilized backup path.
+* Scenario B (Change Management): An ephemeral task agent tasked with Capacity Expansion to dynamically provision additional bandwidth on a core trunk.
+Objective: Prevent conflicting network configurations, enforce least-privilege access, validate changes before live deployment, and maintain clear human-AI accountability via the IP Agent Gateway (ICON Governance Hub) and AI Guardrail Assistant.
+
+#### Step by Step Workflow
+
+Step 1: Dynamic Agent Scope & Least-Privilege Control
+
+Before either task agent interacts with the underlying Network Elements (NEs), all signaling passes through ICON Control inside the IP Agent Gateway:
+1. RBAC Boundary Enforcement: ICON Control verifies the identity and role of each ephemeral agent.
+2. Target & Tool Scoping:
+    * The TE Steering Agent is restricted strictly to routing-table query tools and path-steering APIs scoped to the affected metro backhaul service.
+	* The Capacity Expansion Agent is scoped strictly to bandwidth-allocation tools for the specific trunk interface, blocking any unauthorized cross-domain tool invocations.
+
+Step 2: Continuous Behavior Observability & Duty Attribution
+
+As the agents execute their reasoning loops and interact with Intelligent Flow Perception telemetry on the NEs, ICON Observability streams real-time logs upstream to the AI Guardrail Assistant:
+1. Trajectory & Reasoning Logging: Captures every LLM reasoning step, inter-agent message, and tool invocation across the Domain Agent and both Task Agents.
+2. Operational Metrics & Duty Attribution: Tracks token consumption, tool-call frequency, and dynamic trust scores. It tags every proposed action with a clear duty boundary—distinguishing autonomous low-risk telemetry reads from high-impact network write operations requiring human oversight.
+
+Step 3: Inter-Agent Conflict Detection & Policy Evaluation
+
+Both task agents generate concurrent execution plans targeting the same metro backhaul segment:
+* TE Steering Agent proposes shifting 40 Gbps of traffic onto Link B.
+* Capacity Expansion Agent simultaneously proposes taking Link B briefly offline/re-indexing to upgrade its optical channel capacity.
+Guardrail Action: ICON Control inspects the concurrent outputs before execution, detects a resource and state conflict (rerouting traffic onto a link scheduled for modification), and flags a policy violation.
+
+Step 4: Mandatory Validation & Admission Gates
+
+To resolve the conflict and ensure network safety, ICON Control routes the proposed actions through scenario-specific admission gates:
+1. Digital Twin Simulation (Quality Optimization): The TE Steering proposal is tested against a Network Digital Twin (NDT) to verify that rerouting will not trigger downstream packet loss or SLA violations.
+2. Change Admission Verification (Change Management): The Capacity Expansion request is checked against maintenance window policies, conflict locks, and change-management admission rules. Because Link B is locked for active traffic steering, the capacity change is automatically queued/deferred.
+
+Step 5: Runtime Intervention, Human-on-the-Loop Escalation & Recovery
+
+If an agent attempts to bypass validation or exhibits anomalous behavior, ICON Intervention executes real-time protection:
+1. Pre-Execution Command Interception: When the Capacity Expansion Agent attempts to push an unverified configuration command during the active TE steering window, ICON Intervention intercepts and blocks the malformed/conflicting command before it reaches the NEs.
+2. Human-on-the-Loop Escalation: Because capacity expansion carries high operational risk, the AI Guardrail Assistant compiles a concise Risk Summary (highlighting the conflict, NDT simulation results, and trust scores) and routes it to the Plan Dept / Human Operator for explicit approval.
+3. Automated Agent Rollback: Once approved and executed after the traffic surge subsides, ICON Observability monitors post-change NE telemetry. If Intelligent Flow Perception detects unexpected jitter or policy non-compliance, ICON Intervention triggers an immediate Agent Rollback, reverting the NE configuration to its last known safe state and logging the incident for audit.
+
+~~~~
+                         +----------------------+
+                         |AI Guardrail Assistant|
+                         |   +-------------+    |   +---------------+
+                         |   |ICON  Control|    |--->Plan Dept/Human|
+ +-----------------+     |   +-------------+    |   |  Operator     |
+ |Service Assurance|     |   |   ICON      |    |   +---------------+
+ |    Agent        |     |   | Intervention|    | Human on the Loop
+ +-----------------+     |   +-------------+    |
+          |              +----^------------|----+
+          |           Observability        |Control&Intervention
++---------V-------------------|------------V--------------------+
+|                           Signaling        Signaling          |
+|                 IP Agent Gateway(ICON Governance Hub)         |
+|                                                               |
+|                                                               |
+| +-----------------+   +--------------+   +-----------------+  |
+| |     ICON        |   | ICON Control |   |ICON Intervention|  |
+| |   Observability |   |(Policy&Scope |   |(Halt, Escalate, |  |
+| |(Traces,Telemetry|   |  Enforcement)|   |   Rollback)     |  |
+| |     Trajectory) |   |              |   |                 |  |
+| +-----------------+   +--------------+   +-----------------+  |
++----+------+-----------------+--------------------+------+-----+
+     |      |Telemetry        |Dynamic         Stop|      |
+     |      | Log             |Policies      /Block|      |
+     |      |                 |                    |      |
+     |  +---+-----------------+--------------------+--|   |
+     |  |                                             |   |
+     |  |          IP Network Domain Agent            |   |
+     |  |                                             |   |
+     |  +--------+---------------------------+--------|   |
+     |           |                           |            |
+     |           |                           |            |
+   +-+-----------+-------+             +-----+------------+-+
+   |Ephemeral Task Agent:|             |Ephemeral Task Agent|
+   |Quality Optimization |             |  Change Management |
+   | (TE Steering)       |             | (Capacity Expand)  |
+   +---------------------+             +--------------------+
+                 |                           |
+        +-------------------------------------------------+
+        |                                                 |
+        |         NEs: Intelligent Flow Perception        |
+        |                                                 |
+        +-------------------------------------------------+
+~~~~
 
 # Security Considerations
 
