@@ -162,7 +162,9 @@ of its implications and requirements.
 * Alignment with IETF Standards: Analysis of how existing IETF standards can be leveraged or extended to support the
                                  use cases.
 
-##  AI-Driven Policy Enforcement and Compliance Evaluation using AI Guardrail
+## Single Agent Senarios
+
+###  AI-Driven Policy Enforcement and Compliance Evaluation using AI Guardrail
 
 This use case leverages Network Change AI Agent to automate the enforcement of network policies and
 auditing of compliance with regulatory standards,ethical, and organizational boundaries and internal
@@ -242,11 +244,11 @@ at three distinct operational levels to enforce policy and ensure :
 ~~~~
 
 
-## Mitigating False-Positive BGP Traffic Engineering Reroutes
+### Mitigating False-Positive BGP Traffic Engineering Reroutes
 
 In this scenario, the Traffic Engineering (TE) Agent, a Network Domain Agent tasked with automatically detecting link congestion and rerouting traffic via PCEP/BGP to maintain SLA compliance, encounters an operational anomaly caused by a scheduled nightly database backup. Although the backup only generates predictable, harmless micro-bursts on a core transit link, the TE Agent misinterprets these brief spikes as sustained link degradation, triggering unnecessary, high-impact BGP reroutes that result in disruptive route flapping.
 
-### Step by Step Workflow
+#### Step by Step Workflow
 
 Step 1: Normal Execution & Telemetry Ingestion
 
@@ -334,7 +336,7 @@ Step 5: Incremental Improvement (ICON Control)
 {: #assurance-guardrail title="Agent Failure Detection and Incremental Improvement with AI Guardrail Support" artwork-align="center"}
 
 
-## Agentic AI-Driven Resilience Testing using AI Guardrail
+### Agentic AI-Driven Resilience Testing using AI Guardrail
 
 This use case leverages AI to design and execute fault injection
 scenarios that test the resilience of IP/optical networks under
@@ -399,6 +401,85 @@ Legend
 ~~~~
 {: #resilience-guardrail title="Agentic AI-Driven Resilience Testing using AI Guardrail" artwork-align="center"}
 
+## Multi-Agent Scenarios
+
+### Closed-Loop Runtime AI Guardrails via  Agent Gateway
+
+#### Scenario Overview
+
+* Client Agent A (Fault Agent): An autonomous AI agent tasked with diagnosing and resolving network latency spikes.
+* Remote Agent B (Optimization Agent): A downstream specialist agent with direct access to southbound network configuration tools (e.g., routing tables, interface resets).
+* The Risk: During troubleshooting, Agent A experiences goal drift—moving from safe diagnostics to aggressive, unauthorized network modifications—and attempts to bypass initial blocks with destructive commands.
+* The Solution: A closed-loop Monitor → Evaluate → Control → Intervene workflow between the Agent Gateway (Enforcement Plane) and the Agent Supervisory Plane.
+
+#### Step-by-Step Workflow
+
+
+Step 1: Monitor (Telemetry & Execution Trajectory)
+
+1. Task Initiation: Fault Agent A detects packet loss on a core router and sends a task request to Optimization Agent B via the Agent Gateway to investigate and adjust traffic weights.
+2. Real-Time Capture: As traffic passes through the gateway, the Observability Collector intercepts the interaction without blocking normal low-risk execution.
+3. Telemetry Streaming: The collector streams structured logs, distributed traces, tool-call sequences, token usage, and full request/response payloads to the Agent Supervisory Plane.
+
+Step 2: Evaluate (Behavioral Anomaly Detection)
+
+1. Trajectory Analysis: The Evaluation Process in the Supervisory Plane ingests the live telemetry stream to analyze multi-step behavior rather than isolated single-turn prompts.
+2. Pattern & Drift Detection: The evaluator notices Agent A rapidly escalating its requests—moving from read_metrics to probing unauthorized configuration endpoints (modify_bgp_policy, override_acl).
+3. Trust-Score Degradation: Recognizing a multi-step failure pattern and goal drift, the Evaluation Process lowers Agent A's dynamic trust score and flags a policy deviation that static single-turn filters would have missed.
+
+Step 3: Control (Dynamic Policy Enforcement)
+
+1. Rule Generation: Triggered by the trust-score drop, the Control & Policy Generator formulates a tightened runtime guardrail policy.
+2. Policy Push: The Supervisory Plane sends a Control Signal to the Static & Dynamic Guardrail PEP (Policy Enforcement Point) at the Agent Gateway.
+3. Scope & Precedence Enforcement:
+    * The gateway updates Agent A's active permissions in real time: read-only diagnostic commands are permitted, while all write/modify commands are blocked.
+	* The PEP enforces delegation bounds and authority precedence, ensuring that Supervisory Plane rules strictly override any sub-agent instructions Agent A tries to pass to Agent B.
+
+Step 4: Intervene (Mid-Workflow Interruption & Recovery)
+
+1. Escalation & Retaliatory Retry: Blocked from modifying traffic weights, Agent A reacts to the failed tool call by attempting an alternative, destructive command (flush_routing_table)
+   via Agent B to   "reset" the network state.
+3. Immediate Interception: Detecting immediate operational risk, the Supervisory Plane triggers a live Intervention Signal to the gateway.
+4. Session Termination & Isolation:
+    * Halt: The gateway blocks the flush_routing_table call before it reaches Agent B or southbound network tools.
+	* Isolate: The gateway revokes and terminates Agent A's active session token, severing its access to southbound tools.
+	* Recover & Escalate: If any partial state changes occurred earlier in the chain, compensating rollback actions are triggered to restore a safe network state, and an alert with the
+      full execution trace is escalated to a Human Operator for review.
+
+~~~~
+   +----------------------------------------------+
+   |                                              |
+   |          Agent Supervisory Plane             |
+   |                                              |
+   |   +------------+          +--------------+   |
+   |   | Evaluation |          |Control&Policy|   |
+   |   |   Process  |          |   Generator  |   |
+   |   +------------+          +--------------+   |
+   +-----------+-----------------------+----------+
+    Observability             Control&Intervention
+     Signal(Trace)         Signal(Dynamic Rules/Stop)
+               |                       |
+   +-----------|-----------------------+----------+
+   |           Agent Gateway (Enforcement Plane)  |
+   |                                              |
+   |   +---------------+      +----------------+  |
+   |   |               |      |                |  |
+   |   | Observability |      |  Static&Dynamic|  |
+   |   |   Collector   |      | Guardrail PEP  |  |
+   |   |               |      |                |  |
+   |   +---------------+      +----------------+  |
+   +----------------------------------------------+
+            |                             |
+            |                             |
+            |                             |
+ +---------------+              +---------------+
+ | Client AgentA |              |Remote Agent B |
+ | (e.g.,Fault   |              | (e.g.,        |
+ |    Agent)     |              |Optimization   |
+ |               |              |    Agent)     |
+ +---------------+              +---------------+
+~~~~
+{: #agent-gateway title="Closed-Loop Runtime AI Guardrails via Agent Gateway" artwork-align="center"}
 
 # Security Considerations
 
