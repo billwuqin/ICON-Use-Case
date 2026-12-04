@@ -1897,30 +1897,64 @@ full execution trace is escalated to a Human Operator for review.<a href="#secti
 <a href="#section-3.2.2.2" class="section-number selfRef">3.2.2.2. </a><a href="#name-step-by-step-workflow-3" class="section-name selfRef">Step by Step Workflow</a>
             </h5>
 <p id="section-3.2.2.2-1">Step 1: Dynamic Agent Scope &amp; Least-Privilege Control<a href="#section-3.2.2.2-1" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-2">Before either task agent interacts with the underlying Network Elements (NEs), all signaling passes through ICON Control inside the IP Agent Gateway:
-1. RBAC Boundary Enforcement: ICON Control verifies the identity and role of each ephemeral agent.
-2. Target &amp; Tool Scoping:
-    * The TE Steering Agent is restricted strictly to routing-table query tools and path-steering APIs scoped to the affected metro backhaul service.
-        * The Capacity Expansion Agent is scoped strictly to bandwidth-allocation tools for the specific trunk interface, blocking any unauthorized cross-domain tool invocations.<a href="#section-3.2.2.2-2" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-3">Step 2: Continuous Behavior Observability &amp; Duty Attribution<a href="#section-3.2.2.2-3" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-4">As the agents execute their reasoning loops and interact with Intelligent Flow Perception telemetry on the NEs, ICON Observability streams real-time logs upstream to the AI Guardrail Assistant:
-1. Trajectory &amp; Reasoning Logging: Captures every LLM reasoning step, inter-agent message, and tool invocation across the Domain Agent and both Task Agents.
-2. Operational Metrics &amp; Duty Attribution: Tracks token consumption, tool-call frequency, and dynamic trust scores. It tags every proposed action with a clear duty boundary—distinguishing autonomous low-risk telemetry reads from high-impact network write operations requiring human oversight.<a href="#section-3.2.2.2-4" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-5">Step 3: Inter-Agent Conflict Detection &amp; Policy Evaluation<a href="#section-3.2.2.2-5" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-6">Both task agents generate concurrent execution plans targeting the same metro backhaul segment:
-* TE Steering Agent proposes shifting 40 Gbps of traffic onto Link B.
-* Capacity Expansion Agent simultaneously proposes taking Link B briefly offline/re-indexing to upgrade its optical channel capacity.<a href="#section-3.2.2.2-6" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-7">Guardrail Action: ICON Control inspects the concurrent outputs before execution, detects a resource and state conflict (rerouting traffic onto a link scheduled for modification), and flags a policy violation.<a href="#section-3.2.2.2-7" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-8">Step 4: Mandatory Validation &amp; Admission Gates<a href="#section-3.2.2.2-8" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-9">To resolve the conflict and ensure network safety, ICON Control routes the proposed actions through scenario-specific admission gates:
-1. Digital Twin Simulation (Quality Optimization): The TE Steering proposal is tested against a Network Digital Twin (NDT) to verify that rerouting will not trigger downstream packet loss or SLA violations.
-2. Change Admission Verification (Change Management): The Capacity Expansion request is checked against maintenance window policies, conflict locks, and change-management admission rules. Because Link B is locked for active traffic steering, the capacity change is automatically queued/deferred.<a href="#section-3.2.2.2-9" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-10">Step 5: Runtime Intervention, Human-on-the-Loop Escalation &amp; Recovery<a href="#section-3.2.2.2-10" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-11">If an agent attempts to bypass validation or exhibits anomalous behavior, ICON Intervention executes real-time protection:
-1. Pre-Execution Command Interception: When the Capacity Expansion Agent attempts to push an unverified configuration command during the active TE steering window, ICON Intervention intercepts and blocks the malformed/conflicting command before it reaches the NEs.
-2. Human-on-the-Loop Escalation: Because capacity expansion carries high operational risk, the AI Guardrail Assistant compiles a concise Risk Summary (highlighting the conflict, NDT simulation results, and trust scores) and routes it to the Plan Dept / Human Operator for explicit approval.
-3. Automated Agent Rollback: Once approved and executed after the traffic surge subsides, ICON Observability monitors post-change NE telemetry. If Intelligent Flow Perception detects unexpected jitter or policy non-compliance, ICON Intervention triggers an immediate Agent Rollback, reverting the NE configuration to its last known safe state and logging the incident for audit.<a href="#section-3.2.2.2-11" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-3.2.2.2-12">
+<p id="section-3.2.2.2-2">Before either task agent interacts with the underlying Network Elements (NEs), all signaling passes through ICON Control inside the IP Agent Gateway:<a href="#section-3.2.2.2-2" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.2.2-3">
+<li id="section-3.2.2.2-3.1">
+                <p id="section-3.2.2.2-3.1.1">RBAC Boundary Enforcement: ICON Control verifies the identity and role of each ephemeral agent.<a href="#section-3.2.2.2-3.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.2.2-3.2">
+                <p id="section-3.2.2.2-3.2.1">Target &amp; Tool Scoping:<a href="#section-3.2.2.2-3.2.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.2.2.2-3.2.2.1">
+                    <p id="section-3.2.2.2-3.2.2.1.1">The TE Steering Agent is restricted strictly to routing-table query tools and path-steering APIs scoped to the affected metro backhaul service.<a href="#section-3.2.2.2-3.2.2.1.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.2.2.2-3.2.2.1.2.1">
+                        <p id="section-3.2.2.2-3.2.2.1.2.1.1">The Capacity Expansion Agent is scoped strictly to bandwidth-allocation tools for the specific trunk interface, blocking any unauthorized cross-domain tool invocations.<a href="#section-3.2.2.2-3.2.2.1.2.1.1" class="pilcrow">¶</a></p>
+</li>
+                    </ul>
+</li>
+                </ul>
+</li>
+            </ol>
+<p id="section-3.2.2.2-4">Step 2: Continuous Behavior Observability &amp; Duty Attribution<a href="#section-3.2.2.2-4" class="pilcrow">¶</a></p>
+<p id="section-3.2.2.2-5">As the agents execute their reasoning loops and interact with Intelligent Flow Perception telemetry on the NEs, ICON Observability streams real-time logs upstream to the AI Guardrail Assistant:<a href="#section-3.2.2.2-5" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.2.2-6">
+<li id="section-3.2.2.2-6.1">
+                <p id="section-3.2.2.2-6.1.1">Trajectory &amp; Reasoning Logging: Captures every LLM reasoning step, inter-agent message, and tool invocation across the Domain Agent and both Task Agents.<a href="#section-3.2.2.2-6.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.2.2-6.2">
+                <p id="section-3.2.2.2-6.2.1">Operational Metrics &amp; Duty Attribution: Tracks token consumption, tool-call frequency, and dynamic trust scores. It tags every proposed action with a clear duty boundary—distinguishing autonomous low-risk telemetry reads from high-impact network write operations requiring human oversight.<a href="#section-3.2.2.2-6.2.1" class="pilcrow">¶</a></p>
+</li>
+            </ol>
+<p id="section-3.2.2.2-7">Step 3: Inter-Agent Conflict Detection &amp; Policy Evaluation<a href="#section-3.2.2.2-7" class="pilcrow">¶</a></p>
+<p id="section-3.2.2.2-8">Both task agents generate concurrent execution plans targeting the same metro backhaul segment:
+     * TE Steering Agent proposes shifting 40 Gbps of traffic onto Link B.
+     * Capacity Expansion Agent simultaneously proposes taking Link B briefly offline/re-indexing to upgrade its optical channel capacity.<a href="#section-3.2.2.2-8" class="pilcrow">¶</a></p>
+<p id="section-3.2.2.2-9">Guardrail Action: ICON Control inspects the concurrent outputs before execution, detects a resource and state conflict (rerouting traffic onto a link scheduled for modification), and flags a policy violation.<a href="#section-3.2.2.2-9" class="pilcrow">¶</a></p>
+<p id="section-3.2.2.2-10">Step 4: Mandatory Validation &amp; Admission Gates<a href="#section-3.2.2.2-10" class="pilcrow">¶</a></p>
+<p id="section-3.2.2.2-11">To resolve the conflict and ensure network safety, ICON Control routes the proposed actions through scenario-specific admission gates:<a href="#section-3.2.2.2-11" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.2.2-12">
+<li id="section-3.2.2.2-12.1">
+                <p id="section-3.2.2.2-12.1.1">Digital Twin Simulation (Quality Optimization): The TE Steering proposal is tested against a Network Digital Twin (NDT) to verify that rerouting will not trigger downstream packet loss or SLA violations.<a href="#section-3.2.2.2-12.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.2.2-12.2">
+                <p id="section-3.2.2.2-12.2.1">Change Admission Verification (Change Management): The Capacity Expansion request is checked against maintenance window policies, conflict locks, and change-management admission rules. Because Link B is locked for active traffic steering, the capacity change is automatically queued/deferred.<a href="#section-3.2.2.2-12.2.1" class="pilcrow">¶</a></p>
+</li>
+            </ol>
+<p id="section-3.2.2.2-13">Step 5: Runtime Intervention, Human-on-the-Loop Escalation &amp; Recovery<a href="#section-3.2.2.2-13" class="pilcrow">¶</a></p>
+<p id="section-3.2.2.2-14">If an agent attempts to bypass validation or exhibits anomalous behavior, ICON Intervention executes real-time protection:<a href="#section-3.2.2.2-14" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.2.2-15">
+<li id="section-3.2.2.2-15.1">
+                <p id="section-3.2.2.2-15.1.1">Pre-Execution Command Interception: When the Capacity Expansion Agent attempts to push an unverified configuration command during the active TE steering window, ICON Intervention intercepts and blocks the malformed/conflicting command before it reaches the NEs.<a href="#section-3.2.2.2-15.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.2.2-15.2">
+                <p id="section-3.2.2.2-15.2.1">Human-on-the-Loop Escalation: Because capacity expansion carries high operational risk, the AI Guardrail Assistant compiles a concise Risk Summary (highlighting the conflict, NDT simulation results, and trust scores) and routes it to the Plan Dept / Human Operator for explicit approval.<a href="#section-3.2.2.2-15.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.2.2-15.3">
+                <p id="section-3.2.2.2-15.3.1">Automated Agent Rollback: Once approved and executed after the traffic surge subsides, ICON Observability monitors post-change NE telemetry. If Intelligent Flow Perception detects unexpected jitter or policy non-compliance, ICON Intervention triggers an immediate Agent Rollback, reverting the NE configuration to its last known safe state and logging the incident for audit.<a href="#section-3.2.2.2-15.3.1" class="pilcrow">¶</a></p>
+</li>
+            </ol>
+<div class="alignLeft art-text artwork" id="section-3.2.2.2-16">
 <pre>
                          +----------------------+
                          |AI Guardrail Assistant|
@@ -1965,7 +1999,7 @@ full execution trace is escalated to a Human Operator for review.<a href="#secti
         |         NEs: Intelligent Flow Perception        |
         |                                                 |
         +-------------------------------------------------+
-</pre><a href="#section-3.2.2.2-12" class="pilcrow">¶</a>
+</pre><a href="#section-3.2.2.2-16" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
