@@ -143,9 +143,10 @@ Table of Contents
 
 1.2.  Relationship to Other IETF and IRTF Work
 
-   This document aligns with the ICON initiative [ICON] * introduced
-   during an IETF 126 side meeting—and complements ongoing discussions
-   on the AINETOPS mailing list.
+   This document aligns with the ICON initiative [ICON]
+
+   *  introduced during an IETF 126 side meeting—and complements ongoing
+      discussions on the AINETOPS mailing list.
 
    To maintain a focused scope, several adjacent problem areas are
    explicitly excluded from ICON and are instead addressed by related
@@ -245,14 +246,14 @@ Table of Contents
    both single-layer (e.g., IP) and multi-layer (e.g., IP over optical)
    scenarios, as well as cross-domain environments.
 
-   The AI Guardrail system analyzes real-time telemetry (e.g., trace,
-   logs, metrics, audit information), historical data, and external
-   inputs (e.g., regulatory updates, threat intelligence) to enforce
-   policies and audit compliance.  For example, AI Guardrail can detect
-   unauthorized changes to firewall rules, enforce encryption standards
-   for sensitive data, or ensure that network configurations align with
-   policy/compliance requirements such as GDPR requirements.  If
-   violations are detected, AI Guardrail can automatically remediate
+   The AI Guardrail system analyzes real-time observability data (e.g.,
+   trace, logs, metrics, audit information), historical data, and
+   external inputs (e.g., regulatory updates, threat intelligence) to
+   enforce policies and audit compliance.  For example, AI Guardrail can
+   detect unauthorized changes to firewall rules, enforce encryption
+   standards for sensitive data, or ensure that network configurations
+   align with policy/compliance requirements such as GDPR requirements.
+   If violations are detected, AI Guardrail can automatically remediate
    issues or alert operators for manual intervention.  AI Guardrails
    generally operate at three distinct operational levels to enforce
    policy and ensure :
@@ -336,7 +337,7 @@ Table of Contents
 
 3.1.2.1.  Step by Step Workflow
 
-   Step 1: Normal Execution & Telemetry Ingestion
+   Phase 1: Normal Execution & Telemetry Ingestion
 
    1.  The Data Collection Layer streams real-time network telemetry
        (interface utilization, packet loss, latency) from core routers
@@ -352,7 +353,7 @@ Table of Contents
    4.  The agent sends this tool-call request to the Agent Gateway
        (Agent Enforcement Plane).
 
-   Step 2: Real-Time Intervention & Human-on-the-Loop Escalation
+   Phase 2: Real-Time Intervention & Human-on-the-Loop Escalation
 
    1.  Before the Response Layer can push the BGP changes to the
        routers, the Agent Gateway intercepts the payload and evaluates
@@ -374,7 +375,7 @@ Table of Contents
        spike as a harmless scheduled backup, and rejects the
        remediation—flagging it as a False Positive.
 
-   Step 3: Agent Event Notifications (ICON Observability)
+   Phase 3: Agent Event Notifications (ICON Observability)
 
    Throughout the transaction, the Agent Gateway and TE Agent export
    structured telemetry to the Observability Collector:
@@ -390,7 +391,7 @@ Table of Contents
    *  Operator Feedback: The explicit rejection label from the human
       operator.
 
-   Step 4: Failure Evaluation & Attribution
+   Phase 4: Failure Evaluation & Attribution
 
    1.  The Agent Failure Detector ingests the logs from the
        Observability Collector and flags the event as a confirmed
@@ -410,7 +411,7 @@ Table of Contents
        breaches over 3 consecutive polling intervals before triggering a
        TE reroute).
 
-   Step 5: Incremental Improvement (ICON Control)
+   Phase 5: Incremental Improvement (ICON Control)
 
    1.  The Attribution Engine sends the Optimization Update to the AI
        Guardrail Assistant (ICON Control).
@@ -559,7 +560,7 @@ Legend
 
 3.2.1.2.  Step-by-Step Workflow
 
-   Step 1: Monitor (Telemetry & Execution Trajectory)
+   Phase 1: Monitor (Telemetry & Execution Trajectory)
 
    1.  Task Initiation: Fault Agent A detects packet loss on a core
        router and sends a task request to Optimization Agent B via the
@@ -573,7 +574,7 @@ Legend
        distributed traces, tool-call sequences, token usage, and full
        request/response payloads to the Agent Supervisory Plane.
 
-   Step 2: Evaluate (Behavioral Anomaly Detection)
+   Phase 2: Evaluate (Behavioral Anomaly Detection)
 
    1.  Trajectory Analysis: The Evaluation Process in the Supervisory
        Plane ingests the live telemetry stream to analyze multi-step
@@ -589,7 +590,7 @@ Legend
        trust score and flags a policy deviation that static single-turn
        filters would have missed.
 
-   Step 3: Control (Dynamic Policy Enforcement)
+   Phase 3: Control (Dynamic Policy Enforcement)
 
    1.  Rule Generation: Triggered by the trust-score drop, the Control &
        Policy Generator formulates a tightened runtime guardrail policy.
@@ -608,7 +609,7 @@ Legend
       ensuring that Supervisory Plane rules strictly override any sub-
       agent instructions Agent A tries to pass to Agent B.
 
-   Step 4: Intervene (Mid-Workflow Interruption & Recovery)
+   Phase 4: Intervene (Mid-Workflow Interruption & Recovery)
 
    1.  Escalation & Retaliatory Retry: Blocked from modifying traffic
        weights, Agent A reacts to the failed tool call by attempting an
@@ -691,7 +692,7 @@ Legend
 
 3.2.2.2.  Step by Step Workflow
 
-   Step 1: Dynamic Agent Scope & Least-Privilege Control
+   Phase 1: Dynamic Agent Scope & Least-Privilege Control
 
    Before either task agent interacts with the underlying Network
    Elements (NEs), all signaling passes through ICON Control inside the
@@ -710,7 +711,7 @@ Legend
       allocation tools for the specific trunk interface, blocking any
       unauthorized cross-domain tool invocations.
 
-   Step 2: Continuous Behavior Observability & Duty Attribution
+   Phase 2: Continuous Behavior Observability & Duty Attribution
 
    As the agents execute their reasoning loops and interact with
    Intelligent Flow Perception telemetry on the NEs, ICON Observability
@@ -726,7 +727,7 @@ Legend
        autonomous low-risk telemetry reads from high-impact network
        write operations requiring human oversight.
 
-   Step 3: Inter-Agent Conflict Detection & Policy Evaluation
+   Phase 3: Inter-Agent Conflict Detection & Policy Evaluation
 
    Both task agents generate concurrent execution plans targeting the
    same metro backhaul segment:
@@ -743,7 +744,7 @@ Legend
    onto a link scheduled for modification), and flags a policy
    violation.
 
-   Step 4: Mandatory Validation & Admission Gates
+   Phase 4: Mandatory Validation & Admission Gates
 
    To resolve the conflict and ensure network safety, ICON Control
    routes the proposed actions through scenario-specific admission
@@ -760,7 +761,8 @@ Legend
        Link B is locked for active traffic steering, the capacity change
        is automatically queued/deferred.
 
-   Step 5: Runtime Intervention, Human-on-the-Loop Escalation & Recovery
+   Phase 5: Runtime Intervention, Human-on-the-Loop Escalation &
+   Recovery
 
    If an agent attempts to bypass validation or exhibits anomalous
    behavior, ICON Intervention executes real-time protection:
