@@ -220,7 +220,7 @@ at three distinct operational levels to enforce policy and ensure :
   +--------+------------+          |                 |
   | ICON Observability  |          |                 |
   |     Process         |          +-----------------+
-  |(Continuous Logging) |                |Automaated or
+  |(Continuous Logging) |                |Automated or
   +--------+------------+                |Human Triggered
            |                             |Control&Intervention
  +---------|-----------------------------V---------------------+
