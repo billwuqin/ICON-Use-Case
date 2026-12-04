@@ -676,16 +676,20 @@ Legend
    Assurance Agent detects latency degradation and triggers the IP
    Network Domain Agent to remediate the issue.  To resolve the problem,
    the Domain Agent spawns two concurrent ephemeral task agents
-   representing two distinct operational scenarios: * Scenario A
-   (Quality Optimization): An ephemeral task agent tasked with Traffic
-   Engineering (TE) Steering to reroute congested flows onto an
-   underutilized backup path. * Scenario B (Change Management): An
-   ephemeral task agent tasked with Capacity Expansion to dynamically
-   provision additional bandwidth on a core trunk.  Objective: Prevent
-   conflicting network configurations, enforce least-privilege access,
-   validate changes before live deployment, and maintain clear human-AI
-   accountability via the IP Agent Gateway (ICON Governance Hub) and AI
-   Guardrail Assistant.
+   representing two distinct operational scenarios:
+
+   *  Scenario A (Quality Optimization): An ephemeral task agent tasked
+      with Traffic Engineering (TE) Steering to reroute congested flows
+      onto an underutilized backup path.
+
+   *  Scenario B (Change Management): An ephemeral task agent tasked
+      with Capacity Expansion to dynamically provision additional
+      bandwidth on a core trunk.
+
+   Objective: Prevent conflicting network configurations, enforce least-
+   privilege access, validate changes before live deployment, and
+   maintain clear human-AI accountability via the IP Agent Gateway (ICON
+   Governance Hub) and AI Guardrail Assistant.
 
 3.2.2.2.  Step by Step Workflow
 
@@ -695,11 +699,11 @@ Legend
    Elements (NEs), all signaling passes through ICON Control inside the
    IP Agent Gateway: 1.  RBAC Boundary Enforcement: ICON Control
    verifies the identity and role of each ephemeral agent. 2.  Target &
-   Tool Scoping: * The TE Steering Agent is restricted strictly to
-   routing-table query tools and path-steering APIs scoped to the
-   affected metro backhaul service.  * The Capacity Expansion Agent is
-   scoped strictly to bandwidth-allocation tools for the specific trunk
-   interface, blocking any unauthorized cross-domain tool invocations.
+   Tool Scoping:
+
+* The TE Steering Agent is restricted strictly to routing-table query tools and path-steering APIs scoped to the affected metro backhaul service.
+
+    * The Capacity Expansion Agent is scoped strictly to bandwidth-allocation tools for the specific trunk interface, blocking any unauthorized cross-domain tool invocations.
 
    Step 2: Continuous Behavior Observability & Duty Attribution
 
@@ -717,13 +721,19 @@ Legend
    Step 3: Inter-Agent Conflict Detection & Policy Evaluation
 
    Both task agents generate concurrent execution plans targeting the
-   same metro backhaul segment: * TE Steering Agent proposes shifting 40
-   Gbps of traffic onto Link B. * Capacity Expansion Agent
-   simultaneously proposes taking Link B briefly offline/re-indexing to
-   upgrade its optical channel capacity.  Guardrail Action: ICON Control
-   inspects the concurrent outputs before execution, detects a resource
-   and state conflict (rerouting traffic onto a link scheduled for
-   modification), and flags a policy violation.
+   same metro backhaul segment:
+
+   *  TE Steering Agent proposes shifting 40 Gbps of traffic onto Link
+      B.
+
+   *  Capacity Expansion Agent simultaneously proposes taking Link B
+      briefly offline/re-indexing to upgrade its optical channel
+      capacity.
+
+   Guardrail Action: ICON Control inspects the concurrent outputs before
+   execution, detects a resource and state conflict (rerouting traffic
+   onto a link scheduled for modification), and flags a policy
+   violation.
 
    Step 4: Mandatory Validation & Admission Gates
 
