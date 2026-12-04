@@ -482,7 +482,7 @@ Step 4: Intervene (Mid-Workflow Interruption & Recovery)
 
 ### AI Guardrail Protection for Multi-Scenario Multi-Agent Autonomy
 
-### Scenario Overview
+#### Scenario Overview
 
 During a high-traffic surge on a metro backhaul network, a Service Assurance Agent detects latency degradation and triggers the IP Network Domain Agent to remediate the issue. To resolve the problem, the Domain Agent spawns two concurrent ephemeral task agents representing two distinct operational scenarios:
 * Scenario A (Quality Optimization): An ephemeral task agent tasked with Traffic Engineering (TE) Steering to reroute congested flows onto an underutilized backup path.
