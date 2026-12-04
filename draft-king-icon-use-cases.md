@@ -499,9 +499,7 @@ Step 1: Dynamic Agent Scope & Least-Privilege Control
 Before either task agent interacts with the underlying Network Elements (NEs), all signaling passes through ICON Control inside the IP Agent Gateway:
 1. RBAC Boundary Enforcement: ICON Control verifies the identity and role of each ephemeral agent.
 2. Target & Tool Scoping:
-
     * The TE Steering Agent is restricted strictly to routing-table query tools and path-steering APIs scoped to the affected metro backhaul service.
-
 	* The Capacity Expansion Agent is scoped strictly to bandwidth-allocation tools for the specific trunk interface, blocking any unauthorized cross-domain tool invocations.
 
 Step 2: Continuous Behavior Observability & Duty Attribution
@@ -513,9 +511,7 @@ As the agents execute their reasoning loops and interact with Intelligent Flow P
 Step 3: Inter-Agent Conflict Detection & Policy Evaluation
 
 Both task agents generate concurrent execution plans targeting the same metro backhaul segment:
-
 * TE Steering Agent proposes shifting 40 Gbps of traffic onto Link B.
-
 * Capacity Expansion Agent simultaneously proposes taking Link B briefly offline/re-indexing to upgrade its optical channel capacity.
 
 Guardrail Action: ICON Control inspects the concurrent outputs before execution, detects a resource and state conflict (rerouting traffic onto a link scheduled for modification), and flags a policy violation.
