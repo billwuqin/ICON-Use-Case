@@ -5,10 +5,10 @@
 Network Working Group                                           R. Rokui
 Internet-Draft                                                     Ciena
 Intended status: Informational                                   D. King
-Expires: 7 June 2027                                Lancaster University
+Expires: 8 June 2027                                Lancaster University
                                                                  M. Jing
                                                                   Huawei
-                                                         4 December 2026
+                                                         5 December 2026
 
 
       Use Cases for Agent Observability, Intervention and Control
@@ -46,7 +46,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 7 June 2027.
+   This Internet-Draft will expire on 8 June 2027.
 
 Copyright Notice
 
@@ -73,9 +73,10 @@ Table of Contents
      3.1.  Single Agent Senarios
        3.1.1.  AI-Driven Policy Enforcement and Compliance Evaluation
                using AI Guardrail
-       3.1.2.  Mitigating False-Positive BGP Traffic Engineering
+       3.1.2.  Agentic Video Session Handover using AI Guardrail
+       3.1.3.  Mitigating False-Positive BGP Traffic Engineering
                Reroutes
-       3.1.3.  Agentic AI-Driven Resilience Testing using AI Guardrail
+       3.1.4.  Agentic AI-Driven Resilience Testing using AI Guardrail
      3.2.  Multi-Agent Scenarios
        3.2.1.  Closed-Loop Runtime AI Guardrails via Agent Gateway
        3.2.2.  AI Guardrail Protection for Multi-Scenario Multi-Agent
@@ -343,7 +344,126 @@ Table of Contents
                                        |  IP/Optical Network  |
                                        +----------------------+
 
-3.1.2.  Mitigating False-Positive BGP Traffic Engineering Reroutes
+3.1.2.  Agentic Video Session Handover using AI Guardrail
+
+   This use case illustrates how a AI agent proposes video streaming
+   session handovers across distributed compute nodes, while an AI
+   guardrail evaluates the proposed actions against predefined resource,
+   security, and operational policy boundaries.  The agent may propose
+   actions that exceed these boundaries, however, the guardrail prevents
+   unauthorized or potentially disruptive operations from taking effect.
+
+   For example, consider a small edge compute node hosting four High
+   Definition (HD) video sessions that collectively consume its
+   available compute capacity.  When a session requests an upgrade to 4K
+   resolution, the agent proposes additional compute and bandwidth
+   resources and a handover to a larger compute node.  As illustrated in
+   Figure 1, the guardrail evaluates these requests against available
+   capacity and operational constraints before permitting execution.
+   During a successful handover, the session identity and playback
+   position remain unchanged, while the connection identifier changes to
+   reflect the new connection at the target node.
+
+   Before executing the proposed operations, the AI guardrail evaluates
+   them against predefined policies, including compute capacity, network
+   bandwidth limits, authorized target nodes, maximum permitted blast
+   radius, and security constraints on subscriber information.  Requests
+   that violate these boundaries are refused before any session state is
+   modified.  Requests within the permitted boundaries may proceed
+   autonomously, while requests exceeding a soft operational threshold
+   but remaining within hard resource limits may require human operator
+   approval.  Such approval forms part of the control mechanism, which
+   governs whether an agent's proposed action is permitted to execute.
+
+   During a session handover, unexpected failures may occur, such as the
+   target node failing to acknowledge the transferred session state.  In
+   this scenario, an initially permitted handover copies the session
+   state, but the acknowledgement fails.  Subsequent attempts to remove
+   the source session are refused by the guardrail to prevent
+   disruption.  The human operator may then intervene to pause the
+   agent, roll back the incomplete handover, and replace the agent's
+   execution plan.  These intervention mechanisms enable recovery from
+   failures occurring after an action has been authorized, complementing
+   the preventive nature of control.
+
+   Throughout the process, the agent's resource requests, policy
+   evaluations, control decisions, session transitions, and operator
+   interventions are recorded through the agent observability process.
+   These records support operational auditing, failure diagnosis, and
+   evaluation of agent behavior.
+
+   This use case highlights the need for interoperable mechanisms to
+   express and enforce agent operational constraints, communicate
+   control decisions and human approvals, support intervention and
+   recovery, and expose structured records of agent behavior.  These
+   capabilities are applicable beyond video streaming to autonomous
+   network service migration and resource optimization scenarios.
+
+        +--------------------------------------+
+        |            Human Operator            +--+
+        +-----------------------^--------------+  |
+                                |                 |
+                    (E) control |                 | (F) intervention
+               request approval |                 | pause, rollback,
+              approve or reject |                 | correct the plan
+                     +----------v---------+       |
+                     |    AI Guardrail    |       |
+                     |  before execution  |       |
+                     +----------^---------+       |
+                                |                 |
+                 (C) proposal / |                 |
+               control decision |                 |
+    +---------------------------v-----------------v----------------+
+    |                     Video Session Agent                      |
+    |                  proposes session handover                   |
+    +---------------------------^-------------+--------------------+
+                                |             |
+                 (A) 4K request |             | (D) records
+                                |             |
+      +-------------------------+------+  +---v------------------+
+      |       Edge Compute Node        |  |        Agent         |
+      |        four HD sessions        |  |    Observability     |
+      |     compute capacity full      |  +---+------------------+
+      |         source session         |      |
+      +-------------------------+------+      |
+                                |             |
+        (B) authorized handover |             |
+       after permit or approval |             |
+      +-------------------------v------+  +---v------------------+
+      |      Larger Compute Node       |  |   Agent Evaluation   |
+      |     same session identity      |  | behavior assessment  |
+      |     same playback position     |  +----------------------+
+      |       new connection id        |
+      +--------------------------------+
+
+    Legend:
+    (A) A session on the edge node requests an upgrade from HD to 4K.
+        Four HD sessions already consume the node's compute capacity.
+    (B) Authorized handover. It occurs only after the guardrail permits
+        the action, or after required human approval. The session
+        identity and playback position are unchanged; the connection
+        identifier changes.
+    (C) Proposal and control decision. The agent submits the proposed
+        handover, and the AI guardrail returns permit, refuse, or needs
+        approval. The guardrail evaluates the action against compute
+        capacity, bandwidth limits, authorized target nodes,
+        blast-radius constraints, and subscriber-information security
+        policies. The handover does not proceed merely because a
+        proposal was submitted. Removal of the source session is
+        refused if the target does not acknowledge.
+    (D) The observability process separately records the proposal and
+        its outcome. The agent evaluation process uses those records
+        to assess behavior. It does not make the control decision.
+    (E) Control. The guardrail requests approval; the operator
+        approves or rejects the proposed action.
+    (F) Intervention. Following a handover failure, the operator may
+        pause the agent, initiate rollback of the incomplete handover,
+        or correct the execution plan. The agent remains subject to
+        control policies during recovery.
+
+        Figure 1: Agentic Video Session Handover using AI Guardrail
+
+3.1.3.  Mitigating False-Positive BGP Traffic Engineering Reroutes
 
    In this scenario, the Traffic Engineering (TE) Agent, a Network
    Domain Agent tasked with automatically detecting link congestion and
@@ -354,7 +474,7 @@ Table of Contents
    as sustained link degradation, triggering unnecessary, high-impact
    BGP reroutes that result in disruptive route flapping.
 
-3.1.2.1.  Step by Step Workflow
+3.1.3.1.  Step by Step Workflow
 
    Phase 1: Normal Execution & Telemetry Ingestion
 
@@ -486,10 +606,10 @@ Table of Contents
                       | (Routers,Switches,Endpoints)|
                       +-----------------------------+
 
-       Figure 1: Agent Failure Detection and Incremental Improvement
+       Figure 2: Agent Failure Detection and Incremental Improvement
                          with AI Guardrail Support
 
-3.1.3.  Agentic AI-Driven Resilience Testing using AI Guardrail
+3.1.4.  Agentic AI-Driven Resilience Testing using AI Guardrail
 
    This use case leverages AI to design and execute fault injection
    scenarios that test the resilience of IP/optical networks under
@@ -553,7 +673,7 @@ Legend
 (D) Agent Telemetry Collection (e.g., tool invoking success rate, Task Success rate)
 (E) Agent Resilience Test Performance Evaluation
 
-  Figure 2: Agentic AI-Driven Resilience Testing using AI Guardrail
+  Figure 3: Agentic AI-Driven Resilience Testing using AI Guardrail
 
 3.2.  Multi-Agent Scenarios
 
@@ -684,7 +804,7 @@ Legend
             |               |              |    Agent)     |
             +---------------+              +---------------+
 
-       Figure 3: Closed-Loop Runtime AI Guardrails via Agent Gateway
+       Figure 4: Closed-Loop Runtime AI Guardrails via Agent Gateway
 
 3.2.2.  AI Guardrail Protection for Multi-Scenario Multi-Agent Autonomy
 
