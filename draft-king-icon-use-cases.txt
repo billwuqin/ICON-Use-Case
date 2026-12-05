@@ -6,8 +6,10 @@ Network Working Group                                           R. Rokui
 Internet-Draft                                                     Ciena
 Intended status: Informational                                   D. King
 Expires: 8 June 2027                                Lancaster University
-                                                                 M. Jing
+                                                                  M. Jin
                                                                   Huawei
+                                                               S. Prabhu
+                                                                   Nokia
                                                          5 December 2026
 
 
@@ -87,6 +89,7 @@ Table of Contents
      5.2.  Informative References
    Appendix A.  IANA Considerations
    Acknowledgments
+   Contributors
    Authors' Addresses
 
 1.  Introduction
@@ -1001,6 +1004,33 @@ Acknowledgments
    This work has benefited from several discussions at the IETF and the
    AI4NETWORK Side Meetings.
 
+Contributors
+
+   Diego Lopez
+   Telefonica
+   Email: diego.r.lopez@telefonica.com
+
+
+   Nathalie Romo-moreno
+   Telekom
+   Email: nathalie.romo-moreno@telekom.de
+
+
+   Changhua Pei
+   CNIC
+   Email: chpei@cnic.cn
+
+
+   Wenxiang Lv
+   China Unicom
+   Email: lvwx28@chinaunicom.cn
+
+
+   Zhengqiang Li
+   CMCC
+   Email: lizhenqiang@chinamobile.com
+
+
 Authors' Addresses
 
    Reza Rokui
@@ -1013,6 +1043,11 @@ Authors' Addresses
    Email: d.king@lancaster.ac.uk
 
 
-   MingShuang Jing
+   MingShuang Jin
    Huawei
    Email: jinmingshuang@huawei.com
+
+
+   Shailesh Prabhu
+   Nokia
+   Email: shailesh.prabhu@nokia.com
