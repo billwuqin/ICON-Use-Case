@@ -27,9 +27,35 @@ author:
   organization: Lancaster University
   email: d.king@lancaster.ac.uk
 -
-  fullname: MingShuang Jing
+  fullname: MingShuang Jin
   organization: Huawei
   email: jinmingshuang@huawei.com
+-
+  fullname: Shailesh Prabhu
+  organization: Nokia
+  email: shailesh.prabhu@nokia.com
+
+contributor:
+-
+  fullname: Diego Lopez
+  organization: Telefonica
+  email: diego.r.lopez@telefonica.com
+-
+  fullname: Nathalie Romo-moreno
+  organization: Telekom
+  email:  nathalie.romo-moreno@telekom.de
+-
+ fullname: Changhua Pei
+ organization: CNIC
+ email: chpei@cnic.cn
+-
+ fullname: Wenxiang Lv
+ organization: China Unicom
+ email: lvwx28@chinaunicom.cn
+-
+ fullname: Zhengqiang Li
+ organization: CMCC
+ email: lizhenqiang@chinamobile.com
 
 normative:
 
