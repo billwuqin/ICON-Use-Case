@@ -323,7 +323,7 @@ Phase 1: Pre-Execution Checkpointing (Normal Operation)
 1. Capture Agent Checkpoint (CP_A1): Before the AI agent invokes a state-changing tool, the AI Guardrail Assistant
    records a snapshot of the agent's current reasoning trajectory, memory context, and active authorization scope.
 2. Enforce Transactional Network Commit (Tx_N1): When the agent sends a configuration change (after external PDP permit),
-   the infrastructure layer initiates a transactional change—such as a NETCONF confirmed-commit (<confirm-timeout>) or
+   the infrastructure layer initiates a transactional change—such as a NETCONF confirmed-commit or
    controller transaction—returning a unique transaction identifier (Tx_N1).
 3. Bind Records: The AI Guardrail Assistant logs the mapping (CP_A1 <-> Tx_N1) along with the authorization check results in the immutable decision record.
 
