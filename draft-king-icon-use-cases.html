@@ -1654,86 +1654,80 @@ historical data, and external inputs (e.g., regulatory updates, threat intellige
 policies and audit compliance. For example, AI Guardrail can detect unauthorized changes to firewall
 rules, enforce encryption standards for sensitive data, or ensure that network configurations align with
 policy/compliance requirements such as GDPR requirements. If violations are detected, AI Guardrail can
-automatically remediate issues or alert operators for manual intervention. AI Guardrails generally operate
-at three distinct operational levels to enforce policy and ensure :<a href="#section-3.1.3-2" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.1.3-3.1">
-              <p id="section-3.1.3-3.1.1">Input Guardrails (Prompt Shielding)<a href="#section-3.1.3-3.1.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.1.3-3.1.2.1">
-                  <p id="section-3.1.3-3.1.2.1.1">Goal: Detect and block malicious user behavior from the intent request before it reaches the network AI Agent.<a href="#section-3.1.3-3.1.2.1.1" class="pilcrow">¶</a></p>
+automatically remediate issues or alert operators for manual intervention.<a href="#section-3.1.3-2" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.1.3-3">
+<li id="section-3.1.3-3.1">
+              <p id="section-3.1.3-3.1.1">Ingest External Decisions &amp; Context (1): The AI Guardrail Assistant consumes baseline authorization outcomes
+(permit, deny, held for human decision) from the external AuthZ PDP alongside  regulatory/threat intelligence inputs.<a href="#section-3.1.3-3.1.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-3.1.3-3.1.2.2">
-                  <p id="section-3.1.3-3.1.2.2.1">Key Enforcements: Preventing prompt injections, filtering out Personally Identifiable Information (PII),
-                  blocking hate speech, and stopping jailbreak attempts.<a href="#section-3.1.3-3.1.2.2.1" class="pilcrow">¶</a></p>
-</li>
-              </ul>
-</li>
-            <li class="normal" id="section-3.1.3-3.2">
-              <p id="section-3.1.3-3.2.1">Output Guardrails (Response Validation)<a href="#section-3.1.3-3.2.1" class="pilcrow">¶</a></p>
+            <li id="section-3.1.3-3.2">
+              <p id="section-3.1.3-3.2.1">Dynamic Policy Control (2 — Pre- &amp; Mid-Execution): Before task execution—and dynamically during execution—the AI
+Guardrail Assistant pushes, updates, or revokes four runtime control artifacts into the Agent Enforcement Plane in
+the Network Controller:<a href="#section-3.1.3-3.2.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.1.3-3.2.2.1">
-                  <p id="section-3.1.3-3.2.2.1.1">Goal: Verify that the generated configurations or policy is accurate, compliant, and safe for the end-user.<a href="#section-3.1.3-3.2.2.1.1" class="pilcrow">¶</a></p>
+                  <p id="section-3.1.3-3.2.2.1.1">Operational Policies (compliance and configuration constraints)<a href="#section-3.1.3-3.2.2.1.1" class="pilcrow">¶</a></p>
 </li>
                 <li class="normal" id="section-3.1.3-3.2.2.2">
-                  <p id="section-3.1.3-3.2.2.2.1">Key Enforcements: Preventing hallucinations (fact-checking against internal knowledge bases), blocking
-                  toxic or biased outputs, and ensuring intellectual property (IP) compliance.<a href="#section-3.1.3-3.2.2.2.1" class="pilcrow">¶</a></p>
+                  <p id="section-3.1.3-3.2.2.2.1">Blast-Radius Constraints (e.g., max target nodes, prefixes, or optical paths permitted in a single workflow)<a href="#section-3.1.3-3.2.2.2.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-3.1.3-3.2.2.3">
+                  <p id="section-3.1.3-3.2.2.3.1">Behavioral Guardrails (prompt shields, retry/loop limits, and reasoning scope boundaries)<a href="#section-3.1.3-3.2.2.3.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-3.1.3-3.2.2.4">
+                  <p id="section-3.1.3-3.2.2.4.1">Authority Precedence Rules (ensuring human operators or higher-tier supervisors preempt autonomous actions)<a href="#section-3.1.3-3.2.2.4.1" class="pilcrow">¶</a></p>
 </li>
               </ul>
 </li>
-            <li class="normal" id="section-3.1.3-3.3">
-              <p id="section-3.1.3-3.3.1">Continuous Auditing (Logging &amp; Analytics)<a href="#section-3.1.3-3.3.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.1.3-3.3.2.1">
-                  <p id="section-3.1.3-3.3.2.1.1">Goal: Provide a transparent audit trail for compliance officers and regulators.<a href="#section-3.1.3-3.3.2.1.1" class="pilcrow">¶</a></p>
+            <li id="section-3.1.3-3.3">
+              <p id="section-3.1.3-3.3.1">Gated Execution (3): Only tool calls and candidate configurations that satisfy both external AuthZ and active
+runtime guardrails are released to the Packet/Optical Controller.<a href="#section-3.1.3-3.3.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-3.1.3-3.3.2.2">
-                  <p id="section-3.1.3-3.3.2.2.1">Key Enforcements: Maintaining detailed logs of inputs, safety violations, system interventions, and
-                  Agent Behavior drift over time.<a href="#section-3.1.3-3.3.2.2.1" class="pilcrow">¶</a></p>
+            <li id="section-3.1.3-3.4">
+              <p id="section-3.1.3-3.4.1">Agent Observability Feedback (4): The Enforcement Plane in the network conroller streams Agent Behavior Data
+— such as reasoning trajectories, candidate tool-call sequences, parameter anomalies, retry loops, and near-miss
+guardrail violations—back to the AI Guardrail Assistant. If behavioral drift or policy violations occur mid-task,
+the AI Guardrail Assistant immediately tightens blast-radius limits, revokes write permissions, or triggers agent
+pause/rollback.<a href="#section-3.1.3-3.4.1" class="pilcrow">¶</a></p>
 </li>
-              </ul>
+            <li id="section-3.1.3-3.5">
+              <p id="section-3.1.3-3.5.1">Continuous Auditing (Logging &amp; Analytics): Provide a transparent audit trail for compliance officers and regulators。<a href="#section-3.1.3-3.5.1" class="pilcrow">¶</a></p>
 </li>
-          </ul>
+          </ol>
 <div class="alignLeft art-text artwork" id="section-3.1.3-4">
 <pre>
-  +---------------------+
-  |  External&amp;Internal  |          +-----------------+
-  |  Policy/Knowledge   |          |                 |
-  |   (GDPR, Threat     |          |   AI Guardrail  |
-  |       Model)        |          |    Assistant    |
-  +--------+------------+          |                 |
-           |              Evaluation                 |
-  +--------V------------+  Report  |  +------------+ |
-  |  Agent Evalation    |----------&gt;  |ICON Control| |
-  |     Process         |          |  +------------+ |
-  |  (Compliance&amp;       |          |  +------------+ |
-  |   Drift)            |          |  |   ICON     | |
-  +--------+------------+          |  |Intervention| |
-           |                       |  +------------+ |
-  +--------+------------+          |                 |
-  | ICON Observability  |          |                 |
-  |     Process         |          +-----------------+
-  |(Continuous Logging) |                |Automated or
-  +--------+------------+                |Human Triggered
-           |                             |Control&amp;Intervention
- +---------|-----------------------------V---------------------+
- |         |       Agent Enforcement Plane                     |
- |         |                                                   |
- | +-------+-------+   +------------+       +----------------+ |
- | |Input Guardrail|   |  Domain    |       |Output Guardrail| |
- | |(Prompt Shield,|---&gt;  Specific  |-------&gt;(Config&amp;Scope   | |
- | | PII, Authz)   |   |  Network   |       | Validation PEP)| |
- | +---------------+   |Change Agent|       +-----|----------+ |
- |                     +------------+             |            |
- +------------------------------------------------|------------+
-                                    +-------------V---------+
-                                    |     Packet/Optical    |
-                                    |      Controller       |
-                                    +-----------------------+
-                                              |
-                                    +---------V------------+
-                                    |  IP/Optical Network  |
-                                    +----------------------+
+ +---------------------------------------------------------------+
+ |          External Authz, Policy &amp; Knowledge                   |
+ |         (Authz PDP/Regulatory &amp;Thread Feeds)                  |
+ +---------------------------------------------------------------+
+                              |1. Authz Decision
+                              | &amp;Policy Context
+ +----------------------------V----------------------------------+
+ |               AI Guardrail Assistant                          |
+ |                                                               |
+ | +----------------------+         +---------------------+      |
+ | |Agent Observability   |         | Dynamic Policy      |      |
+ | |&amp;Drift Evaluation     |         | Control&amp;Intervention|      |
+ | |(Agent Behavior Data) |         |                     |      |
+ | +----------------------+         +---------------------+      |
+ +----------^------------------------------|---------------------+
+            |4. Continous Agent
+            |  Behavior Observbility       |2. Push/Update
+            |  -Guardrail Violation        |   /Revoke
+            |  -Reasoning&amp;Intent           |
+            |  - Tool Call Sequence        |
+ +----------|------------------------------V---------------------+
+ |          |                                                    |
+ |          |        Network Controller                          |
+ |          |       (Agent Enforcement Plane)                    |
+ | +--------|------+    +------------+     +---------------+     |
+ | |Input Guardrail|    |  Network   |     |Output&amp;Tool    |     |
+ | | (Prompt Shield-----&gt;Change Agent------&gt; Guardrail PEP |     |
+ | |Context Gate)  |    |(Untrusted) |     |(Action Gate)  |     |
+ | +---------------+    +------------+     +------|--------+     |
+ +------------------------------------------------V--------------+
+                                                 3.Valided
+                                                   Tool Call/RPCs
 </pre><a href="#section-3.1.3-4" class="pilcrow">¶</a>
 </div>
 </section>
