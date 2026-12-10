@@ -248,9 +248,9 @@ to Evaluate how well the Fault management Network Agent are run to support Netwo
  +---------+   |      Fault Management      |
  |AI Fault |   |      Network Agent         |
  |Injection|   |----------------------------|
- | Engine  |               ^               
- +----+----+               | (D) Tool Calls/Function Calls                
-      |                    V                
+ | Engine  |               ^
+ +----+----+               | (D) Tool Calls/Function Calls
+      |                    V
       |  |-----------------------------------------|
       |  |  packet controller (P-PNC),             |
       |  |  optical controller (O-PNC),            |
