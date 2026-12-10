@@ -314,7 +314,7 @@ Legend
 (A) The AI Guadrail Assistant take Decison (Permit, Deny,Held) from Human Operator
 (B) The AI Guardrail Assistant enforce Gated Tool Call (Hold/Block,etc.)
 (C) Agent Pause/Agent Direct Rollback of Agent State
-(D) The AI Guadrail Assistant trigger the Network Controller to execute NETCONF Rollback. 
+(D) The AI Guadrail Assistant trigger the Network Controller to execute NETCONF Rollback.
 ~~~~
 {: #coord-rollback title="Coordination between Network State Rollback and Agent State Rollback" artwork-align="center"}
 
