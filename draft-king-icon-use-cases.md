@@ -276,6 +276,85 @@ Legend
 ~~~~
 {: #resilience-guardrail title="Agentic AI-Driven Resilience Evaluation Testing" artwork-align="center"}
 
+### Coordination between Network State Rollback and Agent State Rollback
+
+~~~~
+                                        +-------------------+
+                                        |Authz&Policy Server|
+                                        +-----^-------------+
+                                              (A)Decision
+                                              |  (Permit/Deny
+                                              |  Held for
+                                              |  Human Operator
+ +--------------------------------------------V--------------+
+ |                                                           |
+ |  AI Guardrail Assistant                                   |
+ |                                                           |
+ |                                                           |
+ |   +------------+    +------------+    +---------------+   |
+ |   | Tools Call |    | Agent State|    | Network State |   |
+ |   | Interceptor|    |            |    |    Rollback   |   |
+ |   | & Execution|    |   Manager  |    | Orchestrator  |   |
+ |   |  Gate(PEP) |    |            |    |               |   |
+ |   +------------+    +------------+    +---------------+   |
+ +-----------------------------------------------------------+
+      (B) Gated      (C) Pause                   |
+      |Tool Call     |/Direct Rollback           (D)Trigger
+      |(Hold/Block)  |                           |Rollback
++-----V--------------V---+          +------------V--------------+
+|                        |          |                           |
+|        AI Agent        |          |  Network Controller       |
+|                        |          |(Network Enforcement Plane)|
+| - Reasoning Trajectory |--------- |                           |
+| - Task Queue &Memory   |          |   - NETCONF Rollback      |
+| - Active Tool Scopes   |          |   - NETCONF Commit        |
++------------------------+          +---------------------------+
+
+Legend
+(A) The AI Guadrail Assistant take Decison (Permit, Deny,Held) from Human Operator
+(B) The AI Guardrail Assistant enforce Gated Tool Call (Hold/Block,etc.)
+(C) Agent Pause/Agent Direct Rollback of Agent State
+(D) The AI Guadrail Assistant trigger the Network Controller to execute NETCONF Rollback. 
+~~~~
+{: #coord-rollback title="Coordination between Network State Rollback and Agent State Rollback" artwork-align="center"}
+
+Phase 1: Pre-Execution Checkpointing (Normal Operation)
+
+1. Capture Agent Checkpoint (CP_A1): Before the AI agent invokes a state-changing tool, the AI Guardrail Assistant
+   records a snapshot of the agent's current reasoning trajectory, memory context, and active authorization scope.
+2. Enforce Transactional Network Commit (Tx_N1): When the agent sends a configuration change (after external PDP permit),
+   the infrastructure layer initiates a transactional change—such as a NETCONF confirmed-commit (<confirm-timeout>) or
+   controller transaction—returning a unique transaction identifier (Tx_N1).
+3. Bind Records: The AI Guardrail Assistant logs the mapping (CP_A1 <-> Tx_N1) along with the authorization check results in the immutable decision record.
+
+Phase 2: Agent Anomaly / Degradation Detection
+
+4. Trigger Event: Post-execution verification in the AI Guardrail assistant detects agent behavioural drift (e.g., an
+   infinite remediation loop), or an explicit human operator override.
+
+5. Immediate Pause: The AI Guardrail Assistant immediately halts the AI agent's execution loop so no further tool calls can be issued while recovery is underway.
+
+Phase 3: Network State Rollback (Delegated Execution)
+
+6. Lookup Reverse Dependency Chain: Using the execution log in the step 3, the Rollback Orchestrator identifies all committed
+   network transactions (Tx_Nn ... Tx_N1) associated with the failed  workflow in reverse order.
+
+7. Invoke Network State Rollback: The AI Guardrail calls the Network Controller or Network Element's native rollback interface
+   (e.g., NETCONF <cancel-commit> or snapshot restore) referencing Tx_N1.
+
+8. Verify Network Restoration: The AI Guardrail checks network telemetry/state via the Network Controller to confirm that the
+   baseline network state is restored.
+
+Phase 4: Agent State Rollback & Quarantine (Direct Execution)
+
+9. Revert Agent Execution State: In parallel or immediately following network restoration, the Agent State Manager reverts the
+   AI agent's internal memory, task queue, and reasoning context back to CP_A1— purging the failed plan or poisoned reasoning steps.
+11. Downgrade Authorization Scope & Quarantine: The AI Guardrail Assistant requests/applies a scope downgrade (e.g., from Execute
+    to Read-Only or Paused) and places the agent in quarantine so it cannot autonomously re-attempt the same failed remediation without
+    human or policy review.
+12. Record Recovery Audit: Both the network rollback confirmation and the agent state restoration are appended to the immutable audit trail.
+
+
 ###  AI-Driven Policy Enforcement and Compliance Evaluation using AI Guardrail
 
 This use case leverages Network Change AI Agent to automate the enforcement of network policies and
