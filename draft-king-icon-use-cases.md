@@ -370,7 +370,7 @@ automatically remediate issues or alert operators for manual intervention.
 
 1. Ingest External Decisions & Context (1): The AI Guardrail Assistant consumes baseline authorization outcomes
    (permit, deny, held for human decision) from the external AuthZ PDP alongside  regulatory/threat intelligence inputs.
-3. Dynamic Policy Control (2 — Pre- & Mid-Execution): Before task execution—and dynamically during execution—the AI
+2. Dynamic Policy Control (2 — Pre- & Mid-Execution): Before task execution—and dynamically during execution—the AI
    Guardrail Assistant pushes, updates, or revokes four runtime control artifacts into the Agent Enforcement Plane in
    the Network Controller:
 
@@ -389,7 +389,7 @@ automatically remediate issues or alert operators for manual intervention.
    guardrail violations—back to the AI Guardrail Assistant. If behavioral drift or policy violations occur mid-task,
    the AI Guardrail Assistant immediately tightens blast-radius limits, revokes write permissions, or triggers agent
    pause/rollback.
-6. Continuous Auditing (Logging & Analytics): Provide a transparent audit trail for compliance officers and regulators。
+5. Continuous Auditing (Logging & Analytics): Provide a transparent audit trail for compliance officers and regulators。
 
 ~~~~
  +---------------------------------------------------------------+
@@ -558,12 +558,21 @@ misinterprets these brief spikes as sustained link degradation, triggering unnec
 disruptive route flapping.
 
 Here is the workflow for Real-Time Intervention & Human-on-the-Loop Escalation:
-1. The TE Agent Detects a spike in utilization during the nightly backup window,formulates a high-impact remediation plan: Shift 40% of transit traffic to a secondary path using BGP/PCEP policies.
+
+1. The TE Agent Detects a spike in utilization during the nightly backup window,formulates a high-impact remediation plan:
+   Shift 40% of transit traffic to a secondary path using BGP/PCEP policies.
+
 2. The TE agent sends this tool-call request to the Agent Gateway (Agent Enforcement Plane).
+
 3. Before TE agent can push the BGP changes to the routers, the Agent Gateway intercepts the payload and evaluates it against AI Guardrail policies.
-4. Policy Triggered: The proposed action modifies core BGP routing tables (classified as a High-Impact Action) and exhibits Baseline Drift (anomalous reroute frequency compared to historical norms).
+
+4. Policy Triggered: The proposed action modifies core BGP routing tables (classified as a High-Impact Action) and exhibits
+   Baseline Drift (anomalous reroute frequency compared to historical  norms).
+
 5. Action Halted: Blocks immediate execution at the MCP Server/Gateway, temporarily falling back to safe, static routing thresholds.
+
 6. Human Escalation: The blocked action, along with the TE Agent's rationale, is queued in the external management console for Human Operators.
+
 7. The human operator reviews the alert, recognizes the traffic spike as a harmless scheduled backup, and rejects the remediation—flagging it as a False Positive.
 
 ~~~~
@@ -597,10 +606,15 @@ Throughout the transaction, the Agent Gateway export structured telemetry to the
 Phase 2: Failure Evaluation & Attribution
 
 1. The Agent Failure Detector ingests the logs from the Observability Collector and flags the event as a confirmed Misclassification / False Positive.
+
 2. The Agent Attribution Engine analyzes the reasoning trace alongside the raw network telemetry to pinpoint why the agent failed:
+
    * Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal context (it evaluated instantaneous bursts rather than sustained 5-minute averages).
-3. The Attribution Engine generates a structured Optimization Update:
+
+4. The Attribution Engine generates a structured Optimization Update:
+
    * Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.
+
    * Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3 consecutive polling intervals before triggering a TE reroute).
 
 ~~~~
