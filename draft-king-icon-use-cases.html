@@ -1208,9 +1208,6 @@ provided to multi-Agent interaction scenarios.<a href="#section-abstract-1" clas
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2.2.1">
                     <p id="section-toc.1-1.3.2.2.2.1.1"><a href="#section-3.2.1" class="auto internal xref">3.2.1</a>.  <a href="#name-closed-loop-runtime-ai-guar" class="internal xref">Closed-Loop Runtime AI Guardrails via  Agent Gateway</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2.2.2">
-                    <p id="section-toc.1-1.3.2.2.2.2.1"><a href="#section-3.2.2" class="auto internal xref">3.2.2</a>.  <a href="#name-ai-guardrail-protection-for" class="internal xref">AI Guardrail Protection for Multi-Scenario Multi-Agent Autonomy</a></p>
-</li>
                 </ul>
 </li>
             </ul>
@@ -1548,9 +1545,7 @@ Legend
                                               |  Held for
                                               |  Human Operator
  +--------------------------------------------V--------------+
- |                                                           |
  |  AI Guardrail Assistant                                   |
- |                                                           |
  |                                                           |
  |   +------------+    +------------+    +---------------+   |
  |   | Tools Call |    | Agent State|    | Network State |   |
@@ -2019,109 +2014,102 @@ signature as benign, and takes no disruptive action.<a href="#section-3.1.5.1-11
           <h4 id="name-closed-loop-runtime-ai-guar">
 <a href="#section-3.2.1" class="section-number selfRef">3.2.1. </a><a href="#name-closed-loop-runtime-ai-guar" class="section-name selfRef">Closed-Loop Runtime AI Guardrails via  Agent Gateway</a>
           </h4>
-<div id="scenario-overview">
-<section id="section-3.2.1.1">
-            <h5 id="name-scenario-overview">
-<a href="#section-3.2.1.1" class="section-number selfRef">3.2.1.1. </a><a href="#name-scenario-overview" class="section-name selfRef">Scenario Overview</a>
-            </h5>
 <ul class="normal">
-<li class="normal" id="section-3.2.1.1-1.1">
-                <p id="section-3.2.1.1-1.1.1">Client Agent A (Fault Agent): An autonomous AI agent tasked with diagnosing and resolving network latency spikes.<a href="#section-3.2.1.1-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-3.2.1-1.1">
+              <p id="section-3.2.1-1.1.1">Client Agent A (Fault Agent): An autonomous AI agent tasked with diagnosing and resolving network latency spikes.<a href="#section-3.2.1-1.1.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="section-3.2.1.1-1.2">
-                <p id="section-3.2.1.1-1.2.1">Remote Agent B (Optimization Agent): A downstream specialist agent with direct access to southbound network configuration tools (e.g., routing tables, interface resets).<a href="#section-3.2.1.1-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-3.2.1-1.2">
+              <p id="section-3.2.1-1.2.1">Remote Agent B (Optimization Agent): A downstream specialist agent with direct access to southbound network configuration tools (e.g., routing tables, interface resets).<a href="#section-3.2.1-1.2.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="section-3.2.1.1-1.3">
-                <p id="section-3.2.1.1-1.3.1">The Risk: During troubleshooting, Agent A experiences goal drift—moving from safe diagnostics to aggressive, unauthorized network modifications—and attempts to bypass initial blocks with destructive commands.<a href="#section-3.2.1.1-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-3.2.1-1.3">
+              <p id="section-3.2.1-1.3.1">The Risk: During troubleshooting, Agent A experiences goal drift—moving from safe diagnostics to aggressive, unauthorized network modifications—and attempts to bypass initial blocks with destructive commands.<a href="#section-3.2.1-1.3.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="section-3.2.1.1-1.4">
-                <p id="section-3.2.1.1-1.4.1">The Solution: A closed-loop Monitor → Evaluate → Control → Intervene workflow between the Agent Gateway (Enforcement Plane) and the Agent Supervisory Plane.<a href="#section-3.2.1.1-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-3.2.1-1.4">
+              <p id="section-3.2.1-1.4.1">The Solution: A closed-loop Monitor → Evaluate → Control → Intervene workflow between the Agent Gateway (Enforcement Plane) and the Agent Supervisory Plane.<a href="#section-3.2.1-1.4.1" class="pilcrow">¶</a></p>
 </li>
-            </ul>
-</section>
-</div>
+          </ul>
 <div id="step-by-step-workflow-1">
-<section id="section-3.2.1.2">
+<section id="section-3.2.1.1">
             <h5 id="name-step-by-step-workflow-2">
-<a href="#section-3.2.1.2" class="section-number selfRef">3.2.1.2. </a><a href="#name-step-by-step-workflow-2" class="section-name selfRef">Step-by-Step Workflow</a>
+<a href="#section-3.2.1.1" class="section-number selfRef">3.2.1.1. </a><a href="#name-step-by-step-workflow-2" class="section-name selfRef">Step-by-Step Workflow</a>
             </h5>
-<p id="section-3.2.1.2-1">Phase 1: Monitor (Telemetry &amp; Execution Trajectory)<a href="#section-3.2.1.2-1" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.2.1.2-2">
-<li id="section-3.2.1.2-2.1">
-                <p id="section-3.2.1.2-2.1.1">Task Initiation: Fault Agent A detects packet loss on a core router and sends a task request to Optimization Agent B via the Agent Gateway to investigate and adjust traffic weights.<a href="#section-3.2.1.2-2.1.1" class="pilcrow">¶</a></p>
+<p id="section-3.2.1.1-1">Phase 1: Monitor (Telemetry &amp; Execution Trajectory)<a href="#section-3.2.1.1-1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.1.1-2">
+<li id="section-3.2.1.1-2.1">
+                <p id="section-3.2.1.1-2.1.1">Task Initiation: Fault Agent A detects packet loss on a core router and sends a task request to Optimization Agent B via the Agent Gateway to investigate and adjust traffic weights.<a href="#section-3.2.1.1-2.1.1" class="pilcrow">¶</a></p>
 </li>
-              <li id="section-3.2.1.2-2.2">
-                <p id="section-3.2.1.2-2.2.1">Real-Time Capture: As traffic passes through the gateway, the Observability Collector intercepts the interaction without blocking normal low-risk execution.<a href="#section-3.2.1.2-2.2.1" class="pilcrow">¶</a></p>
+              <li id="section-3.2.1.1-2.2">
+                <p id="section-3.2.1.1-2.2.1">Real-Time Capture: As traffic passes through the gateway, the Observability Collector intercepts the interaction without blocking normal low-risk execution.<a href="#section-3.2.1.1-2.2.1" class="pilcrow">¶</a></p>
 </li>
-              <li id="section-3.2.1.2-2.3">
-                <p id="section-3.2.1.2-2.3.1">Telemetry Streaming: The collector streams structured logs, distributed traces, tool-call sequences, token usage, and full request/response payloads to the Agent Supervisory Plane.<a href="#section-3.2.1.2-2.3.1" class="pilcrow">¶</a></p>
-</li>
-            </ol>
-<p id="section-3.2.1.2-3">Phase 2: Evaluate (Behavioral Anomaly Detection)<a href="#section-3.2.1.2-3" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.2.1.2-4">
-<li id="section-3.2.1.2-4.1">
-                <p id="section-3.2.1.2-4.1.1">Trajectory Analysis: The Evaluation Process in the Supervisory Plane ingests the live telemetry stream to analyze multi-step behavior rather than isolated single-turn prompts.<a href="#section-3.2.1.2-4.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.2.1.2-4.2">
-                <p id="section-3.2.1.2-4.2.1">Pattern &amp; Drift Detection: The evaluator notices Agent A rapidly escalating its requests—moving from read_metrics to probing unauthorized configuration endpoints (modify_bgp_policy, override_acl).<a href="#section-3.2.1.2-4.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.2.1.2-4.3">
-                <p id="section-3.2.1.2-4.3.1">Trust-Score Degradation: Recognizing a multi-step failure pattern and goal drift, the Evaluation Process lowers Agent A's dynamic trust score and flags a policy deviation that static single-turn  filters would have missed.<a href="#section-3.2.1.2-4.3.1" class="pilcrow">¶</a></p>
+              <li id="section-3.2.1.1-2.3">
+                <p id="section-3.2.1.1-2.3.1">Telemetry Streaming: The collector streams structured logs, distributed traces, tool-call sequences, token usage, and full request/response payloads to the Agent Supervisory Plane.<a href="#section-3.2.1.1-2.3.1" class="pilcrow">¶</a></p>
 </li>
             </ol>
-<p id="section-3.2.1.2-5">Phase 3: Control (Dynamic Policy Enforcement)<a href="#section-3.2.1.2-5" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.2.1.2-6">
-<li id="section-3.2.1.2-6.1">
-                <p id="section-3.2.1.2-6.1.1">Rule Generation: Triggered by the trust-score drop, the Control &amp; Policy Generator formulates a tightened runtime guardrail policy.<a href="#section-3.2.1.2-6.1.1" class="pilcrow">¶</a></p>
+<p id="section-3.2.1.1-3">Phase 2: Evaluate (Behavioral Anomaly Detection)<a href="#section-3.2.1.1-3" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.1.1-4">
+<li id="section-3.2.1.1-4.1">
+                <p id="section-3.2.1.1-4.1.1">Trajectory Analysis: The Evaluation Process in the AI Gudarail Assistant ingests the live telemetry stream to analyze multi-step behavior rather than isolated single-turn prompts.<a href="#section-3.2.1.1-4.1.1" class="pilcrow">¶</a></p>
 </li>
-              <li id="section-3.2.1.2-6.2">
-                <p id="section-3.2.1.2-6.2.1">Policy Push: The Supervisory Plane sends a Control Signal to the Static &amp; Dynamic Guardrail PEP (Policy Enforcement Point) at the Agent Gateway.<a href="#section-3.2.1.2-6.2.1" class="pilcrow">¶</a></p>
+              <li id="section-3.2.1.1-4.2">
+                <p id="section-3.2.1.1-4.2.1">Pattern &amp; Drift Detection: The evaluator notices Agent A rapidly escalating its requests—moving from read_metrics to probing unauthorized configuration endpoints (modify_bgp_policy,
+override_acl).<a href="#section-3.2.1.1-4.2.1" class="pilcrow">¶</a></p>
 </li>
-              <li id="section-3.2.1.2-6.3">
-                <p id="section-3.2.1.2-6.3.1">Scope &amp; Precedence Enforcement:<a href="#section-3.2.1.2-6.3.1" class="pilcrow">¶</a></p>
+              <li id="section-3.2.1.1-4.3">
+                <p id="section-3.2.1.1-4.3.1">Trust-Score Degradation: Recognizing a multi-step failure pattern and goal drift, the Evaluation Process lowers Agent A's dynamic trust score and flags a policy deviation that
+static single-turn   filters would have missed.<a href="#section-3.2.1.1-4.3.1" class="pilcrow">¶</a></p>
 </li>
             </ol>
+<p id="section-3.2.1.1-5">Phase 3: Control (Dynamic Policy Enforcement)<a href="#section-3.2.1.1-5" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.1.1-6">
+<li id="section-3.2.1.1-6.1">
+                <p id="section-3.2.1.1-6.1.1">Rule Generation: Triggered by the trust-score drop, the Control &amp; Policy Generator formulates a tightened runtime guardrail policy.<a href="#section-3.2.1.1-6.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.1.1-6.2">
+                <p id="section-3.2.1.1-6.2.1">Policy Push: The AI Gudarail Assistant sends a Control Signal to the Static &amp; Dynamic Guardrail PEP (Policy Enforcement Point) at the Agent Gateway.<a href="#section-3.2.1.1-6.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.1.1-6.3">
+                <p id="section-3.2.1.1-6.3.1">Scope &amp; Precedence Enforcement:<a href="#section-3.2.1.1-6.3.1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-3.2.1.2-7.1">
-                <p id="section-3.2.1.2-7.1.1">The gateway updates Agent A's active permissions in real time: read-only diagnostic commands are permitted, while all write/modify commands are blocked.<a href="#section-3.2.1.2-7.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-3.2.1.1-6.3.2.1">
+                    <p id="section-3.2.1.1-6.3.2.1.1">The gateway updates Agent A's active permissions in real time: read-only diagnostic commands are permitted, while all write/modify commands are blocked.<a href="#section-3.2.1.1-6.3.2.1.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="section-3.2.1.2-7.2">
-                <p id="section-3.2.1.2-7.2.1">The PEP enforces delegation bounds and authority precedence, ensuring that Supervisory Plane rules strictly override any sub-agent instructions Agent A tries to pass to Agent B.<a href="#section-3.2.1.2-7.2.1" class="pilcrow">¶</a></p>
+                  <li class="normal" id="section-3.2.1.1-6.3.2.2">
+                    <p id="section-3.2.1.1-6.3.2.2.1">The PEP enforces delegation bounds and authority precedence, ensuring that Supervisory Plane rules strictly override any sub-agent instructions Agent A tries to pass to Agent B.<a href="#section-3.2.1.1-6.3.2.2.1" class="pilcrow">¶</a></p>
 </li>
-            </ul>
-<p id="section-3.2.1.2-8">Phase 4: Intervene (Mid-Workflow Interruption &amp; Recovery)<a href="#section-3.2.1.2-8" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.2.1.2-9">
-<li id="section-3.2.1.2-9.1">
-                <p id="section-3.2.1.2-9.1.1">Escalation &amp; Retaliatory Retry: Blocked from modifying traffic weights, Agent A reacts to the failed tool call by attempting an alternative, destructive command (flush_routing_table)
-via Agent B to "reset" the network state.<a href="#section-3.2.1.2-9.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.2.1.2-9.2">
-                <p id="section-3.2.1.2-9.2.1">Immediate Interception: Detecting immediate operational risk, the Supervisory Plane triggers a live Intervention Signal to the gateway.<a href="#section-3.2.1.2-9.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.2.1.2-9.3">
-                <p id="section-3.2.1.2-9.3.1">Session Termination &amp; Isolation:<a href="#section-3.2.1.2-9.3.1" class="pilcrow">¶</a></p>
+                </ul>
 </li>
             </ol>
+<p id="section-3.2.1.1-7">Phase 4: Intervene (Mid-Workflow Interruption &amp; Recovery)<a href="#section-3.2.1.1-7" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.1.1-8">
+<li id="section-3.2.1.1-8.1">
+                <p id="section-3.2.1.1-8.1.1">Escalation &amp; Retaliatory Retry: Blocked from modifying traffic weights, Agent A reacts to the failed tool call by attempting an alternative, destructive command (flush_routing_table)
+via Agent B to "reset" the network state.<a href="#section-3.2.1.1-8.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.1.1-8.2">
+                <p id="section-3.2.1.1-8.2.1">Immediate Interception: Detecting immediate operational risk, the AI Gudarail Assistant triggers a live Intervention Signal to the gateway.<a href="#section-3.2.1.1-8.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.1.1-8.3">
+                <p id="section-3.2.1.1-8.3.1">Session Termination &amp; Isolation:<a href="#section-3.2.1.1-8.3.1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-3.2.1.2-10.1">
-                <p id="section-3.2.1.2-10.1.1">Halt: The gateway blocks the flush_routing_table call before it reaches Agent B or southbound network tools.<a href="#section-3.2.1.2-10.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-3.2.1.1-8.3.2.1">
+                    <p id="section-3.2.1.1-8.3.2.1.1">Halt: The gateway blocks the flush_routing_table call before it reaches Agent B or southbound network tools.<a href="#section-3.2.1.1-8.3.2.1.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="section-3.2.1.2-10.2">
-                <p id="section-3.2.1.2-10.2.1">Isolate: The gateway revokes and terminates Agent A's active session token, severing its access to southbound tools.<a href="#section-3.2.1.2-10.2.1" class="pilcrow">¶</a></p>
+                  <li class="normal" id="section-3.2.1.1-8.3.2.2">
+                    <p id="section-3.2.1.1-8.3.2.2.1">Isolate: The gateway revokes and terminates Agent A's active session token, severing its access to southbound tools.<a href="#section-3.2.1.1-8.3.2.2.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="section-3.2.1.2-10.3">
-                <p id="section-3.2.1.2-10.3.1">Recover &amp; Escalate: If any partial state changes occurred earlier in the chain, compensating rollback actions are triggered to restore a safe network state, and an alert with the
-full execution trace is escalated to a Human Operator for review.<a href="#section-3.2.1.2-10.3.1" class="pilcrow">¶</a></p>
+                  <li class="normal" id="section-3.2.1.1-8.3.2.3">
+                    <p id="section-3.2.1.1-8.3.2.3.1">Recover &amp; Escalate: If any partial state changes occurred earlier in the chain, compensating rollback actions are triggered to restore a safe network state, and an alert
+with the full execution trace is escalated to a Human Operator for review.<a href="#section-3.2.1.1-8.3.2.3.1" class="pilcrow">¶</a></p>
 </li>
-            </ul>
+                </ul>
+</li>
+            </ol>
 <span id="name-closed-loop-runtime-ai-guard"></span><div id="agent-gateway">
 <figure id="figure-5">
-              <div class="alignCenter art-text artwork" id="section-3.2.1.2-11.1">
+              <div class="alignCenter art-text artwork" id="section-3.2.1.1-9.1">
 <pre>
    +----------------------------------------------+
-   |                                              |
-   |          Agent Supervisory Plane             |
-   |                                              |
+   |          AI Guardrail Assistant              |
    |   +------------+          +--------------+   |
    |   | Evaluation |          |Control&amp;Policy|   |
    |   |   Process  |          |   Generator  |   |
@@ -2131,8 +2119,7 @@ full execution trace is escalated to a Human Operator for review.<a href="#secti
      Signal(Trace)         Signal(Dynamic Rules/Stop)
                |                       |
    +-----------|-----------------------+----------+
-   |           Agent Gateway (Enforcement Plane)  |
-   |                                              |
+   |        Agent Gateway (Enforcement Plane)     |
    |   +---------------+      +----------------+  |
    |   |               |      |                |  |
    |   | Observability |      |  Static&amp;Dynamic|  |
@@ -2140,8 +2127,6 @@ full execution trace is escalated to a Human Operator for review.<a href="#secti
    |   |               |      |                |  |
    |   +---------------+      +----------------+  |
    +----------------------------------------------+
-            |                             |
-            |                             |
             |                             |
  +---------------+              +---------------+
  | Client AgentA |              |Remote Agent B |
@@ -2154,146 +2139,6 @@ full execution trace is escalated to a Human Operator for review.<a href="#secti
 <figcaption><a href="#figure-5" class="selfRef">Figure 5</a>:
 <a href="#name-closed-loop-runtime-ai-guard" class="selfRef">Closed-Loop Runtime AI Guardrails via Agent Gateway</a>
               </figcaption></figure>
-</div>
-</section>
-</div>
-</section>
-</div>
-<div id="ai-guardrail-protection-for-multi-scenario-multi-agent-autonomy">
-<section id="section-3.2.2">
-          <h4 id="name-ai-guardrail-protection-for">
-<a href="#section-3.2.2" class="section-number selfRef">3.2.2. </a><a href="#name-ai-guardrail-protection-for" class="section-name selfRef">AI Guardrail Protection for Multi-Scenario Multi-Agent Autonomy</a>
-          </h4>
-<div id="scenario-overview-1">
-<section id="section-3.2.2.1">
-            <h5 id="name-scenario-overview-2">
-<a href="#section-3.2.2.1" class="section-number selfRef">3.2.2.1. </a><a href="#name-scenario-overview-2" class="section-name selfRef">Scenario Overview</a>
-            </h5>
-<p id="section-3.2.2.1-1">During a high-traffic surge on a metro backhaul network, a Service Assurance Agent detects latency degradation and triggers the IP Network Domain Agent to remediate the issue. To resolve the problem, the Domain Agent spawns two concurrent ephemeral task agents representing two distinct operational scenarios:<a href="#section-3.2.2.1-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.2.2.1-2.1">
-                <p id="section-3.2.2.1-2.1.1">Scenario A (Quality Optimization): An ephemeral task agent tasked with Traffic Engineering (TE) Steering to reroute congested flows onto an underutilized backup path.<a href="#section-3.2.2.1-2.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-3.2.2.1-2.2">
-                <p id="section-3.2.2.1-2.2.1">Scenario B (Change Management): An ephemeral task agent tasked with Capacity Expansion to dynamically provision additional bandwidth on a core trunk.<a href="#section-3.2.2.1-2.2.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
-<p id="section-3.2.2.1-3">Objective: Prevent conflicting network configurations, enforce least-privilege access, validate changes before live deployment, and maintain clear human-AI accountability via the IP Agent Gateway (ICON Governance Hub) and AI Guardrail Assistant.<a href="#section-3.2.2.1-3" class="pilcrow">¶</a></p>
-</section>
-</div>
-<div id="step-by-step-workflow-2">
-<section id="section-3.2.2.2">
-            <h5 id="name-step-by-step-workflow-3">
-<a href="#section-3.2.2.2" class="section-number selfRef">3.2.2.2. </a><a href="#name-step-by-step-workflow-3" class="section-name selfRef">Step by Step Workflow</a>
-            </h5>
-<p id="section-3.2.2.2-1">Phase 1: Dynamic Agent Scope &amp; Least-Privilege Control<a href="#section-3.2.2.2-1" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-2">Before either task agent interacts with the underlying Network Elements (NEs), all signaling passes through ICON Control inside the IP Agent Gateway:<a href="#section-3.2.2.2-2" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.2.2.2-3">
-<li id="section-3.2.2.2-3.1">
-                <p id="section-3.2.2.2-3.1.1">RBAC Boundary Enforcement: ICON Control verifies the identity and role of each ephemeral agent.<a href="#section-3.2.2.2-3.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.2.2.2-3.2">
-                <p id="section-3.2.2.2-3.2.1">Target &amp; Tool Scoping:<a href="#section-3.2.2.2-3.2.1" class="pilcrow">¶</a></p>
-</li>
-            </ol>
-<ul class="normal">
-<li class="normal" id="section-3.2.2.2-4.1">
-                <p id="section-3.2.2.2-4.1.1">The TE Steering Agent is restricted strictly to routing-table query tools and path-steering APIs scoped to the affected metro backhaul service.<a href="#section-3.2.2.2-4.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-3.2.2.2-4.2">
-                <p id="section-3.2.2.2-4.2.1">The Capacity Expansion Agent is scoped strictly to bandwidth-allocation tools for the specific trunk interface, blocking any unauthorized cross-domain tool invocations.<a href="#section-3.2.2.2-4.2.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
-<p id="section-3.2.2.2-5">Phase 2: Continuous Behavior Observability &amp; Duty Attribution<a href="#section-3.2.2.2-5" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-6">As the agents execute their reasoning loops and interact with Intelligent Flow Perception telemetry on the NEs, ICON Observability streams real-time logs upstream to the AI Guardrail Assistant:<a href="#section-3.2.2.2-6" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.2.2.2-7">
-<li id="section-3.2.2.2-7.1">
-                <p id="section-3.2.2.2-7.1.1">Trajectory &amp; Reasoning Logging: Captures every LLM reasoning step, inter-agent message, and tool invocation across the Domain Agent and both Task Agents.<a href="#section-3.2.2.2-7.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.2.2.2-7.2">
-                <p id="section-3.2.2.2-7.2.1">Operational Metrics &amp; Duty Attribution: Tracks token consumption, tool-call frequency, and dynamic trust scores. It tags every proposed action with a clear duty boundary—distinguishing autonomous low-risk telemetry reads from high-impact network write operations requiring human oversight.<a href="#section-3.2.2.2-7.2.1" class="pilcrow">¶</a></p>
-</li>
-            </ol>
-<p id="section-3.2.2.2-8">Phase 3: Inter-Agent Conflict Detection &amp; Policy Evaluation<a href="#section-3.2.2.2-8" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-9">Both task agents generate concurrent execution plans targeting the same metro backhaul segment:<a href="#section-3.2.2.2-9" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.2.2.2-10.1">
-                <p id="section-3.2.2.2-10.1.1">TE Steering Agent proposes shifting 40 Gbps of traffic onto Link B.<a href="#section-3.2.2.2-10.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-3.2.2.2-10.2">
-                <p id="section-3.2.2.2-10.2.1">Capacity Expansion Agent simultaneously proposes taking Link B briefly offline/re-indexing to upgrade its optical channel capacity.<a href="#section-3.2.2.2-10.2.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
-<p id="section-3.2.2.2-11">Guardrail Action: ICON Control inspects the concurrent outputs before execution, detects a resource and state conflict (rerouting traffic onto a link scheduled for modification), and flags a policy violation.<a href="#section-3.2.2.2-11" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-12">Phase 4: Mandatory Validation &amp; Admission Gates<a href="#section-3.2.2.2-12" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-13">To resolve the conflict and ensure network safety, ICON Control routes the proposed actions through scenario-specific admission gates:<a href="#section-3.2.2.2-13" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.2.2.2-14">
-<li id="section-3.2.2.2-14.1">
-                <p id="section-3.2.2.2-14.1.1">Digital Twin Simulation (Quality Optimization): The TE Steering proposal is tested against a Network Digital Twin (NDT) to verify that rerouting will not trigger downstream packet loss or SLA  violations.<a href="#section-3.2.2.2-14.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.2.2.2-14.2">
-                <p id="section-3.2.2.2-14.2.1">Change Admission Verification (Change Management): The Capacity Expansion request is checked against maintenance window policies, conflict locks, and change-management admission rules. Because Link B is locked for active traffic steering, the capacity change is automatically queued/deferred.<a href="#section-3.2.2.2-14.2.1" class="pilcrow">¶</a></p>
-</li>
-            </ol>
-<p id="section-3.2.2.2-15">Phase 5: Runtime Intervention, Human-on-the-Loop Escalation &amp; Recovery<a href="#section-3.2.2.2-15" class="pilcrow">¶</a></p>
-<p id="section-3.2.2.2-16">If an agent attempts to bypass validation or exhibits anomalous behavior, ICON Intervention executes real-time protection:<a href="#section-3.2.2.2-16" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.2.2.2-17">
-<li id="section-3.2.2.2-17.1">
-                <p id="section-3.2.2.2-17.1.1">Pre-Execution Command Interception: When the Capacity Expansion Agent attempts to push an unverified configuration command during the active TE steering window, ICON Intervention intercepts and blocks the malformed/conflicting command before it reaches the NEs.<a href="#section-3.2.2.2-17.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.2.2.2-17.2">
-                <p id="section-3.2.2.2-17.2.1">Human-on-the-Loop Escalation: Because capacity expansion carries high operational risk, the AI Guardrail Assistant compiles a concise Risk Summary (highlighting the conflict, NDT simulation results, and trust scores) and routes it to the Plan Dept / Human Operator for explicit approval.<a href="#section-3.2.2.2-17.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.2.2.2-17.3">
-                <p id="section-3.2.2.2-17.3.1">Automated Agent Rollback: Once approved and executed after the traffic surge subsides, ICON Observability monitors post-change NE telemetry. If Intelligent Flow Perception detects unexpected jitter or policy non-compliance, ICON Intervention triggers an immediate Agent Rollback, reverting the NE configuration to its last known safe state and logging the incident for audit.<a href="#section-3.2.2.2-17.3.1" class="pilcrow">¶</a></p>
-</li>
-            </ol>
-<div class="alignLeft art-text artwork" id="section-3.2.2.2-18">
-<pre>
-                         +----------------------+
-                         |AI Guardrail Assistant|
-                         |   +-------------+    |   +---------------+
-                         |   |ICON  Control|    |---&gt;Plan Dept/Human|
- +-----------------+     |   +-------------+    |   |  Operator     |
- |Service Assurance|     |   |   ICON      |    |   +---------------+
- |    Agent        |     |   | Intervention|    | Human on the Loop
- +-----------------+     |   +-------------+    |
-          |              +----^------------|----+
-          |           Observability        |Control&amp;Intervention
-+---------V-------------------|------------V--------------------+
-|                           Signaling        Signaling          |
-|                 IP Agent Gateway(ICON Governance Hub)         |
-|                                                               |
-|                                                               |
-| +-----------------+   +--------------+   +-----------------+  |
-| |     ICON        |   | ICON Control |   |ICON Intervention|  |
-| |   Observability |   |(Policy&amp;Scope |   |(Halt, Escalate, |  |
-| |(Traces,Telemetry|   |  Enforcement)|   |   Rollback)     |  |
-| |     Trajectory) |   |              |   |                 |  |
-| +-----------------+   +--------------+   +-----------------+  |
-+----+------+-----------------+--------------------+------+-----+
-     |      |Telemetry        |Dynamic         Stop|      |
-     |      | Log             |Policies      /Block|      |
-     |      |                 |                    |      |
-     |  +---+-----------------+--------------------+--|   |
-     |  |                                             |   |
-     |  |          IP Network Domain Agent            |   |
-     |  |                                             |   |
-     |  +--------+---------------------------+--------|   |
-     |           |                           |            |
-     |           |                           |            |
-   +-+-----------+-------+             +-----+------------+-+
-   |Ephemeral Task Agent:|             |Ephemeral Task Agent|
-   |Quality Optimization |             |  Change Management |
-   | (TE Steering)       |             | (Capacity Expand)  |
-   +---------------------+             +--------------------+
-                 |                           |
-        +-------------------------------------------------+
-        |                                                 |
-        |         NEs: Intelligent Flow Perception        |
-        |                                                 |
-        +-------------------------------------------------+
-</pre><a href="#section-3.2.2.2-18" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
