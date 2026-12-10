@@ -74,10 +74,12 @@ Table of Contents
    3.  ICON Use-cases
      3.1.  Single Agent Senarios
        3.1.1.  Agent Resilience Evaluation Testing
-       3.1.2.  AI-Driven Policy Enforcement and Compliance Evaluation
+       3.1.2.  Coordination between Network State Rollback and Agent
+               State Rollback
+       3.1.3.  AI-Driven Policy Enforcement and Compliance Evaluation
                using AI Guardrail
-       3.1.3.  Agentic Video Session Handover using AI Guardrail
-       3.1.4.  Mitigating False-Positive BGP Traffic Engineering
+       3.1.4.  Agentic Video Session Handover using AI Guardrail
+       3.1.5.  Mitigating False-Positive BGP Traffic Engineering
                Reroutes
      3.2.  Multi-Agent Scenarios
        3.2.1.  Closed-Loop Runtime AI Guardrails via Agent Gateway
@@ -325,7 +327,110 @@ Legend
 
       Figure 1: Agentic AI-Driven Resilience Evaluation Testing
 
-3.1.2.  AI-Driven Policy Enforcement and Compliance Evaluation using AI
+3.1.2.  Coordination between Network State Rollback and Agent State
+        Rollback
+
+                                        +-------------------+
+                                        |Authz&Policy Server|
+                                        +-----^-------------+
+                                              (A)Decision
+                                              |  (Permit/Deny
+                                              |  Held for
+                                              |  Human Operator
+ +--------------------------------------------V--------------+
+ |                                                           |
+ |  AI Guardrail Assistant                                   |
+ |                                                           |
+ |                                                           |
+ |   +------------+    +------------+    +---------------+   |
+ |   | Tools Call |    | Agent State|    | Network State |   |
+ |   | Interceptor|    |            |    |    Rollback   |   |
+ |   | & Execution|    |   Manager  |    | Orchestrator  |   |
+ |   |  Gate(PEP) |    |            |    |               |   |
+ |   +------------+    +------------+    +---------------+   |
+ +-----------------------------------------------------------+
+      (B) Gated      (C) Pause                   |
+      |Tool Call     |/Direct Rollback           (D)Trigger
+      |(Hold/Block)  |                           |Rollback
++-----V--------------V---+          +------------V--------------+
+|                        |          |                           |
+|        AI Agent        |          |  Network Controller       |
+|                        |          |(Network Enforcement Plane)|
+| - Reasoning Trajectory |--------- |                           |
+| - Task Queue &Memory   |          |   - NETCONF Rollback      |
+| - Active Tool Scopes   |          |   - NETCONF Commit        |
++------------------------+          +---------------------------+
+
+Legend
+(A) The AI Guadrail Assistant take Decison (Permit, Deny,Held) from Human Operator
+(B) The AI Guardrail Assistant enforce Gated Tool Call (Hold/Block,etc.)
+(C) Agent Pause/Agent Direct Rollback of Agent State
+(D) The AI Guadrail Assistant trigger the Network Controller to execute NETCONF Rollback.
+
+   Figure 2: Coordination between Network State Rollback and Agent
+                            State Rollback
+
+   Phase 1: Pre-Execution Checkpointing (Normal Operation)
+
+   1.  Capture Agent Checkpoint (CP_A1): Before the AI agent invokes a
+       state-changing tool, the AI Guardrail Assistant records a
+       snapshot of the agent's current reasoning trajectory, memory
+       context, and active authorization scope.
+
+   2.  Enforce Transactional Network Commit (Tx_N1): When the agent
+       sends a configuration change (after external PDP permit), the
+       infrastructure layer initiates a transactional change—such as a
+       NETCONF confirmed-commit or controller transaction—returning a
+       unique transaction identifier (Tx_N1).
+
+   3.  Bind Records: The AI Guardrail Assistant logs the mapping (CP_A1
+       <-> Tx_N1) along with the authorization check results in the
+       immutable decision record.
+
+   Phase 2: Agent Anomaly / Degradation Detection
+
+   1.  Trigger Event: Post-execution verification in the AI Guardrail
+       assistant detects agent behavioural drift (e.g., an infinite
+       remediation loop), or an explicit human operator override.
+
+   2.  Immediate Pause: The AI Guardrail Assistant immediately halts the
+       AI agent's execution loop so no further tool calls can be issued
+       while recovery is underway.
+
+   Phase 3: Network State Rollback (Delegated Execution)
+
+   1.  Lookup Reverse Dependency Chain: Using the execution log in the
+       step 3, the Rollback Orchestrator identifies all committed
+       network transactions (Tx_Nn ... Tx_N1) associated with the failed
+       workflow in reverse order.
+
+   2.  Invoke Network State Rollback: The AI Guardrail calls the Network
+       Controller or Network Element's native rollback interface (e.g.,
+       NETCONF cancel-commit or snapshot restore) referencing Tx_N1.
+
+   3.  Verify Network Restoration: The AI Guardrail checks network
+       telemetry/state via the Network Controller to confirm that the
+       baseline network state is restored.
+
+   Phase 4: Agent State Rollback & Quarantine (Direct Execution)
+
+   1.  Revert Agent Execution State: In parallel or immediately
+       following network restoration, the Agent State Manager reverts
+       the AI agent's internal memory, task queue, and reasoning context
+       back to CP_A1— purging the failed plan or poisoned reasoning
+       steps.
+
+   2.  Downgrade Authorization Scope & Quarantine: The AI Guardrail
+       Assistant requests/applies a scope downgrade (e.g., from Execute
+       to Read-Only or Paused) and places the agent in quarantine so it
+       cannot autonomously re-attempt the same failed remediation
+       without human or policy review.
+
+   3.  Record Recovery Audit: Both the network rollback confirmation and
+       the agent state restoration are appended to the immutable audit
+       trail.
+
+3.1.3.  AI-Driven Policy Enforcement and Compliance Evaluation using AI
         Guardrail
 
    This use case leverages Network Change AI Agent to automate the
@@ -415,7 +520,7 @@ Legend
                                        |  IP/Optical Network  |
                                        +----------------------+
 
-3.1.3.  Agentic Video Session Handover using AI Guardrail
+3.1.4.  Agentic Video Session Handover using AI Guardrail
 
    This use case illustrates how a AI agent proposes video streaming
    session handovers across distributed compute nodes, while an AI
@@ -429,7 +534,7 @@ Legend
    available compute capacity.  When a session requests an upgrade to 4K
    resolution, the agent proposes additional compute and bandwidth
    resources and a handover to a larger compute node.  As illustrated in
-   Figure 2, the guardrail evaluates these requests against available
+   Figure 3, the guardrail evaluates these requests against available
    capacity and operational constraints before permitting execution.
    During a successful handover, the session identity and playback
    position remain unchanged, while the connection identifier changes to
@@ -532,9 +637,9 @@ Legend
         or correct the execution plan. The agent remains subject to
         control policies during recovery.
 
-        Figure 2: Agentic Video Session Handover using AI Guardrail
+        Figure 3: Agentic Video Session Handover using AI Guardrail
 
-3.1.4.  Mitigating False-Positive BGP Traffic Engineering Reroutes
+3.1.5.  Mitigating False-Positive BGP Traffic Engineering Reroutes
 
    In this scenario, the Traffic Engineering (TE) Agent, a Network
    Domain Agent tasked with automatically detecting link congestion and
@@ -545,7 +650,7 @@ Legend
    as sustained link degradation, triggering unnecessary, high-impact
    BGP reroutes that result in disruptive route flapping.
 
-3.1.4.1.  Step by Step Workflow
+3.1.5.1.  Step by Step Workflow
 
    Phase 1: Normal Execution & Telemetry Ingestion
 
@@ -677,7 +782,7 @@ Legend
                       | (Routers,Switches,Endpoints)|
                       +-----------------------------+
 
-       Figure 3: Agent Failure Detection and Incremental Improvement
+       Figure 4: Agent Failure Detection and Incremental Improvement
                          with AI Guardrail Support
 
 3.2.  Multi-Agent Scenarios
@@ -809,7 +914,7 @@ Legend
             |               |              |    Agent)     |
             +---------------+              +---------------+
 
-       Figure 4: Closed-Loop Runtime AI Guardrails via Agent Gateway
+       Figure 5: Closed-Loop Runtime AI Guardrails via Agent Gateway
 
 3.2.2.  AI Guardrail Protection for Multi-Scenario Multi-Agent Autonomy
 
