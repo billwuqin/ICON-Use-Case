@@ -340,7 +340,7 @@ Phase 3: Network State Rollback (Delegated Execution)
    network transactions (Tx_Nn ... Tx_N1) associated with the failed  workflow in reverse order.
 
 7. Invoke Network State Rollback: The AI Guardrail calls the Network Controller or Network Element's native rollback interface
-   (e.g., NETCONF <cancel-commit> or snapshot restore) referencing Tx_N1.
+   (e.g., NETCONF cancel-commit or snapshot restore) referencing Tx_N1.
 
 8. Verify Network Restoration: The AI Guardrail checks network telemetry/state via the Network Controller to confirm that the
    baseline network state is restored.
