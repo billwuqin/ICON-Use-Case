@@ -1200,6 +1200,9 @@ provided to multi-Agent interaction scenarios.<a href="#section-abstract-1" clas
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1.2.5">
                     <p id="section-toc.1-1.3.2.1.2.5.1"><a href="#section-3.1.5" class="auto internal xref">3.1.5</a>.  <a href="#name-mitigating-false-positive-b" class="internal xref">Mitigating False-Positive BGP Traffic Engineering Reroutes</a></p>
 </li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1.2.6">
+                    <p id="section-toc.1-1.3.2.1.2.6.1"><a href="#section-3.1.6" class="auto internal xref">3.1.6</a>.  <a href="#name-agent-failure-detection-and" class="internal xref">Agent Failure Detection and Attribution</a></p>
+</li>
                 </ul>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2">
@@ -1870,141 +1873,115 @@ and rerouting traffic via PCEP/BGP to maintain SLA compliance, encounters an ope
 database backup. Although the backup only generates predictable, harmless micro-bursts on a core transit link, the TE Agent
 misinterprets these brief spikes as sustained link degradation, triggering unnecessary, high-impact BGP reroutes that result in
 disruptive route flapping.<a href="#section-3.1.5-1" class="pilcrow">¶</a></p>
-<div id="step-by-step-workflow">
-<section id="section-3.1.5.1">
-            <h5 id="name-step-by-step-workflow">
-<a href="#section-3.1.5.1" class="section-number selfRef">3.1.5.1. </a><a href="#name-step-by-step-workflow" class="section-name selfRef">Step by Step Workflow</a>
-            </h5>
-<p id="section-3.1.5.1-1">Phase 1: Normal Execution &amp; Telemetry Ingestion<a href="#section-3.1.5.1-1" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.1.5.1-2">
-<li id="section-3.1.5.1-2.1">
-                <p id="section-3.1.5.1-2.1.1">The Data Collection Layer streams real-time network telemetry (interface utilization, packet loss, latency) from core routers to the TE Agent.<a href="#section-3.1.5.1-2.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.1.5.1-2.2">
-                <p id="section-3.1.5.1-2.2.1">Detecting a spike in utilization during the nightly backup window, the TE Agent’s LLM reasoning engine concludes that a link failure is imminent.<a href="#section-3.1.5.1-2.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.1.5.1-2.3">
-                <p id="section-3.1.5.1-2.3.1">The TE Agent formulates a high-impact remediation plan: Shift 40% of transit traffic to a secondary path using BGP/PCEP policies.<a href="#section-3.1.5.1-2.3.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.1.5.1-2.4">
-                <p id="section-3.1.5.1-2.4.1">The agent sends this tool-call request to the Agent Gateway (Agent Enforcement Plane).<a href="#section-3.1.5.1-2.4.1" class="pilcrow">¶</a></p>
-</li>
-            </ol>
-<p id="section-3.1.5.1-3">Phase 2: Real-Time Intervention &amp; Human-on-the-Loop Escalation<a href="#section-3.1.5.1-3" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.1.5.1-4">
-<li id="section-3.1.5.1-4.1">
-                <p id="section-3.1.5.1-4.1.1">Before the Response Layer can push the BGP changes to the routers, the Agent Gateway intercepts the payload and evaluates it against AI Guardrail (ICON Intervention) policies.<a href="#section-3.1.5.1-4.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.1.5.1-4.2">
-                <p id="section-3.1.5.1-4.2.1">Policy Triggered: The proposed action modifies core BGP routing tables (classified as a High-Impact Action) and exhibits Baseline Drift (anomalous reroute frequency compared to historical norms).<a href="#section-3.1.5.1-4.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.1.5.1-4.3">
-                <p id="section-3.1.5.1-4.3.1">Action Halted: ICON Intervention blocks immediate execution at the MCP Server/Gateway, temporarily falling back to safe, static routing thresholds.<a href="#section-3.1.5.1-4.3.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.1.5.1-4.4">
-                <p id="section-3.1.5.1-4.4.1">Human Escalation: The blocked action, along with the TE Agent's rationale, is queued in the external management console for Human Operators.<a href="#section-3.1.5.1-4.4.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.1.5.1-4.5">
-                <p id="section-3.1.5.1-4.5.1">The human operator reviews the alert, recognizes the traffic spike as a harmless scheduled backup, and rejects the remediation—flagging it as a False Positive.<a href="#section-3.1.5.1-4.5.1" class="pilcrow">¶</a></p>
-</li>
-            </ol>
-<p id="section-3.1.5.1-5">Phase 3: Agent Event Notifications (ICON Observability)<a href="#section-3.1.5.1-5" class="pilcrow">¶</a></p>
-<p id="section-3.1.5.1-6">Throughout the transaction, the Agent Gateway and TE Agent export structured telemetry to the Observability Collector:<a href="#section-3.1.5.1-6" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.1.5.1-7.1">
-                <p id="section-3.1.5.1-7.1.1">Reasoning Traces: The chain-of-thought logs showing how the agent equated a 30-second utilization spike with link failure.<a href="#section-3.1.5.1-7.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-3.1.5.1-7.2">
-                <p id="section-3.1.5.1-7.2.1">Tool-Call Logs: The exact PCEP/BGP payload blocked at the gateway.<a href="#section-3.1.5.1-7.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-3.1.5.1-7.3">
-                <p id="section-3.1.5.1-7.3.1">Baseline Drift Metrics: Deviation scores comparing the agent's behavior against expected operational baselines.<a href="#section-3.1.5.1-7.3.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-3.1.5.1-7.4">
-                <p id="section-3.1.5.1-7.4.1">Operator Feedback: The explicit rejection label from the human operator.<a href="#section-3.1.5.1-7.4.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
-<p id="section-3.1.5.1-8">Phase 4: Failure Evaluation &amp; Attribution<a href="#section-3.1.5.1-8" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.1.5.1-9">
-<li id="section-3.1.5.1-9.1">
-                <p id="section-3.1.5.1-9.1.1">The Agent Failure Detector ingests the logs from the Observability Collector and flags the event as a confirmed Misclassification / False Positive.<a href="#section-3.1.5.1-9.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.1.5.1-9.2">
-                <p id="section-3.1.5.1-9.2.1">The Agent Attribution Engine analyzes the reasoning trace alongside the raw network telemetry to pinpoint why the agent failed:
-* Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal context (it evaluated instantaneous bursts rather than sustained 5-minute averages).<a href="#section-3.1.5.1-9.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.1.5.1-9.3">
-                <p id="section-3.1.5.1-9.3.1">The Attribution Engine generates a structured Optimization Update:
-* Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.
-* Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3 consecutive polling intervals before triggering a TE reroute).<a href="#section-3.1.5.1-9.3.1" class="pilcrow">¶</a></p>
-</li>
-            </ol>
-<p id="section-3.1.5.1-10">Phase 5: Incremental Improvement (ICON Control)<a href="#section-3.1.5.1-10" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.1.5.1-11">
-<li id="section-3.1.5.1-11.1">
-                <p id="section-3.1.5.1-11.1.1">The Attribution Engine sends the Optimization Update to the AI Guardrail Assistant (ICON Control).<a href="#section-3.1.5.1-11.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.1.5.1-11.2">
-                <p id="section-3.1.5.1-11.2.1">ICON Control pushes the updated Cause-and-Failure Mapping Table and refined sensitivity bounds down through the Agent Gateway to the
-TE Agent's context/memory store—without requiring offline model  retraining.<a href="#section-3.1.5.1-11.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li id="section-3.1.5.1-11.3">
-                <p id="section-3.1.5.1-11.3.1">Verification: The following night, when the scheduled backup runs, the TE Agent consults its updated mapping table, recognizes the traffic
-signature as benign, and takes no disruptive action.<a href="#section-3.1.5.1-11.3.1" class="pilcrow">¶</a></p>
-</li>
-            </ol>
-<span id="name-agent-failure-detection-and"></span><div id="assurance-guardrail">
+<p id="section-3.1.5-2">Here is the workflow for Real-Time Intervention &amp; Human-on-the-Loop Escalation:
+1. The TE Agent Detects a spike in utilization during the nightly backup window,formulates a high-impact remediation plan: Shift 40% of transit traffic to a secondary path using BGP/PCEP policies.
+2. The TE agent sends this tool-call request to the Agent Gateway (Agent Enforcement Plane).
+3. Before TE agent can push the BGP changes to the routers, the Agent Gateway intercepts the payload and evaluates it against AI Guardrail policies.
+4. Policy Triggered: The proposed action modifies core BGP routing tables (classified as a High-Impact Action) and exhibits Baseline Drift (anomalous reroute frequency compared to historical norms).
+5. Action Halted: Blocks immediate execution at the MCP Server/Gateway, temporarily falling back to safe, static routing thresholds.
+6. Human Escalation: The blocked action, along with the TE Agent's rationale, is queued in the external management console for Human Operators.
+7. The human operator reviews the alert, recognizes the traffic spike as a harmless scheduled backup, and rejects the remediation—flagging it as a False Positive.<a href="#section-3.1.5-2" class="pilcrow">¶</a></p>
+<span id="name-mitigating-false-positive-bg"></span><div id="assurance-guardrail">
 <figure id="figure-5">
-              <div class="alignCenter art-text artwork" id="section-3.1.5.1-12.1">
+            <div class="alignCenter art-text artwork" id="section-3.1.5-3.1">
 <pre>
-    +------------------------------+           +---------+
-    |                  +--------+  |           | Human   |
-    |                  | Agent  |  |           |Operators|
-    |                  |Failure |  |           +----^----+
-    | +-------------+  +--------+  |                |
-    | |Observability|              |                |
-    | | Collector   |              |        +-------|---------+
-    | +------^------+ +----------+ |        |  AI Guardrail   |
-    |        |        |  Agent   | |        |   Assistant     |
-    |        |        |Attribute | |        | +-------------+ |
-    |        |        |  Engine  | |        | |ICON Control | |
-    |        |        +----------+ |        | +-------------+ |
-    +----------------------+-------+        | |    ICON     | |
-             |Agent Event  | Optimization   | |Intervention | |
-             |Notification +----------------&gt; +-------------+ |
-             |(Trace,Drift)                 +---------+-------+
-             |                            Control&amp;Intervention
-  +----------|----------------------------------------|--------+
-  |          |     +--------------------------------+ |        |
-  |          |     | Network Domain Agent           | |        |
-  |          |     |(e.g.,Fault Agent, Optimization | |        |
-  |          |     | Agent, Change Agent, TE Agent) | |        |
-  |          |     +--------------------------------+ |        |
-  |          |                                        |        |
-  |          |                                        |        |
-  |          |     +-------------------------------+  |        |
-  |          |     |                               |  |        |
-  |          |     |      Agent Gateway            |  |        |
-  |          +-----+ (Agent Enforcement Plane)     +--+        |
-  |                |                               |           |
-  |                +-------------------------------+           |
-  |                                                            |
-  |+----------------------+              +-----------------+   |
-  || Data Collection Layer|              | Response Layer  |   |
-  |+-----------------^----+              +---+-------------+   |
-  +------------------|-----------------------|-----------------+
-                  Network Telemetry          |Remediation
-                 +---+-----------------------V-+(NETCONF, BGP,
-                 |      Network Devices        | PCEP,etc)
-                 | (Routers,Switches,Endpoints)|
-                 +-----------------------------+
+                  +-------------+
+     +------------&gt; AI Guardrail| ---------+
+     |            |   Assistant |          |
+     |            +-------------+          |
+     |                                     |
+     |                                     |
+     |                                     |
++----|--------------+          +-----------V--+
+|                   |          |              |
+|   Agent  Gateway  |&lt;----------  TE Traffic  |
+|(Agent Enforcement |          |   AI Agent   |
+|      Plane)       |          |              |
++-------------------+          +--------------+
 </pre>
 </div>
 <figcaption><a href="#figure-5" class="selfRef">Figure 5</a>:
-<a href="#name-agent-failure-detection-and" class="selfRef">Agent Failure Detection and Incremental Improvement with AI Guardrail Support</a>
-              </figcaption></figure>
+<a href="#name-mitigating-false-positive-bg" class="selfRef">Mitigating False-Positive BGP Traffic Engineering Reroutes</a>
+            </figcaption></figure>
 </div>
 </section>
+</div>
+<div id="agent-failure-detection-and-attribution">
+<section id="section-3.1.6">
+          <h4 id="name-agent-failure-detection-and">
+<a href="#section-3.1.6" class="section-number selfRef">3.1.6. </a><a href="#name-agent-failure-detection-and" class="section-name selfRef">Agent Failure Detection and Attribution</a>
+          </h4>
+<p id="section-3.1.6-1">Phase 1: Agent Event Notifications (ICON Observability)<a href="#section-3.1.6-1" class="pilcrow">¶</a></p>
+<p id="section-3.1.6-2">Throughout the transaction, the Agent Gateway export structured telemetry to the Observability Collector:<a href="#section-3.1.6-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.1.6-3.1">
+              <p id="section-3.1.6-3.1.1">Reasoning Traces: The chain-of-thought logs showing how the agent equated a 30-second utilization spike with link failure.<a href="#section-3.1.6-3.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-3.1.6-3.2">
+              <p id="section-3.1.6-3.2.1">Tool-Call Logs: The exact PCEP/BGP payload blocked at the gateway.<a href="#section-3.1.6-3.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-3.1.6-3.3">
+              <p id="section-3.1.6-3.3.1">Baseline Drift Metrics: Deviation scores comparing the agent's behavior against expected operational baselines.<a href="#section-3.1.6-3.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-3.1.6-3.4">
+              <p id="section-3.1.6-3.4.1">Operator Feedback: The explicit rejection label from the human operator.<a href="#section-3.1.6-3.4.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+<p id="section-3.1.6-4">Phase 2: Failure Evaluation &amp; Attribution<a href="#section-3.1.6-4" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.1.6-5">
+<li id="section-3.1.6-5.1">
+              <p id="section-3.1.6-5.1.1">The Agent Failure Detector ingests the logs from the Observability Collector and flags the event as a confirmed Misclassification / False Positive.<a href="#section-3.1.6-5.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.6-5.2">
+              <p id="section-3.1.6-5.2.1">The Agent Attribution Engine analyzes the reasoning trace alongside the raw network telemetry to pinpoint why the agent failed:<a href="#section-3.1.6-5.2.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.1.6-5.2.2.1">
+                  <p id="section-3.1.6-5.2.2.1.1">Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal context (it evaluated instantaneous bursts rather than sustained 5-minute averages).<a href="#section-3.1.6-5.2.2.1.1" class="pilcrow">¶</a></p>
+</li>
+              </ul>
+</li>
+            <li id="section-3.1.6-5.3">
+              <p id="section-3.1.6-5.3.1">The Attribution Engine generates a structured Optimization Update:<a href="#section-3.1.6-5.3.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.1.6-5.3.2.1">
+                  <p id="section-3.1.6-5.3.2.1.1">Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.<a href="#section-3.1.6-5.3.2.1.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-3.1.6-5.3.2.2">
+                  <p id="section-3.1.6-5.3.2.2.1">Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3 consecutive polling intervals before triggering a TE reroute).<a href="#section-3.1.6-5.3.2.2.1" class="pilcrow">¶</a></p>
+</li>
+              </ul>
+</li>
+          </ol>
+<span id="name-agent-failure-detection-and-"></span><div id="fail-attr">
+<figure id="figure-6">
+            <div class="alignCenter art-text artwork" id="section-3.1.6-6.1">
+<pre>
+ +----------------------------------+
+ |Network Digital    +-------------+|
+ | Twin Platform     |Agent Failure||
+ |               +---|  Detection  ||
+ |+-------------+|   +-------------+|
+ ||Observability++                  |
+ ||   Collector ||                  |
+ |+-----^-------+|   +-------------+|
+ |      |        |   |  Failure    ||    +-------------+
+ |      |        +---+Attribution  ||----&gt; AI Guardrail|
+ |      |            |   Engine    ||    |   Assistant |
+ |      |            +-------------+|    +-------------+
+ +------|---------------------------+         |
+        |                                     |
+        |                                     |
+   +----|--------------+          +-----------V--+
+   |                   |          |              |
+   |   Agent  Gateway  |-----------  TE Traffic  |
+   |(Agent Enforcement |          |   AI Agent   |
+   |      Plane)       |          |              |
+   +-------------------+          +--------------+
+</pre>
+</div>
+<figcaption><a href="#figure-6" class="selfRef">Figure 6</a>:
+<a href="#name-agent-failure-detection-and-" class="selfRef">Agent Failure Detection and Attribution with AI Guardrail Support</a>
+            </figcaption></figure>
 </div>
 </section>
 </div>
@@ -2034,10 +2011,10 @@ signature as benign, and takes no disruptive action.<a href="#section-3.1.5.1-11
               <p id="section-3.2.1-1.4.1">The Solution: A closed-loop Monitor → Evaluate → Control → Intervene workflow between the Agent Gateway (Enforcement Plane) and the Agent Supervisory Plane.<a href="#section-3.2.1-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
-<div id="step-by-step-workflow-1">
+<div id="step-by-step-workflow">
 <section id="section-3.2.1.1">
-            <h5 id="name-step-by-step-workflow-2">
-<a href="#section-3.2.1.1" class="section-number selfRef">3.2.1.1. </a><a href="#name-step-by-step-workflow-2" class="section-name selfRef">Step-by-Step Workflow</a>
+            <h5 id="name-step-by-step-workflow">
+<a href="#section-3.2.1.1" class="section-number selfRef">3.2.1.1. </a><a href="#name-step-by-step-workflow" class="section-name selfRef">Step-by-Step Workflow</a>
             </h5>
 <p id="section-3.2.1.1-1">Phase 1: Monitor (Telemetry &amp; Execution Trajectory)<a href="#section-3.2.1.1-1" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="normal type-1" id="section-3.2.1.1-2">
@@ -2111,7 +2088,7 @@ with the full execution trace is escalated to a Human Operator for review.<a hre
 </li>
             </ol>
 <span id="name-closed-loop-runtime-ai-guard"></span><div id="agent-gateway">
-<figure id="figure-6">
+<figure id="figure-7">
               <div class="alignCenter art-text artwork" id="section-3.2.1.1-9.1">
 <pre>
    +----------------------------------------------+
@@ -2142,7 +2119,7 @@ with the full execution trace is escalated to a Human Operator for review.<a hre
  +---------------+              +---------------+
 </pre>
 </div>
-<figcaption><a href="#figure-6" class="selfRef">Figure 6</a>:
+<figcaption><a href="#figure-7" class="selfRef">Figure 7</a>:
 <a href="#name-closed-loop-runtime-ai-guard" class="selfRef">Closed-Loop Runtime AI Guardrails via Agent Gateway</a>
               </figcaption></figure>
 </div>
