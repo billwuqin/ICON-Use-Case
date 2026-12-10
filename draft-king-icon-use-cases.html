@@ -1873,17 +1873,35 @@ and rerouting traffic via PCEP/BGP to maintain SLA compliance, encounters an ope
 database backup. Although the backup only generates predictable, harmless micro-bursts on a core transit link, the TE Agent
 misinterprets these brief spikes as sustained link degradation, triggering unnecessary, high-impact BGP reroutes that result in
 disruptive route flapping.<a href="#section-3.1.5-1" class="pilcrow">¶</a></p>
-<p id="section-3.1.5-2">Here is the workflow for Real-Time Intervention &amp; Human-on-the-Loop Escalation:
-1. The TE Agent Detects a spike in utilization during the nightly backup window,formulates a high-impact remediation plan: Shift 40% of transit traffic to a secondary path using BGP/PCEP policies.
-2. The TE agent sends this tool-call request to the Agent Gateway (Agent Enforcement Plane).
-3. Before TE agent can push the BGP changes to the routers, the Agent Gateway intercepts the payload and evaluates it against AI Guardrail policies.
-4. Policy Triggered: The proposed action modifies core BGP routing tables (classified as a High-Impact Action) and exhibits Baseline Drift (anomalous reroute frequency compared to historical norms).
-5. Action Halted: Blocks immediate execution at the MCP Server/Gateway, temporarily falling back to safe, static routing thresholds.
-6. Human Escalation: The blocked action, along with the TE Agent's rationale, is queued in the external management console for Human Operators.
-7. The human operator reviews the alert, recognizes the traffic spike as a harmless scheduled backup, and rejects the remediation—flagging it as a False Positive.<a href="#section-3.1.5-2" class="pilcrow">¶</a></p>
+<p id="section-3.1.5-2">Here is the workflow for Real-Time Intervention &amp; Human-on-the-Loop Escalation:<a href="#section-3.1.5-2" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.1.5-3">
+<li id="section-3.1.5-3.1">
+              <p id="section-3.1.5-3.1.1">The TE Agent Detects a spike in utilization during the nightly backup window,formulates a high-impact remediation plan:
+Shift 40% of transit traffic to a secondary path using BGP/PCEP policies.<a href="#section-3.1.5-3.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.5-3.2">
+              <p id="section-3.1.5-3.2.1">The TE agent sends this tool-call request to the Agent Gateway (Agent Enforcement Plane).<a href="#section-3.1.5-3.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.5-3.3">
+              <p id="section-3.1.5-3.3.1">Before TE agent can push the BGP changes to the routers, the Agent Gateway intercepts the payload and evaluates it against AI Guardrail policies.<a href="#section-3.1.5-3.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.5-3.4">
+              <p id="section-3.1.5-3.4.1">Policy Triggered: The proposed action modifies core BGP routing tables (classified as a High-Impact Action) and exhibits
+Baseline Drift (anomalous reroute frequency compared to historical  norms).<a href="#section-3.1.5-3.4.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.5-3.5">
+              <p id="section-3.1.5-3.5.1">Action Halted: Blocks immediate execution at the MCP Server/Gateway, temporarily falling back to safe, static routing thresholds.<a href="#section-3.1.5-3.5.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.5-3.6">
+              <p id="section-3.1.5-3.6.1">Human Escalation: The blocked action, along with the TE Agent's rationale, is queued in the external management console for Human Operators.<a href="#section-3.1.5-3.6.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.5-3.7">
+              <p id="section-3.1.5-3.7.1">The human operator reviews the alert, recognizes the traffic spike as a harmless scheduled backup, and rejects the remediation—flagging it as a False Positive.<a href="#section-3.1.5-3.7.1" class="pilcrow">¶</a></p>
+</li>
+          </ol>
 <span id="name-mitigating-false-positive-bg"></span><div id="assurance-guardrail">
 <figure id="figure-5">
-            <div class="alignCenter art-text artwork" id="section-3.1.5-3.1">
+            <div class="alignCenter art-text artwork" id="section-3.1.5-4.1">
 <pre>
                   +-------------+
      +------------&gt; AI Guardrail| ---------+

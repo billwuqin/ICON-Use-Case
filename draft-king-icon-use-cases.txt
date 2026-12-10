@@ -654,23 +654,35 @@ Legend
    BGP reroutes that result in disruptive route flapping.
 
    Here is the workflow for Real-Time Intervention & Human-on-the-Loop
-   Escalation: 1.  The TE Agent Detects a spike in utilization during
-   the nightly backup window,formulates a high-impact remediation plan:
-   Shift 40% of transit traffic to a secondary path using BGP/PCEP
-   policies. 2.  The TE agent sends this tool-call request to the Agent
-   Gateway (Agent Enforcement Plane). 3.  Before TE agent can push the
-   BGP changes to the routers, the Agent Gateway intercepts the payload
-   and evaluates it against AI Guardrail policies. 4.  Policy Triggered:
-   The proposed action modifies core BGP routing tables (classified as a
-   High-Impact Action) and exhibits Baseline Drift (anomalous reroute
-   frequency compared to historical norms). 5.  Action Halted: Blocks
-   immediate execution at the MCP Server/Gateway, temporarily falling
-   back to safe, static routing thresholds. 6.  Human Escalation: The
-   blocked action, along with the TE Agent's rationale, is queued in the
-   external management console for Human Operators. 7.  The human
-   operator reviews the alert, recognizes the traffic spike as a
-   harmless scheduled backup, and rejects the remediation—flagging it as
-   a False Positive.
+   Escalation:
+
+   1.  The TE Agent Detects a spike in utilization during the nightly
+       backup window,formulates a high-impact remediation plan: Shift
+       40% of transit traffic to a secondary path using BGP/PCEP
+       policies.
+
+   2.  The TE agent sends this tool-call request to the Agent Gateway
+       (Agent Enforcement Plane).
+
+   3.  Before TE agent can push the BGP changes to the routers, the
+       Agent Gateway intercepts the payload and evaluates it against AI
+       Guardrail policies.
+
+   4.  Policy Triggered: The proposed action modifies core BGP routing
+       tables (classified as a High-Impact Action) and exhibits Baseline
+       Drift (anomalous reroute frequency compared to historical norms).
+
+   5.  Action Halted: Blocks immediate execution at the MCP Server/
+       Gateway, temporarily falling back to safe, static routing
+       thresholds.
+
+   6.  Human Escalation: The blocked action, along with the TE Agent's
+       rationale, is queued in the external management console for Human
+       Operators.
+
+   7.  The human operator reviews the alert, recognizes the traffic
+       spike as a harmless scheduled backup, and rejects the
+       remediation—flagging it as a False Positive.
 
                                 +-------------+
                    +------------> AI Guardrail| ---------+
