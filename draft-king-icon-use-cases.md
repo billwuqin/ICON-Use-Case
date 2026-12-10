@@ -210,6 +210,72 @@ of its implications and requirements.
 
 ## Single Agent Senarios
 
+### Agent Resilience Evaluation Testing
+
+This use case leverages AI to design and execute fault injection
+scenarios that test the resilience of both the AI Agent and network under
+simulated failure conditions in the IP/Optical Network. By proactively introducing controlled
+disruptions-such as packet drops, latency spikes, or optical signal
+degradation- AI Guardrail system assesses the network Agent's ability
+to detect, respond to, and help network recover from faults.  This approach enhances
+network robustness by identifying network weaknesses and validating automated recovery
+mechanisms before real failures occur, addressing both single-layer
+(IP or optical) and multi-layer (IP over optical) scenarios.
+
+The Fault management Network Agent analyzes historical failure data (e.g., fiber cuts,
+equipment outages), real-time telemetry (e.g., latency, BER), and
+external factors (e.g., weather events, traffic surges) to model
+probable failure points.  It then trigger AI Fault Inject Engine to
+inject faults, monitors the network's response, and refines recovery
+strategies, potentially in a closed-loop manner.  For example, an Fault management AI Agent
+might predict a high-risk optical link based on trending attenuation, simulate a fiber
+cut, and evaluate whether IP-layer rerouting maintains SLAs.  If
+recovery is suboptimal, it suggests adjustments (e.g., updating TE
+policies) and retests. And then Network Agent Behavior related to Tools Excution, Reason
+can be collected and report to the AI Guardrail. The AI Guardrail can use Evaluate process
+to Evaluate how well the Fault management Network Agent are run to support Network resilience test.
+
+~~~~
+            +--------------------------------------+
+            |Network Management AI Guardrail       |
+            |    +--------------+    +-----------+ |
+            |    | Observability|(F) | Evaluation| |
+            |    |    Process   +---->  Process  | |
+            |    +---^----------+    +-----------+ |
+            +--------|-----------------------------+
+                 (E) |
+               |----------------------------|
+ +---------+   |      Fault Management      |
+ |AI Fault |   |      Network Agent         |
+ |Injection|   |----------------------------|
+ | Engine  |               ^               
+ +----+----+               | (D) Tool Calls/Function Calls                
+      |                    V                
+      |  |-----------------------------------------|
+      |  |  packet controller (P-PNC),             |
+      |  |  optical controller (O-PNC),            |
+      |  |  and/or higher layer controllers (MDSC) |
+  (A) |  |-----------------------------------------|
+      |              ^               |
+      |          (B) |               | (C)
+      |              |               V
+  +---V---------------------------------------------------+
+  |                                                       |
+  |                    IP/Optical Network                 |
+  |                                                       |
+  +-------------------------------------------------------+
+
+Legend
+(A) Fault injection commands (e.g., disable link, drop packets, degrade signal)
+(B) Netwrok Telemetry feedback (e.g., latency, packet loss, BER)
+(C) Network Recovery actions (e.g., reroute traffic, adjust optical parameters)
+(D) The AI Agent invokes tools/Functions provided from the Network Controller
+(E) Agent Behavior Observability Data Collection (e.g., tool invoking success rate, Task Success rate)
+(F) Agent Resilience Test Performance Evaluation
+
+~~~~
+{: #resilience-guardrail title="Agentic AI-Driven Resilience Evaluation Testing" artwork-align="center"}
+
 ###  AI-Driven Policy Enforcement and Compliance Evaluation using AI Guardrail
 
 This use case leverages Network Change AI Agent to automate the enforcement of network policies and
@@ -509,71 +575,6 @@ Phase 5: Incremental Improvement (ICON Control)
 ~~~~
 {: #assurance-guardrail title="Agent Failure Detection and Incremental Improvement with AI Guardrail Support" artwork-align="center"}
 
-
-### Agentic AI-Driven Resilience Testing using AI Guardrail
-
-This use case leverages AI to design and execute fault injection
-scenarios that test the resilience of IP/optical networks under
-simulated failure conditions.  By proactively introducing controlled
-disruptions-such as packet drops, latency spikes, or optical signal
-degradation- AI Guardrail system assesses the network Agent 's ability to detect, respond to,
-and recover from faults.  This approach enhances network robustness
-by identifying weaknesses and validating automated recovery
-mechanisms before real failures occur, addressing both single-layer
-(IP or optical) and multi-layer (IP over optical) scenarios.
-
-The Fault management AI Agent analyzes historical failure data (e.g., fiber cuts,
-equipment outages), real-time telemetry (e.g., latency, BER), and
-external factors (e.g., weather events, traffic surges) to model
-probable failure points.  It then trigger AI Fault Inject Engine to
-inject faults, monitors the network's response, and refines recovery
-strategies, potentially in a closed-loop manner.  For example, an Fault management AI Agent
-might predict a high-risk optical link based on trending attenuation, simulate a fiber
-cut, and evaluate whether IP-layer rerouting maintains SLAs.  If
-recovery is suboptimal, it suggests adjustments (e.g., updating TE
-policies) and retests. And then Network Agent Behavior related to Tools Excution, Reason
-can be collected and report to the AI Guardrail. The AI Guardrail can use Evaluate process
-to Evaluate how well the Fault management Network Agent are run to support Network resilience test.
-
-~~~~
-            +--------------------------------------+
-            |Network Management AI Guardrail       |
-            |    +--------------+    +-----------+ |
-            |    | Observability|(E) | Evaluation| |
-            |    |    Process   +---->  Process  | |
-            |    +---^----------+    +-----------+ |
-            +--------|-----------------------------+
-                 (D) |
-               |----------------------------|
- +---------+   |      Fault Management      |
- |AI Fault |   |      Network Agent         |
- |Injection|   |----------------------------|
- | Engine  |         ^                |
- +----+----+     (B) |                | (C)
-      |              |                v
-      |  |-----------------------------------------|
-      |  |  packet controller (P-PNC),             |
-      |  |  optical controller (O-PNC),            |
-      |  |  and/or higher layer controllers (MDSC) |
-  (A) |  |-----------------------------------------|
-      |                      ^
-      |                  (B) |
-      |                      |
-  +---V---------------------------------------------------+
-  |                                                       |
-  |                    IP/Optical Network                 |
-  |                                                       |
-  +-------------------------------------------------------+
-
-Legend
-(A) Fault injection commands (e.g., disable link, drop packets, degrade signal)
-(B) Telemetry feedback (e.g., latency, packet loss, BER)
-(C)  Recovery actions (e.g., reroute traffic, adjust optical parameters)
-(D) Agent Telemetry Collection (e.g., tool invoking success rate, Task Success rate)
-(E) Agent Resilience Test Performance Evaluation
-
-~~~~
-{: #resilience-guardrail title="Agentic AI-Driven Resilience Testing using AI Guardrail" artwork-align="center"}
 
 ## Multi-Agent Scenarios
 
