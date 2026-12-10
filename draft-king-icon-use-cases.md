@@ -368,7 +368,7 @@ historical data, and external inputs (e.g., regulatory updates, threat intellige
 policies and audit compliance. For example, AI Guardrail can detect unauthorized changes to firewall
 rules, enforce encryption standards for sensitive data, or ensure that network configurations align with
 policy/compliance requirements such as GDPR requirements. If violations are detected, AI Guardrail can
-automatically remediate issues or alert operators for manual intervention. 
+automatically remediate issues or alert operators for manual intervention.
 
 1. Ingest External Decisions & Context (1): The AI Guardrail Assistant consumes baseline authorization outcomes
    (permit, deny, held for human decision) from the external AuthZ PDP alongside  regulatory/threat intelligence inputs.
