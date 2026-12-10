@@ -425,7 +425,7 @@ automatically remediate issues or alert operators for manual intervention.
                                                  3.Valided
                                                    Tool Call/RPCs
 ~~~~
-
+{: #policy-ctrl title="AI-Driven Policy Enforcement" artwork-align="center"}
 
 ### Agentic Video Session Handover using AI Guardrail
 
