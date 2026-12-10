@@ -487,38 +487,40 @@ Legend
    5.  Continuous Auditing (Logging & Analytics): Provide a transparent
        audit trail for compliance officers and regulators。
 
-    +---------------------------------------------------------------+
-    |          External Authz, Policy & Knowledge                   |
-    |         (Authz PDP/Regulatory &Thread Feeds)                  |
-    +---------------------------------------------------------------+
-                                 |1. Authz Decision
-                                 | &Policy Context
-    +----------------------------V----------------------------------+
-    |               AI Guardrail Assistant                          |
-    |                                                               |
-    | +----------------------+         +---------------------+      |
-    | |Agent Observability   |         | Dynamic Policy      |      |
-    | |&Drift Evaluation     |         | Control&Intervention|      |
-    | |(Agent Behavior Data) |         |                     |      |
-    | +----------------------+         +---------------------+      |
-    +----------^------------------------------|---------------------+
-               |4. Continous Agent
-               |  Behavior Observbility       |2. Push/Update
-               |  -Guardrail Violation        |   /Revoke
-               |  -Reasoning&Intent           |
-               |  - Tool Call Sequence        |
-    +----------|------------------------------V---------------------+
-    |          |                                                    |
-    |          |        Network Controller                          |
-    |          |       (Agent Enforcement Plane)                    |
-    | +--------|------+    +------------+     +---------------+     |
-    | |Input Guardrail|    |  Network   |     |Output&Tool    |     |
-    | | (Prompt Shield----->Change Agent------> Guardrail PEP |     |
-    | |Context Gate)  |    |(Untrusted) |     |(Action Gate)  |     |
-    | +---------------+    +------------+     +------|--------+     |
-    +------------------------------------------------V--------------+
-                                                    3.Valided
-                                                      Tool Call/RPCs
+     +---------------------------------------------------------------+
+     |          External Authz, Policy & Knowledge                   |
+     |         (Authz PDP/Regulatory &Thread Feeds)                  |
+     +---------------------------------------------------------------+
+                                  |1. Authz Decision
+                                  | &Policy Context
+     +----------------------------V----------------------------------+
+     |               AI Guardrail Assistant                          |
+     |                                                               |
+     | +----------------------+         +---------------------+      |
+     | |Agent Observability   |         | Dynamic Policy      |      |
+     | |&Drift Evaluation     |         | Control&Intervention|      |
+     | |(Agent Behavior Data) |         |                     |      |
+     | +----------------------+         +---------------------+      |
+     +----------^------------------------------|---------------------+
+                |4. Continous Agent
+                |  Behavior Observbility       |2. Push/Update
+                |  -Guardrail Violation        |   /Revoke
+                |  -Reasoning&Intent           |
+                |  - Tool Call Sequence        |
+     +----------|------------------------------V---------------------+
+     |          |                                                    |
+     |          |        Network Controller                          |
+     |          |       (Agent Enforcement Plane)                    |
+     | +--------|------+    +------------+     +---------------+     |
+     | |Input Guardrail|    |  Network   |     |Output&Tool    |     |
+     | | (Prompt Shield----->Change Agent------> Guardrail PEP |     |
+     | |Context Gate)  |    |(Untrusted) |     |(Action Gate)  |     |
+     | +---------------+    +------------+     +------|--------+     |
+     +------------------------------------------------V--------------+
+                                                     3.Valided
+                                                       Tool Call/RPCs
+
+                   Figure 3: AI-Driven Policy Enforcement
 
 3.1.4.  Agentic Video Session Handover using AI Guardrail
 
@@ -534,7 +536,7 @@ Legend
    available compute capacity.  When a session requests an upgrade to 4K
    resolution, the agent proposes additional compute and bandwidth
    resources and a handover to a larger compute node.  As illustrated in
-   Figure 3, the guardrail evaluates these requests against available
+   Figure 4, the guardrail evaluates these requests against available
    capacity and operational constraints before permitting execution.
    During a successful handover, the session identity and playback
    position remain unchanged, while the connection identifier changes to
@@ -637,7 +639,7 @@ Legend
         or correct the execution plan. The agent remains subject to
         control policies during recovery.
 
-        Figure 3: Agentic Video Session Handover using AI Guardrail
+        Figure 4: Agentic Video Session Handover using AI Guardrail
 
 3.1.5.  Mitigating False-Positive BGP Traffic Engineering Reroutes
 
@@ -782,7 +784,7 @@ Legend
                       | (Routers,Switches,Endpoints)|
                       +-----------------------------+
 
-       Figure 4: Agent Failure Detection and Incremental Improvement
+       Figure 5: Agent Failure Detection and Incremental Improvement
                          with AI Guardrail Support
 
 3.2.  Multi-Agent Scenarios
@@ -908,7 +910,7 @@ Legend
             |               |              |    Agent)     |
             +---------------+              +---------------+
 
-       Figure 5: Closed-Loop Runtime AI Guardrails via Agent Gateway
+       Figure 6: Closed-Loop Runtime AI Guardrails via Agent Gateway
 
 4.  Security Considerations
 
