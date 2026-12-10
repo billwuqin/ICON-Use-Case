@@ -549,7 +549,6 @@ Legend:
 ~~~~
 {: #handover-guardrail title="Agentic Video Session Handover using AI Guardrail" artwork-align="center"}
 
-
 ### Mitigating False-Positive BGP Traffic Engineering Reroutes
 
 In this scenario, the Traffic Engineering (TE) Agent, a Network Domain Agent tasked with automatically detecting link congestion
@@ -558,93 +557,76 @@ database backup. Although the backup only generates predictable, harmless micro-
 misinterprets these brief spikes as sustained link degradation, triggering unnecessary, high-impact BGP reroutes that result in
 disruptive route flapping.
 
-#### Step by Step Workflow
+Here is the workflow for Real-Time Intervention & Human-on-the-Loop Escalation:
+1. The TE Agent Detects a spike in utilization during the nightly backup window,formulates a high-impact remediation plan: Shift 40% of transit traffic to a secondary path using BGP/PCEP policies.
+2. The TE agent sends this tool-call request to the Agent Gateway (Agent Enforcement Plane).
+3. Before TE agent can push the BGP changes to the routers, the Agent Gateway intercepts the payload and evaluates it against AI Guardrail policies.
+4. Policy Triggered: The proposed action modifies core BGP routing tables (classified as a High-Impact Action) and exhibits Baseline Drift (anomalous reroute frequency compared to historical norms).
+5. Action Halted: Blocks immediate execution at the MCP Server/Gateway, temporarily falling back to safe, static routing thresholds.
+6. Human Escalation: The blocked action, along with the TE Agent's rationale, is queued in the external management console for Human Operators.
+7. The human operator reviews the alert, recognizes the traffic spike as a harmless scheduled backup, and rejects the remediation—flagging it as a False Positive.
 
-Phase 1: Normal Execution & Telemetry Ingestion
+~~~~
+                  +-------------+
+     +------------> AI Guardrail| ---------+
+     |            |   Assistant |          |
+     |            +-------------+          |
+     |                                     |
+     |                                     |
+     |                                     |
++----|--------------+          +-----------V--+
+|                   |          |              |
+|   Agent  Gateway  |<----------  TE Traffic  |
+|(Agent Enforcement |          |   AI Agent   |
+|      Plane)       |          |              |
++-------------------+          +--------------+
+~~~~
+{: #assurance-guardrail title="Mitigating False-Positive BGP Traffic Engineering Reroutes" artwork-align="center"}
 
-1. The Data Collection Layer streams real-time network telemetry (interface utilization, packet loss, latency) from core routers to the TE Agent.
-2. Detecting a spike in utilization during the nightly backup window, the TE Agent’s LLM reasoning engine concludes that a link failure is imminent.
-3. The TE Agent formulates a high-impact remediation plan: Shift 40% of transit traffic to a secondary path using BGP/PCEP policies.
-4. The agent sends this tool-call request to the Agent Gateway (Agent Enforcement Plane).
+### Agent Failure Detection and Attribution
 
-Phase 2: Real-Time Intervention & Human-on-the-Loop Escalation
+Phase 1: Agent Event Notifications (ICON Observability)
 
-1. Before the Response Layer can push the BGP changes to the routers, the Agent Gateway intercepts the payload and evaluates it against AI Guardrail (ICON Intervention) policies.
-2. Policy Triggered: The proposed action modifies core BGP routing tables (classified as a High-Impact Action) and exhibits Baseline Drift (anomalous reroute frequency compared to historical norms).
-3. Action Halted: ICON Intervention blocks immediate execution at the MCP Server/Gateway, temporarily falling back to safe, static routing thresholds.
-4. Human Escalation: The blocked action, along with the TE Agent's rationale, is queued in the external management console for Human Operators.
-5. The human operator reviews the alert, recognizes the traffic spike as a harmless scheduled backup, and rejects the remediation—flagging it as a False Positive.
+Throughout the transaction, the Agent Gateway export structured telemetry to the Observability Collector:
 
-Phase 3: Agent Event Notifications (ICON Observability)
+  * Reasoning Traces: The chain-of-thought logs showing how the agent equated a 30-second utilization spike with link failure.
+  * Tool-Call Logs: The exact PCEP/BGP payload blocked at the gateway.
+  * Baseline Drift Metrics: Deviation scores comparing the agent's behavior against expected operational baselines.
+  * Operator Feedback: The explicit rejection label from the human operator.
 
-Throughout the transaction, the Agent Gateway and TE Agent export structured telemetry to the Observability Collector:
-
-* Reasoning Traces: The chain-of-thought logs showing how the agent equated a 30-second utilization spike with link failure.
-* Tool-Call Logs: The exact PCEP/BGP payload blocked at the gateway.
-* Baseline Drift Metrics: Deviation scores comparing the agent's behavior against expected operational baselines.
-* Operator Feedback: The explicit rejection label from the human operator.
-
-Phase 4: Failure Evaluation & Attribution
+Phase 2: Failure Evaluation & Attribution
 
 1. The Agent Failure Detector ingests the logs from the Observability Collector and flags the event as a confirmed Misclassification / False Positive.
 2. The Agent Attribution Engine analyzes the reasoning trace alongside the raw network telemetry to pinpoint why the agent failed:
-* Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal context (it evaluated instantaneous bursts rather than sustained 5-minute averages).
+   * Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal context (it evaluated instantaneous bursts rather than sustained 5-minute averages).
 3. The Attribution Engine generates a structured Optimization Update:
-* Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.
-* Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3 consecutive polling intervals before triggering a TE reroute).
-
-Phase 5: Incremental Improvement (ICON Control)
-
-1. The Attribution Engine sends the Optimization Update to the AI Guardrail Assistant (ICON Control).
-2. ICON Control pushes the updated Cause-and-Failure Mapping Table and refined sensitivity bounds down through the Agent Gateway to the
-   TE Agent's context/memory store—without requiring offline model  retraining.
-3. Verification: The following night, when the scheduled backup runs, the TE Agent consults its updated mapping table, recognizes the traffic
-   signature as benign, and takes no disruptive action.
+   * Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.
+   * Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3 consecutive polling intervals before triggering a TE reroute).
 
 ~~~~
-    +------------------------------+           +---------+
-    |                  +--------+  |           | Human   |
-    |                  | Agent  |  |           |Operators|
-    |                  |Failure |  |           +----^----+
-    | +-------------+  +--------+  |                |
-    | |Observability|              |                |
-    | | Collector   |              |        +-------|---------+
-    | +------^------+ +----------+ |        |  AI Guardrail   |
-    |        |        |  Agent   | |        |   Assistant     |
-    |        |        |Attribute | |        | +-------------+ |
-    |        |        |  Engine  | |        | |ICON Control | |
-    |        |        +----------+ |        | +-------------+ |
-    +----------------------+-------+        | |    ICON     | |
-             |Agent Event  | Optimization   | |Intervention | |
-             |Notification +----------------> +-------------+ |
-             |(Trace,Drift)                 +---------+-------+
-             |                            Control&Intervention
-  +----------|----------------------------------------|--------+
-  |          |     +--------------------------------+ |        |
-  |          |     | Network Domain Agent           | |        |
-  |          |     |(e.g.,Fault Agent, Optimization | |        |
-  |          |     | Agent, Change Agent, TE Agent) | |        |
-  |          |     +--------------------------------+ |        |
-  |          |                                        |        |
-  |          |                                        |        |
-  |          |     +-------------------------------+  |        |
-  |          |     |                               |  |        |
-  |          |     |      Agent Gateway            |  |        |
-  |          +-----+ (Agent Enforcement Plane)     +--+        |
-  |                |                               |           |
-  |                +-------------------------------+           |
-  |                                                            |
-  |+----------------------+              +-----------------+   |
-  || Data Collection Layer|              | Response Layer  |   |
-  |+-----------------^----+              +---+-------------+   |
-  +------------------|-----------------------|-----------------+
-                  Network Telemetry          |Remediation
-                 +---+-----------------------V-+(NETCONF, BGP,
-                 |      Network Devices        | PCEP,etc)
-                 | (Routers,Switches,Endpoints)|
-                 +-----------------------------+
+ +----------------------------------+
+ |Network Digital    +-------------+|
+ | Twin Platform     |Agent Failure||
+ |               +---|  Detection  ||
+ |+-------------+|   +-------------+|
+ ||Observability++                  |
+ ||   Collector ||                  |
+ |+-----^-------+|   +-------------+|
+ |      |        |   |  Failure    ||    +-------------+
+ |      |        +---+Attribution  ||----> AI Guardrail|
+ |      |            |   Engine    ||    |   Assistant |
+ |      |            +-------------+|    +-------------+
+ +------|---------------------------+         |
+        |                                     |
+        |                                     |
+   +----|--------------+          +-----------V--+
+   |                   |          |              |
+   |   Agent  Gateway  |-----------  TE Traffic  |
+   |(Agent Enforcement |          |   AI Agent   |
+   |      Plane)       |          |              |
+   +-------------------+          +--------------+
 ~~~~
-{: #assurance-guardrail title="Agent Failure Detection and Incremental Improvement with AI Guardrail Support" artwork-align="center"}
+{: #fail-attr title="Agent Failure Detection and Attribution with AI Guardrail Support" artwork-align="center"}
 
 
 ## Multi-Agent Scenarios
