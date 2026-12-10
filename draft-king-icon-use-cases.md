@@ -368,70 +368,64 @@ historical data, and external inputs (e.g., regulatory updates, threat intellige
 policies and audit compliance. For example, AI Guardrail can detect unauthorized changes to firewall
 rules, enforce encryption standards for sensitive data, or ensure that network configurations align with
 policy/compliance requirements such as GDPR requirements. If violations are detected, AI Guardrail can
-automatically remediate issues or alert operators for manual intervention. AI Guardrails generally operate
-at three distinct operational levels to enforce policy and ensure :
+automatically remediate issues or alert operators for manual intervention. 
 
-- Input Guardrails (Prompt Shielding)
+1. Ingest External Decisions & Context (1): The AI Guardrail Assistant consumes baseline authorization outcomes
+   (permit, deny, held for human decision) from the external AuthZ PDP alongside  regulatory/threat intelligence inputs.
+3. Dynamic Policy Control (2 — Pre- & Mid-Execution): Before task execution—and dynamically during execution—the AI
+   Guardrail Assistant pushes, updates, or revokes four runtime control artifacts into the Agent Enforcement Plane in
+   the Network Controller:
 
-  - Goal: Detect and block malicious user behavior from the intent request before it reaches the network AI Agent.
+   - Operational Policies (compliance and configuration constraints)
 
-  - Key Enforcements: Preventing prompt injections, filtering out Personally Identifiable Information (PII),
-                      blocking hate speech, and stopping jailbreak attempts.
+   - Blast-Radius Constraints (e.g., max target nodes, prefixes, or optical paths permitted in a single workflow)
 
-- Output Guardrails (Response Validation)
+   - Behavioral Guardrails (prompt shields, retry/loop limits, and reasoning scope boundaries)
 
-  - Goal: Verify that the generated configurations or policy is accurate, compliant, and safe for the end-user.
+   - Authority Precedence Rules (ensuring human operators or higher-tier supervisors preempt autonomous actions)
 
-  - Key Enforcements: Preventing hallucinations (fact-checking against internal knowledge bases), blocking
-                      toxic or biased outputs, and ensuring intellectual property (IP) compliance.
-
-- Continuous Auditing (Logging & Analytics)
-
-  - Goal: Provide a transparent audit trail for compliance officers and regulators.
-
-  - Key Enforcements: Maintaining detailed logs of inputs, safety violations, system interventions, and
-                      Agent Behavior drift over time.
+3. Gated Execution (3): Only tool calls and candidate configurations that satisfy both external AuthZ and active
+   runtime guardrails are released to the Packet/Optical Controller.
+4. Agent Observability Feedback (4): The Enforcement Plane in the network conroller streams Agent Behavior Data
+   — such as reasoning trajectories, candidate tool-call sequences, parameter anomalies, retry loops, and near-miss
+   guardrail violations—back to the AI Guardrail Assistant. If behavioral drift or policy violations occur mid-task,
+   the AI Guardrail Assistant immediately tightens blast-radius limits, revokes write permissions, or triggers agent
+   pause/rollback.
+6. Continuous Auditing (Logging & Analytics): Provide a transparent audit trail for compliance officers and regulators。
 
 ~~~~
-
-  +---------------------+
-  |  External&Internal  |          +-----------------+
-  |  Policy/Knowledge   |          |                 |
-  |   (GDPR, Threat     |          |   AI Guardrail  |
-  |       Model)        |          |    Assistant    |
-  +--------+------------+          |                 |
-           |              Evaluation                 |
-  +--------V------------+  Report  |  +------------+ |
-  |  Agent Evalation    |---------->  |ICON Control| |
-  |     Process         |          |  +------------+ |
-  |  (Compliance&       |          |  +------------+ |
-  |   Drift)            |          |  |   ICON     | |
-  +--------+------------+          |  |Intervention| |
-           |                       |  +------------+ |
-  +--------+------------+          |                 |
-  | ICON Observability  |          |                 |
-  |     Process         |          +-----------------+
-  |(Continuous Logging) |                |Automated or
-  +--------+------------+                |Human Triggered
-           |                             |Control&Intervention
- +---------|-----------------------------V---------------------+
- |         |       Agent Enforcement Plane                     |
- |         |                                                   |
- | +-------+-------+   +------------+       +----------------+ |
- | |Input Guardrail|   |  Domain    |       |Output Guardrail| |
- | |(Prompt Shield,|--->  Specific  |------->(Config&Scope   | |
- | | PII, Authz)   |   |  Network   |       | Validation PEP)| |
- | +---------------+   |Change Agent|       +-----|----------+ |
- |                     +------------+             |            |
- +------------------------------------------------|------------+
-                                    +-------------V---------+
-                                    |     Packet/Optical    |
-                                    |      Controller       |
-                                    +-----------------------+
-                                              |
-                                    +---------V------------+
-                                    |  IP/Optical Network  |
-                                    +----------------------+
+ +---------------------------------------------------------------+
+ |          External Authz, Policy & Knowledge                   |
+ |         (Authz PDP/Regulatory &Thread Feeds)                  |
+ +---------------------------------------------------------------+
+                              |1. Authz Decision
+                              | &Policy Context
+ +----------------------------V----------------------------------+
+ |               AI Guardrail Assistant                          |
+ |                                                               |
+ | +----------------------+         +---------------------+      |
+ | |Agent Observability   |         | Dynamic Policy      |      |
+ | |&Drift Evaluation     |         | Control&Intervention|      |
+ | |(Agent Behavior Data) |         |                     |      |
+ | +----------------------+         +---------------------+      |
+ +----------^------------------------------|---------------------+
+            |4. Continous Agent
+            |  Behavior Observbility       |2. Push/Update
+            |  -Guardrail Violation        |   /Revoke
+            |  -Reasoning&Intent           |
+            |  - Tool Call Sequence        |
+ +----------|------------------------------V---------------------+
+ |          |                                                    |
+ |          |        Network Controller                          |
+ |          |       (Agent Enforcement Plane)                    |
+ | +--------|------+    +------------+     +---------------+     |
+ | |Input Guardrail|    |  Network   |     |Output&Tool    |     |
+ | | (Prompt Shield----->Change Agent------> Guardrail PEP |     |
+ | |Context Gate)  |    |(Untrusted) |     |(Action Gate)  |     |
+ | +---------------+    +------------+     +------|--------+     |
+ +------------------------------------------------V--------------+
+                                                 3.Valided
+                                                   Tool Call/RPCs
 ~~~~
 
 
