@@ -5,12 +5,12 @@
 Network Working Group                                           R. Rokui
 Internet-Draft                                                     Ciena
 Intended status: Informational                                   D. King
-Expires: 13 June 2027                               Lancaster University
+Expires: 14 June 2027                               Lancaster University
                                                                   M. Jin
                                                                   Huawei
                                                                S. Prabhu
                                                                    Nokia
-                                                        10 December 2026
+                                                        11 December 2026
 
 
       Use Cases for Agent Observability, Intervention and Control
@@ -48,7 +48,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 13 June 2027.
+   This Internet-Draft will expire on 14 June 2027.
 
 Copyright Notice
 
@@ -329,25 +329,27 @@ Legend
 3.1.2.  Coordination between Network State Rollback and Agent State
         Rollback
 
-                                        +-------------------+
-                                        |Authz&Policy Server|
-                                        +-----^-------------+
-                                              (A)Decision
-                                              |  (Permit/Deny
-                                              |  Held for
-                                              |  Human Operator
- +--------------------------------------------V--------------+
- |  AI Guardrail Assistant                                   |
- |                                                           |
- |   +------------+    +------------+    +---------------+   |
- |   | Tools Call |    | Agent State|    | Network State |   |
- |   | Interceptor|    |            |    |    Rollback   |   |
- |   | & Execution|    |   Manager  |    | Orchestrator  |   |
- |   |  Gate(PEP) |    |            |    |               |   |
- |   +------------+    +------------+    +---------------+   |
- +-----------------------------------------------------------+
-      (B) Gated      (C) Pause                   |
-      |Tool Call     |/Direct Rollback           (D)Trigger
+                        +-------------------+
+                        |Authz&Policy Server|
+                        +-----^-------------+
+                              (A)Decision
+                              |  (Permit/Deny
+                              |  Held for
+                              |  Human Operator
+ +----------------------------V-------+
+ |                                    |
+ |  AI Guardrail Assistant            |
+ |                                    |(D)Trigger Network Rollback
+ |                                    |
+ |   +------------+    +------------+ |  +---------------+
+ |   | Tools Call |    | Agent State| |  | Network State |
+ |   | Interceptor|    |            | |  |    Rollback   |
+ |   | & Execution|    |   Manager  | |--> Orchestrator  |
+ |   |  Gate(PEP) |    |            | |  |               |
+ |   +------------+    +------------+ |  +-------|-------+
+ +------------------------------------|          |
+      |(B)Gated      |(C) Pause                  |(D)Trigger
+      |Tool Call     |/Direct Agent Rollback     |Network
       |(Hold/Block)  |                           |Rollback
 +-----V--------------V---+          +------------V--------------+
 |                        |          |                           |
@@ -357,12 +359,11 @@ Legend
 | - Task Queue &Memory   |          |   - NETCONF Rollback      |
 | - Active Tool Scopes   |          |   - NETCONF Commit        |
 +------------------------+          +---------------------------+
-
 Legend
 (A) The AI Guadrail Assistant take Decison (Permit, Deny,Held) from Human Operator
 (B) The AI Guardrail Assistant enforce Gated Tool Call (Hold/Block,etc.)
 (C) Agent Pause/Agent Direct Rollback of Agent State
-(D) The AI Guadrail Assistant trigger the Network Controller to execute NETCONF Rollback.
+(D) The AI Guadrail Assistant trigger Network Orchestrator and the Network Controller to execute NETCONF Rollback.
 
    Figure 2: Coordination between Network State Rollback and Agent
                             State Rollback
