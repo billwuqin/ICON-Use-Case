@@ -279,25 +279,27 @@ Legend
 ### Coordination between Network State Rollback and Agent State Rollback
 
 ~~~~
-                                        +-------------------+
-                                        |Authz&Policy Server|
-                                        +-----^-------------+
-                                              (A)Decision
-                                              |  (Permit/Deny
-                                              |  Held for
-                                              |  Human Operator
- +--------------------------------------------V--------------+
- |  AI Guardrail Assistant                                   |
- |                                                           |
- |   +------------+    +------------+    +---------------+   |
- |   | Tools Call |    | Agent State|    | Network State |   |
- |   | Interceptor|    |            |    |    Rollback   |   |
- |   | & Execution|    |   Manager  |    | Orchestrator  |   |
- |   |  Gate(PEP) |    |            |    |               |   |
- |   +------------+    +------------+    +---------------+   |
- +-----------------------------------------------------------+
-      (B) Gated      (C) Pause                   |
-      |Tool Call     |/Direct Rollback           (D)Trigger
+                        +-------------------+
+                        |Authz&Policy Server|
+                        +-----^-------------+
+                              (A)Decision
+                              |  (Permit/Deny
+                              |  Held for
+                              |  Human Operator
+ +----------------------------V-------+
+ |                                    |
+ |  AI Guardrail Assistant            |
+ |                                    |(D)Trigger Network Rollback
+ |                                    |
+ |   +------------+    +------------+ |  +---------------+
+ |   | Tools Call |    | Agent State| |  | Network State |
+ |   | Interceptor|    |            | |  |    Rollback   |
+ |   | & Execution|    |   Manager  | |--> Orchestrator  |
+ |   |  Gate(PEP) |    |            | |  |               |
+ |   +------------+    +------------+ |  +-------|-------+
+ +------------------------------------|          |
+      |(B)Gated      |(C) Pause                  |(D)Trigger
+      |Tool Call     |/Direct Agent Rollback     |Network
       |(Hold/Block)  |                           |Rollback
 +-----V--------------V---+          +------------V--------------+
 |                        |          |                           |
@@ -306,13 +308,12 @@ Legend
 | - Reasoning Trajectory |--------- |                           |
 | - Task Queue &Memory   |          |   - NETCONF Rollback      |
 | - Active Tool Scopes   |          |   - NETCONF Commit        |
-+------------------------+          +---------------------------+
-
++------------------------+          +---------------------------+  
 Legend
 (A) The AI Guadrail Assistant take Decison (Permit, Deny,Held) from Human Operator
 (B) The AI Guardrail Assistant enforce Gated Tool Call (Hold/Block,etc.)
 (C) Agent Pause/Agent Direct Rollback of Agent State
-(D) The AI Guadrail Assistant trigger the Network Controller to execute NETCONF Rollback.
+(D) The AI Guadrail Assistant trigger Network Orchestrator and the Network Controller to execute NETCONF Rollback.
 ~~~~
 {: #coord-rollback title="Coordination between Network State Rollback and Agent State Rollback" artwork-align="center"}
 
