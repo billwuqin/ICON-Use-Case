@@ -308,7 +308,7 @@ Legend
 | - Reasoning Trajectory |--------- |                           |
 | - Task Queue &Memory   |          |   - NETCONF Rollback      |
 | - Active Tool Scopes   |          |   - NETCONF Commit        |
-+------------------------+          +---------------------------+  
++------------------------+          +---------------------------+
 Legend
 (A) The AI Guadrail Assistant take Decison (Permit, Deny,Held) from Human Operator
 (B) The AI Guardrail Assistant enforce Gated Tool Call (Hold/Block,etc.)
