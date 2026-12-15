@@ -304,7 +304,7 @@ The AI Guardrail Assistant intercepts tool calls from the AI Agent via its Tools
  +------------------------------------|          |(D)Trigger
       |(B)Gated      |(C) Pause                  |Network
       |Tool Call     |/Agent Rollback &          |Rollback
-      |(Hold/Block)  |Authz Scope Downgrade      |&Verify State 
+      |(Hold/Block)  |Authz Scope Downgrade      |&Verify State
 +-----V--------------V---+          +------------V--------------+
 |                        |          |                           |
 |        AI Agent        |          |  Network Controller       |
@@ -316,7 +316,7 @@ The AI Guardrail Assistant intercepts tool calls from the AI Agent via its Tools
 Legend
 (A) The AI Guadrail Assistant take Decison (Permit, Deny,Held) from Human Operator
 (B) The AI Guardrail Assistant enforce Gated Tool Call (Hold/Block,etc.)
-(C) On anomaly/drift or override, Agent State Manager triggers Agent Pause & Direct Rollback of Agent State, and enforces an authorization scope downgrade for quarantine 
+(C) On anomaly/drift or override, Agent State Manager triggers Agent Pause & Direct Rollback of Agent State, and enforces an authorization scope downgrade for quarantine
 (D) The AI Guadrail Assistant trigger Network State Rollback Orchestrator and the Network Controller to execute NETCONF Rollback and verify restoration.
 ~~~~
 {: #coord-rollback title="Coordination between Network State Rollback and Agent State Rollback" artwork-align="center"}
@@ -381,7 +381,7 @@ Concurrently, the Assistant evaluates the agent's candidate tool calls and candi
  |                      (Untrusted)                              |
  +---------------------------------------------------------------+
                               | (C) Validated Tool Calls/ Configs
-                              | 
+                              |
  +----------------------------V----------------------------------+
  |                                                               |
  |          Network Controller (Packet/Optical)                  |
@@ -391,8 +391,7 @@ Legend:
 (A) AI Guardrail Assistant consumes baseline AuthZ decisions (Permit, Deny, Held) and external regulatory/threat intelligence feeds.
 (B) Dynamic Policy Control & Intervention pushes/updates/revokes runtime guardrails and gates candidate actions on the Network Change AI Agent.
 (C) Once cleared by the Guardrail Assistant, the Network Change AI Agent releases validated tool calls and configurations to the Network Controller.
-(D) Continuous Agent Behavior Observability streams reasoning trajectories, tool-call sequences, and violations back to Agent Observability & Drift Evaluation. 
-                                           
+(D) Continuous Agent Behavior Observability streams reasoning trajectories, tool-call sequences, and violations back to Agent Observability & Drift Evaluation.                                          
 ~~~~
 {: #policy-ctrl title="AI-Driven Policy Enforcement" artwork-align="center"}
 
