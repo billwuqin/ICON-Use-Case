@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-13T11:16:17.816622+00:00",
+  "timestamp": "2026-12-15T17:57:51.908028+00:00",
   "repo": "billwuqin/ICON-Use-Case",
   "labels": [
     {
@@ -501,6 +501,91 @@
       },
       "comments": [],
       "reviews": []
+    },
+    {
+      "number": 6,
+      "id": "PR_kwDOU0hRtM8AAAABW8hFgg",
+      "title": "Update of Single Agent UCs",
+      "url": "https://github.com/billwuqin/ICON-Use-Case/pull/6",
+      "state": "OPEN",
+      "author": "JinMingshuang",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-15T02:26:27Z",
+      "updatedAt": "2026-12-15T03:23:01Z",
+      "baseRepository": "billwuqin/ICON-Use-Case",
+      "baseRefName": "main",
+      "baseRefOid": "d79dd23a9f40d962686b0e24e91b0d1b40a34ea1",
+      "headRepository": "billwuqin/ICON-Use-Case",
+      "headRefName": "JinMingshuang-patch-1",
+      "headRefOid": "9d0eed0aeffcfe4131911a223ebc5298d1b6b63e",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOU0hRtM8AAAABehbL6w",
+          "commit": {
+            "abbreviatedOid": "4d7197b"
+          },
+          "author": "github-actions",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-15T02:26:49Z",
+          "updatedAt": "2026-12-15T02:26:49Z",
+          "comments": [
+            {
+              "originalPosition": 209,
+              "body": "````suggestion\n(D) Continuous Agent Behavior Observability streams reasoning trajectories, tool-call sequences, and violations back to Agent Observability & Drift Evaluation.\n\n````",
+              "createdAt": "2026-12-15T02:26:49Z",
+              "updatedAt": "2026-12-15T02:26:49Z"
+            },
+            {
+              "originalPosition": 198,
+              "body": "````suggestion\n                              |\n````",
+              "createdAt": "2026-12-15T02:26:49Z",
+              "updatedAt": "2026-12-15T02:26:49Z"
+            },
+            {
+              "originalPosition": 61,
+              "body": "````suggestion\n(C) On anomaly/drift or override, Agent State Manager triggers Agent Pause & Direct Rollback of Agent State, and enforces an authorization scope downgrade for quarantine\n````",
+              "createdAt": "2026-12-15T02:26:49Z",
+              "updatedAt": "2026-12-15T02:26:49Z"
+            },
+            {
+              "originalPosition": 51,
+              "body": "````suggestion\n      |(Hold/Block)  |Authz Scope Downgrade      |&Verify State\n````",
+              "createdAt": "2026-12-15T02:26:49Z",
+              "updatedAt": "2026-12-15T02:26:49Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOU0hRtM8AAAABehyUjA",
+          "commit": {
+            "abbreviatedOid": "f4c8e27"
+          },
+          "author": "github-actions",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-15T03:02:06Z",
+          "updatedAt": "2026-12-15T03:02:06Z",
+          "comments": [
+            {
+              "originalPosition": 208,
+              "body": "````suggestion\n(D) Continuous Agent Behavior Observability streams reasoning trajectories, tool-call sequences, and violations back to Agent Observability & Drift Evaluation.\n````",
+              "createdAt": "2026-12-15T03:02:06Z",
+              "updatedAt": "2026-12-15T03:02:06Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
