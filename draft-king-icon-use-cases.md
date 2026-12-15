@@ -391,7 +391,7 @@ Legend:
 (A) AI Guardrail Assistant consumes baseline AuthZ decisions (Permit, Deny, Held) and external regulatory/threat intelligence feeds.
 (B) Dynamic Policy Control & Intervention pushes/updates/revokes runtime guardrails and gates candidate actions on the Network Change AI Agent.
 (C) Once cleared by the Guardrail Assistant, the Network Change AI Agent releases validated tool calls and configurations to the Network Controller.
-(D) Continuous Agent Behavior Observability streams reasoning trajectories, tool-call sequences, and violations back to Agent Observability & Drift Evaluation.                                          
+(D) Continuous Agent Behavior Observability streams reasoning trajectories, tool-call sequences, and violations back to Agent Observability & Drift Evaluation.
 ~~~~
 {: #policy-ctrl title="AI-Driven Policy Enforcement" artwork-align="center"}
 
@@ -501,8 +501,8 @@ Legend:
 (E) Exception Intervention: Following a mid-handover failure, the Human Operator pauses the agent, rolls back the incomplete handover, or replaces the execution plan while the agent remains subject to active guardrail policies.
 (F) Observability & Evaluation: Agent Observability & Evaluation inside AI Guardrail Assistant continuously records proposals, decisions, transitions, and interventions to assess agent behavior independently without participating in real-time control decisions.
 ~~~~
-
 {: #handover-guardrail title="Agentic Video Session Handover using AI Guardrail" artwork-align="center"}
+
 
 ### Mitigating False-Positive BGP Traffic Engineering Reroutes
 
@@ -570,8 +570,8 @@ Legend:
 (E) Human Escalation: AI Guardrail Assistant queues the halted action, drift metrics, and agent reasoning rationale in the management console for Human Operator review.
 (F) False-Positive Verification: Human Operator identifies the scheduled backup spike and rejects the remediation, labeling the event as a confirmed False Positive.
 ~~~~
-
 {: #assurance-guardrail title="Mitigating False-Positive BGP Traffic Engineering Reroutes" artwork-align="center"}
+
 
 ### Agent Failure Detection and Attribution
 
