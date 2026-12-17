@@ -278,9 +278,26 @@ Legend
 
 ### Coordination between Network State Rollback and Agent State Rollback
 
-This use case leverages an AI Guardrail Assistant to enforce real-time tool governance and synchronized state recovery when an AI Agent executes configuration changes in the network. By intercepting sensitive tool invocations and gating execution based on policy decisions or human operator approval—such as permitting, denying, or holding risky actions—the AI Guardrail system prevents unauthorized or erroneous network operations before they impact production services. When behavioral drift, configuration anomalies, or explicit operator overrides occur during execution, the system triggers coordinated rollback across both the agent and network layers. This approach enhances operational safety and state consistency by eliminating poisoned agent reasoning while restoring baseline network configurations in a closed-loop manner.
+This use case leverages an AI Guardrail Assistant to enforce real-time tool governance and synchronized
+state recovery when an AI Agent executes configuration changes in the network. By intercepting sensitive
+tool invocations and gating execution based on policy decisions or human operator approval—such as
+permitting, denying, or holding risky actions—the AI Guardrail system prevents unauthorized or erroneous
+network operations before they impact production services. When behavioral drift, configuration anomalies,
+or explicit operator overrides occur during execution, the system triggers coordinated rollback across both
+the agent and network layers. This approach enhances operational safety and state consistency by eliminating
+poisoned agent reasoning while restoring baseline network configurations in a closed-loop manner.
 
-The AI Guardrail Assistant intercepts tool calls from the AI Agent via its Tools Call Interceptor and Execution Gate (PEP) and queries the Authz & Policy Server, which integrates automated policy checks with human operator oversight, to obtain an authorization decision (Permit, Deny, or Held) (A). Based on this decision, the Guardrail Assistant enforces gated tool execution (such as Hold or Block) (B) before authorized changes are committed through the Network Controller using transactional mechanisms like NETCONF Commit. For example, if the AI Agent enters an infinite remediation loop or pushes a faulty configuration during network troubleshooting, the Guardrail Assistant immediately detects the anomaly or receives an operator override and initiates dual-state recovery. Its Agent State Manager pauses the agent, reverts its internal state (Reasoning Trajectory, Task Queue and Memory, and Active Tool Scopes), and enforces an authorization scope downgrade (e.g., from Execute to Read-Only) to quarantine the agent from autonomous retries (C), while simultaneously triggering the Network State Rollback Orchestrator and Network Controller to execute a NETCONF Rollback (D) and verify baseline network restoration.
+The AI Guardrail Assistant intercepts tool calls from the AI Agent via its Tools Call Interceptor and Execution
+Gate (PEP) and queries the Authz & Policy Server, which integrates automated policy checks with human operator
+oversight, to obtain an authorization decision (Permit, Deny, or Held) (A). Based on this decision, the Guardrail
+Assistant enforces gated tool execution (such as Hold or Block) (B) before authorized changes are committed
+through the Network Controller using transactional mechanisms like NETCONF Commit. For example, if the AI Agent
+enters an infinite remediation loop or pushes a faulty configuration during network troubleshooting, the
+Guardrail Assistant immediately detects the anomaly or receives an operator override and initiates dual-state
+recovery. Its Agent State Manager pauses the agent, reverts its internal state (Reasoning Trajectory, Task Queue
+and Memory, and Active Tool Scopes), and enforces an authorization scope downgrade (e.g., from Execute to Read-Only)
+to quarantine the agent from autonomous retries (C), while simultaneously triggering the Network State Rollback
+Orchestrator and Network Controller to execute a NETCONF Rollback (D) and verify baseline network restoration.
 
 ~~~~
                         +-------------------+
@@ -316,8 +333,10 @@ The AI Guardrail Assistant intercepts tool calls from the AI Agent via its Tools
 Legend
 (A) The AI Guadrail Assistant take Decison (Permit, Deny,Held) from Human Operator
 (B) The AI Guardrail Assistant enforce Gated Tool Call (Hold/Block,etc.)
-(C) On anomaly/drift or override, Agent State Manager triggers Agent Pause & Direct Rollback of Agent State, and enforces an authorization scope downgrade for quarantine
-(D) The AI Guadrail Assistant trigger Network State Rollback Orchestrator and the Network Controller to execute NETCONF Rollback and verify restoration.
+(C) On anomaly/drift or override, Agent State Manager triggers Agent Pause & Direct Rollback of Agent State, and
+    enforces an authorization scope downgrade for quarantine
+(D) The AI Guadrail Assistant trigger Network State Rollback Orchestrator and the Network Controller to execute
+    NETCONF Rollback and verify restoration.
 ~~~~
 {: #coord-rollback title="Coordination between Network State Rollback and Agent State Rollback" artwork-align="center"}
 
