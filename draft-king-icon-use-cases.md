@@ -124,7 +124,8 @@ This document aligns with the ICON initiative {{ICON}}
 
 * introduced during an IETF 126 side meeting—and complements ongoing discussions on the AINETOPS mailing list.
 
-To maintain a focused scope, several adjacent problem areas are explicitly excluded from ICON and are instead addressed by related efforts:
+To maintain a focused scope, several adjacent problem areas are explicitly excluded from ICON and are instead
+addressed by related efforts:
 
 * Agent Discovery, Trust, and Authorization: Covered by the DAWN WG activity.
 
@@ -343,15 +344,25 @@ Legend
 
 ###  AI-Driven Policy Enforcement and Compliance Evaluation using AI Guardrail
 
-This use case leverages AI Guardrail Assistant to enforce dynamic policy constraints, behavioral boundaries, and continuous compliance auditing when a Network Change AI Agent automates configuration tasks across single-layer (e.g., IP), multi-layer (e.g., IP over optical), and cross-domain environments. By continuously governing agent behavior against regulatory standards, organizational boundaries, and real-time threat intelligence—such as restricting blast radius, filtering prompts, and gating candidate actions—the AI Guardrail system ensures consistent policy enforcement before and during execution.
+This use case leverages AI Guardrail Assistant to enforce dynamic policy constraints, behavioral boundaries, and
+continuous compliance auditing when a Network Change AI Agent automates configuration tasks across single-layer
+(e.g., IP), multi-layer (e.g., IP over optical), and cross-domain environments. By continuously governing agent
+behavior against regulatory standards, organizational boundaries, and real-time threat intelligence—such as
+restricting blast radius, filtering prompts, and gating candidate actions—the AI Guardrail system ensures consistent
+policy enforcement before and during execution.
 
-When behavioral drift, parameter anomalies, or compliance violations emerge mid-task, the AI Guardrail system analyzes real-time observability data (e.g., traces, logs, metrics, and audit information), historical records, and external inputs (e.g., regulatory updates and threat intelligence) to detect policy breaches—such as unauthorized firewall rule modifications, encryption standard deviations, or GDPR non-compliance—and responds by tightening runtime limits, initiating automatic remediation, or alerting operators for manual intervention.
+When behavioral drift, parameter anomalies, or compliance violations emerge mid-task, the AI Guardrail system
+analyzes real-time observability data (e.g., traces, logs, metrics, and audit information), historical records,
+and external inputs (e.g., regulatory updates and threat intelligence) to detect policy breaches—such as unauthorized
+firewall rule modifications, encryption standard deviations, or GDPR non-compliance—and responds by tightening
+runtime limits, initiating automatic remediation, or alerting operators for manual intervention.
 
 
 1. Ingest External Decisions & Context (A): The AI Guardrail Assistant consumes baseline authorization outcomes
    (permit, deny, held for human decision) from the external AuthZ PDP alongside  regulatory/threat intelligence inputs.
 2. Dynamic Policy Control (B — Pre- & Mid-Execution): Before task execution—and dynamically during execution—the AI
-   Guardrail Assistant enforces input/context filtering (prompt shields) and pushes, updates, or revokes four runtime control artifacts on the untrusted Network Change AI Agent:
+   Guardrail Assistant enforces input/context filtering (prompt shields) and pushes, updates, or revokes four runtime
+   control artifacts on the untrusted Network Change AI Agent:
 
    - Operational Policies (compliance and configuration constraints)
 
@@ -361,17 +372,18 @@ When behavioral drift, parameter anomalies, or compliance violations emerge mid-
 
    - Authority Precedence Rules (ensuring human operators or higher-tier supervisors preempt autonomous actions)
 
-Concurrently, the Assistant evaluates the agent's candidate tool calls and candidate configurations against these active runtime rules, returning clearance to the agent only for compliant actions.
+Concurrently, the Assistant evaluates the agent's candidate tool calls and candidate configurations against these
+active runtime rules, returning clearance to the agent only for compliant actions.
 
-3. Gated Execution (C): Once cleared by the AI Guardrail Assistant, the Network Change AI Agent releases only those validated tool calls and candidate configurations—which satisfy both external AuthZ and active runtime guardrails—to the Network Controller (Packet/Optical).
+3. Gated Execution (C): Once cleared by the AI Guardrail Assistant, the Network Change AI Agent releases only those
+   validated tool calls and candidate configurations—which satisfy both external AuthZ and active runtime guardrails
+   — to the Network Controller (Packet/Optical).
 4. Agent Observability Feedback (D): The AI Guardrail Assistant continuously collects Agent Behavior Data
    — such as reasoning trajectories, candidate tool-call sequences, parameter anomalies, retry loops, and near-miss
-   guardrail violations—into its Agent Observability & Drift Evaluation module. If behavioral drift or policy violations occur mid-task,
-   the Dynamic Policy Control & Intervention module immediately tightens blast-radius limits, revokes write permissions, or triggers agent
-   pause/rollback.
-5. Continuous Auditing (Logging & Analytics): Provide a transparent audit trail for compliance officers and regulators。
-
-
+   guardrail violations—into its Agent Observability & Drift Evaluation module. If behavioral drift or policy
+   violations occur mid-task, the Dynamic Policy Control & Intervention module immediately tightens blast-radius
+   limits, revokes write permissions, or triggers agent pause/rollback.
+5. Continuous Auditing (Logging & Analytics): Provide a transparent audit trail for compliance officers and regulators.
 
 ~~~~
  +---------------------------------------------------------------+
