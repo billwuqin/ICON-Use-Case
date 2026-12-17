@@ -34,11 +34,11 @@ author:
   fullname: Shailesh Prabhu
   organization: Nokia
   email: shailesh.prabhu@nokia.com
- -
-    fullname: Cheng Zhou
-    organization: China Mobile
-    country: China
-    email: zhouchengyjy@chinamobile.com
+-
+  fullname: Cheng Zhou
+  organization: China Mobile
+  country: China
+  email: zhouchengyjy@chinamobile.com
 
 contributor:
 -
