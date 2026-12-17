@@ -419,10 +419,14 @@ active runtime rules, returning clearance to the agent only for compliant action
  |                                                               |
  +---------------------------------------------------------------+
 Legend:
-(A) AI Guardrail Assistant consumes baseline AuthZ decisions (Permit, Deny, Held) and external regulatory/threat intelligence feeds.
-(B) Dynamic Policy Control & Intervention pushes/updates/revokes runtime guardrails and gates candidate actions on the Network Change AI Agent.
-(C) Once cleared by the Guardrail Assistant, the Network Change AI Agent releases validated tool calls and configurations to the Network Controller.
-(D) Continuous Agent Behavior Observability streams reasoning trajectories, tool-call sequences, and violations back to Agent Observability & Drift Evaluation.
+(A) AI Guardrail Assistant consumes baseline AuthZ decisions (Permit, Deny, Held) and external regulatory/threat
+    intelligence feeds.
+(B) Dynamic Policy Control & Intervention pushes/updates/revokes runtime guardrails and gates candidate actions
+    on the Network Change AI Agent.
+(C) Once cleared by the Guardrail Assistant, the Network Change AI Agent releases validated tool calls and
+    configurations to the Network Controller.
+(D) Continuous Agent Behavior Observability streams reasoning trajectories, tool-call sequences, and violations
+    back to Agent Observability & Drift Evaluation.
 ~~~~
 {: #policy-ctrl title="AI-Driven Policy Enforcement" artwork-align="center"}
 
