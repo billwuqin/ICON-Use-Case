@@ -1537,14 +1537,14 @@ Legend
           <h4 id="name-coordination-between-networ">
 <a href="#section-3.1.2" class="section-number selfRef">3.1.2. </a><a href="#name-coordination-between-networ" class="section-name selfRef">Coordination between Network State Rollback and Agent State Rollback</a>
           </h4>
-<p id="section-3.1.2-1">This use case leverages an AI Guardrail Assistant to enforce real-time tool governance and synchronized
+<p id="section-3.1.2-1">This use case leverages an AI Guardrail Assistant to enforce runtime tool governance and asynchronized
 state recovery when an AI Agent executes configuration changes in the network. By intercepting sensitive
 tool invocations and gating execution based on policy decisions or human operator approval—such as
 permitting, denying, or holding risky actions—the AI Guardrail system prevents unauthorized or erroneous
 network operations before they impact production services. When behavioral drift, configuration anomalies,
 or explicit operator overrides occur during execution, the system triggers coordinated rollback across both
-the agent and network layers. This approach enhances operational safety and state consistency by eliminating
-poisoned agent reasoning while restoring baseline network configurations in a closed-loop manner.<a href="#section-3.1.2-1" class="pilcrow">¶</a></p>
+the agent and network controller. This approach enhances operational safety and state consistency by eliminating
+poisoned agent reasoning while restoring baseline network configurations.<a href="#section-3.1.2-1" class="pilcrow">¶</a></p>
 <p id="section-3.1.2-2">The AI Guardrail Assistant intercepts tool calls from the AI Agent via its Tools Call Interceptor and Execution
 Gate (PEP) and queries the Authz &amp; Policy Server, which integrates automated policy checks with human operator
 oversight, to obtain an authorization decision (Permit, Deny, or Held) (A). Based on this decision, the Guardrail
@@ -1954,7 +1954,7 @@ Legend:
 <a href="#section-3.1.6" class="section-number selfRef">3.1.6. </a><a href="#name-agent-failure-detection-and" class="section-name selfRef">Agent Failure Detection and Attribution</a>
           </h4>
 <p id="section-3.1.6-1">Phase 1: Agent Event Notifications (ICON Observability)<a href="#section-3.1.6-1" class="pilcrow">¶</a></p>
-<p id="section-3.1.6-2">Throughout the transaction, the Agent Gateway export structured telemetry to the
+<p id="section-3.1.6-2">Throughout the transaction, the Agent Gateway export structured operational telemetry data to the
 Observability Collector:<a href="#section-3.1.6-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.1.6-3.1">
@@ -1979,8 +1979,7 @@ against expected operational baselines.<a href="#section-3.1.6-3.3.1" class="pil
 flags the event as a confirmed Misclassification / False Positive.<a href="#section-3.1.6-5.1.1" class="pilcrow">¶</a></p>
 </li>
             <li id="section-3.1.6-5.2">
-              <p id="section-3.1.6-5.2.1">The Agent Attribution Engine analyzes the reasoning trace alongside the raw network
-telemetry to pinpoint why the agent failed:<a href="#section-3.1.6-5.2.1" class="pilcrow">¶</a></p>
+              <p id="section-3.1.6-5.2.1">The Agent Attribution Engine analyzes the reasoning trace to pinpoint why the agent failed:<a href="#section-3.1.6-5.2.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.1.6-5.2.2.1">
                   <p id="section-3.1.6-5.2.2.1.1">Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal
@@ -1996,7 +1995,7 @@ context (it evaluated instantaneous bursts rather than sustained 5-minute averag
 spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.<a href="#section-3.1.6-5.3.2.1.1" class="pilcrow">¶</a></p>
 </li>
                 <li class="normal" id="section-3.1.6-5.3.2.2">
-                  <p id="section-3.1.6-5.3.2.2.1">Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3
+                  <p id="section-3.1.6-5.3.2.2.1">Recalculates Drift Bounds (e.g.,requiring sustained threshold breaches over 3
 consecutive polling intervals before triggering a TE reroute).<a href="#section-3.1.6-5.3.2.2.1" class="pilcrow">¶</a></p>
 </li>
               </ul>
@@ -2041,7 +2040,7 @@ Legend:
 (E) Guardrail Policy Refresh: AI Guardrail Assistant updates runtime policies and
      drift bounds on Agent Gateway.
 (F) Agent Parameter Tuning: AI Guardrail Assistant pushes recalibrated temporal
-    sensitivity bounds (3 consecutive polling intervals) to TE Traffic AI Agent.
+    Drift bounds (3 consecutive polling intervals) to TE Traffic AI Agent.
 </pre>
 </div>
 <figcaption><a href="#figure-6" class="selfRef">Figure 6</a>:
