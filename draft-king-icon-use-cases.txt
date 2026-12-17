@@ -718,12 +718,19 @@ Legend:
   +----------------------------------------------------------+
 
 Legend:
-(A) Trigger & Tool Call: During a nightly backup micro-burst, TE Traffic AI Agent submits a 40% BGP/PCEP reroute tool call to the Agent Gateway.
-(B) Interception & Evaluation Request: Agent Gateway intercepts the payload and forwards it upward to AI Guardrail Assistant for policy and drift evaluation.
-(C) Block & Static Fallback Command: Detecting a High-Impact BGP action and Baseline Drift, AI Guardrail Assistant instructs Agent Gateway to block the tool call and enforce safe static routing thresholds.
-(D) Router Protection: Core Routers remain shielded from unnecessary BGP/PCEP updates, preventing route flapping.
-(E) Human Escalation: AI Guardrail Assistant queues the halted action, drift metrics, and agent reasoning rationale in the management console for Human Operator review.
-(F) False-Positive Verification: Human Operator identifies the scheduled backup spike and rejects the remediation, labeling the event as a confirmed False Positive.
+(A) Trigger & Tool Call: During a nightly backup micro-burst, TE Traffic AI Agent submits
+    a 40% BGP/PCEP reroute tool call to the Agent Gateway.
+(B) Interception & Evaluation Request: Agent Gateway intercepts the payload and forwards it
+    upward to AI Guardrail Assistant for policy and drift evaluation.
+(C) Block & Static Fallback Command: Detecting a High-Impact BGP action and Baseline Drift,
+    AI Guardrail Assistant instructs Agent Gateway to block the tool call and enforce safe
+    static routing thresholds.
+(D) Router Protection: Core Routers remain shielded from unnecessary BGP/PCEP updates,
+    preventing route flapping.
+(E) Human Escalation: AI Guardrail Assistant queues the halted action, drift metrics, and
+    agent reasoning rationale in the management console for Human Operator review.
+(F) False-Positive Verification: Human Operator identifies the scheduled backup spike and
+    rejects the remediation, labeling the event as a confirmed False Positive.
 
  Figure 5: Mitigating False-Positive BGP Traffic Engineering Reroutes
 
@@ -794,12 +801,18 @@ Legend:
   |     (Enforcement Plane / MCP)        |     +-----------------------+
   +--------------------------------------+
 Legend:
-(A1) Gateway Telemetry: Agent Gateway exports CoT traces, blocked PCEP/BGP logs, and drift metrics to Observability Collector.
-(A2) Human FP Input: Human Operator submits the confirmed False-Positive label (from UC-4) into Observability Collector.
-(B/C) Detection & Attribution: Failure Detector flags the False Positive (B), and Attribution Engine pinpoints missing temporal context (C).
-(D) Optimization Update: Attribution Engine sends a structured Optimization Update to AI Guardrail Assistant.
-(E) Guardrail Policy Refresh: AI Guardrail Assistant updates runtime policies and drift bounds on Agent Gateway.
-(F) Agent Parameter Tuning: AI Guardrail Assistant pushes recalibrated temporal sensitivity bounds (3 consecutive polling intervals) to TE Traffic AI Agent.
+(A1) Gateway Telemetry: Agent Gateway exports CoT traces, blocked PCEP/BGP logs,
+     and drift metrics to Observability Collector.
+(A2) Human FP Input: Human Operator submits the confirmed False-Positive label
+     (from UC-4) into Observability Collector.
+(B/C) Detection & Attribution: Failure Detector flags the False Positive (B),
+      and Attribution Engine pinpoints missing temporal context (C).
+(D) Optimization Update: Attribution Engine sends a structured Optimization
+    Update to AI Guardrail Assistant.
+(E) Guardrail Policy Refresh: AI Guardrail Assistant updates runtime policies and
+     drift bounds on Agent Gateway.
+(F) Agent Parameter Tuning: AI Guardrail Assistant pushes recalibrated temporal
+    sensitivity bounds (3 consecutive polling intervals) to TE Traffic AI Agent.
 
       Figure 6: Agent Failure Detection and Attribution with AI
                           Guardrail Support
