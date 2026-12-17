@@ -623,12 +623,19 @@ Here is the workflow for Real-Time Intervention & Human-on-the-Loop Escalation:
   +----------------------------------------------------------+
 
 Legend:
-(A) Trigger & Tool Call: During a nightly backup micro-burst, TE Traffic AI Agent submits a 40% BGP/PCEP reroute tool call to the Agent Gateway.
-(B) Interception & Evaluation Request: Agent Gateway intercepts the payload and forwards it upward to AI Guardrail Assistant for policy and drift evaluation.
-(C) Block & Static Fallback Command: Detecting a High-Impact BGP action and Baseline Drift, AI Guardrail Assistant instructs Agent Gateway to block the tool call and enforce safe static routing thresholds.
-(D) Router Protection: Core Routers remain shielded from unnecessary BGP/PCEP updates, preventing route flapping.
-(E) Human Escalation: AI Guardrail Assistant queues the halted action, drift metrics, and agent reasoning rationale in the management console for Human Operator review.
-(F) False-Positive Verification: Human Operator identifies the scheduled backup spike and rejects the remediation, labeling the event as a confirmed False Positive.
+(A) Trigger & Tool Call: During a nightly backup micro-burst, TE Traffic AI Agent submits
+    a 40% BGP/PCEP reroute tool call to the Agent Gateway.
+(B) Interception & Evaluation Request: Agent Gateway intercepts the payload and forwards it
+    upward to AI Guardrail Assistant for policy and drift evaluation.
+(C) Block & Static Fallback Command: Detecting a High-Impact BGP action and Baseline Drift,
+    AI Guardrail Assistant instructs Agent Gateway to block the tool call and enforce safe
+    static routing thresholds.
+(D) Router Protection: Core Routers remain shielded from unnecessary BGP/PCEP updates,
+    preventing route flapping.
+(E) Human Escalation: AI Guardrail Assistant queues the halted action, drift metrics, and
+    agent reasoning rationale in the management console for Human Operator review.
+(F) False-Positive Verification: Human Operator identifies the scheduled backup spike and
+    rejects the remediation, labeling the event as a confirmed False Positive.
 ~~~~
 {: #assurance-guardrail title="Mitigating False-Positive BGP Traffic Engineering Reroutes" artwork-align="center"}
 
@@ -637,26 +644,34 @@ Legend:
 
 Phase 1: Agent Event Notifications (ICON Observability)
 
-Throughout the transaction, the Agent Gateway export structured telemetry to the Observability Collector:
+Throughout the transaction, the Agent Gateway export structured telemetry to the
+Observability Collector:
 
-  * Reasoning Traces: The chain-of-thought logs showing how the agent equated a 30-second utilization spike with link failure.
+  * Reasoning Traces: The chain-of-thought logs showing how the agent equated a
+    30-second utilization spike with link failure.
   * Tool-Call Logs: The exact PCEP/BGP payload blocked at the gateway.
-  * Baseline Drift Metrics: Deviation scores comparing the agent's behavior against expected operational baselines.
+  * Baseline Drift Metrics: Deviation scores comparing the agent's behavior
+    against expected operational baselines.
   * Operator Feedback: The explicit rejection label from the human operator.
 
 Phase 2: Failure Evaluation & Attribution
 
-1. The Agent Failure Detector ingests the logs from the Observability Collector and flags the event as a confirmed Misclassification / False Positive.
+1. The Agent Failure Detector ingests the logs from the Observability Collector and
+   flags the event as a confirmed Misclassification / False Positive.
 
-2. The Agent Attribution Engine analyzes the reasoning trace alongside the raw network telemetry to pinpoint why the agent failed:
+3. The Agent Attribution Engine analyzes the reasoning trace alongside the raw network
+   telemetry to pinpoint why the agent failed:
 
-   * Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal context (it evaluated instantaneous bursts rather than sustained 5-minute averages).
+   * Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal
+     context (it evaluated instantaneous bursts rather than sustained 5-minute averages).
 
-4. The Attribution Engine generates a structured Optimization Update:
+5. The Attribution Engine generates a structured Optimization Update:
 
-   * Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.
+   * Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal
+     spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.
 
-   * Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3 consecutive polling intervals before triggering a TE reroute).
+   * Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3
+     consecutive polling intervals before triggering a TE reroute).
 
 ~~~~
 +--------------------------------------+
@@ -683,12 +698,18 @@ Phase 2: Failure Evaluation & Attribution
   |     (Enforcement Plane / MCP)        |     +-----------------------+
   +--------------------------------------+
 Legend:
-(A1) Gateway Telemetry: Agent Gateway exports CoT traces, blocked PCEP/BGP logs, and drift metrics to Observability Collector.
-(A2) Human FP Input: Human Operator submits the confirmed False-Positive label (from UC-4) into Observability Collector.
-(B/C) Detection & Attribution: Failure Detector flags the False Positive (B), and Attribution Engine pinpoints missing temporal context (C).
-(D) Optimization Update: Attribution Engine sends a structured Optimization Update to AI Guardrail Assistant.
-(E) Guardrail Policy Refresh: AI Guardrail Assistant updates runtime policies and drift bounds on Agent Gateway.
-(F) Agent Parameter Tuning: AI Guardrail Assistant pushes recalibrated temporal sensitivity bounds (3 consecutive polling intervals) to TE Traffic AI Agent.
+(A1) Gateway Telemetry: Agent Gateway exports CoT traces, blocked PCEP/BGP logs,
+     and drift metrics to Observability Collector.
+(A2) Human FP Input: Human Operator submits the confirmed False-Positive label
+     (from UC-4) into Observability Collector.
+(B/C) Detection & Attribution: Failure Detector flags the False Positive (B),
+      and Attribution Engine pinpoints missing temporal context (C).
+(D) Optimization Update: Attribution Engine sends a structured Optimization
+    Update to AI Guardrail Assistant.
+(E) Guardrail Policy Refresh: AI Guardrail Assistant updates runtime policies and
+     drift bounds on Agent Gateway.
+(F) Agent Parameter Tuning: AI Guardrail Assistant pushes recalibrated temporal
+    sensitivity bounds (3 consecutive polling intervals) to TE Traffic AI Agent.
 ~~~~
 {: #fail-attr title="Agent Failure Detection and Attribution with AI Guardrail Support" artwork-align="center"}
 
