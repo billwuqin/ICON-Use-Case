@@ -1702,10 +1702,14 @@ limits, revokes write permissions, or triggers agent pause/rollback.<a href="#se
  |                                                               |
  +---------------------------------------------------------------+
 Legend:
-(A) AI Guardrail Assistant consumes baseline AuthZ decisions (Permit, Deny, Held) and external regulatory/threat intelligence feeds.
-(B) Dynamic Policy Control &amp; Intervention pushes/updates/revokes runtime guardrails and gates candidate actions on the Network Change AI Agent.
-(C) Once cleared by the Guardrail Assistant, the Network Change AI Agent releases validated tool calls and configurations to the Network Controller.
-(D) Continuous Agent Behavior Observability streams reasoning trajectories, tool-call sequences, and violations back to Agent Observability &amp; Drift Evaluation.
+(A) AI Guardrail Assistant consumes baseline AuthZ decisions (Permit, Deny, Held) and external regulatory/threat
+    intelligence feeds.
+(B) Dynamic Policy Control &amp; Intervention pushes/updates/revokes runtime guardrails and gates candidate actions
+    on the Network Change AI Agent.
+(C) Once cleared by the Guardrail Assistant, the Network Change AI Agent releases validated tool calls and
+    configurations to the Network Controller.
+(D) Continuous Agent Behavior Observability streams reasoning trajectories, tool-call sequences, and violations
+    back to Agent Observability &amp; Drift Evaluation.
 </pre>
 </div>
 <figcaption><a href="#figure-3" class="selfRef">Figure 3</a>:
