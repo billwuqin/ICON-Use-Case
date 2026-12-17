@@ -279,14 +279,14 @@ Legend
 
 ### Coordination between Network State Rollback and Agent State Rollback
 
-This use case leverages an AI Guardrail Assistant to enforce real-time tool governance and synchronized
+This use case leverages an AI Guardrail Assistant to enforce runtime tool governance and asynchronized
 state recovery when an AI Agent executes configuration changes in the network. By intercepting sensitive
 tool invocations and gating execution based on policy decisions or human operator approval—such as
 permitting, denying, or holding risky actions—the AI Guardrail system prevents unauthorized or erroneous
 network operations before they impact production services. When behavioral drift, configuration anomalies,
 or explicit operator overrides occur during execution, the system triggers coordinated rollback across both
-the agent and network layers. This approach enhances operational safety and state consistency by eliminating
-poisoned agent reasoning while restoring baseline network configurations in a closed-loop manner.
+the agent and network controller. This approach enhances operational safety and state consistency by eliminating
+poisoned agent reasoning while restoring baseline network configurations.
 
 The AI Guardrail Assistant intercepts tool calls from the AI Agent via its Tools Call Interceptor and Execution
 Gate (PEP) and queries the Authz & Policy Server, which integrates automated policy checks with human operator
@@ -644,7 +644,7 @@ Legend:
 
 Phase 1: Agent Event Notifications (ICON Observability)
 
-Throughout the transaction, the Agent Gateway export structured telemetry to the
+Throughout the transaction, the Agent Gateway export structured operational telemetry data to the
 Observability Collector:
 
   * Reasoning Traces: The chain-of-thought logs showing how the agent equated a
@@ -659,8 +659,7 @@ Phase 2: Failure Evaluation & Attribution
 1. The Agent Failure Detector ingests the logs from the Observability Collector and
    flags the event as a confirmed Misclassification / False Positive.
 
-3. The Agent Attribution Engine analyzes the reasoning trace alongside the raw network
-   telemetry to pinpoint why the agent failed:
+3. The Agent Attribution Engine analyzes the reasoning trace to pinpoint why the agent failed:
 
    * Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal
      context (it evaluated instantaneous bursts rather than sustained 5-minute averages).
@@ -670,7 +669,7 @@ Phase 2: Failure Evaluation & Attribution
    * Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal
      spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.
 
-   * Recalculates Sensitivity Bounds (requiring sustained threshold breaches over 3
+   * Recalculates Drift Bounds (e.g.,requiring sustained threshold breaches over 3
      consecutive polling intervals before triggering a TE reroute).
 
 ~~~~
@@ -709,7 +708,7 @@ Legend:
 (E) Guardrail Policy Refresh: AI Guardrail Assistant updates runtime policies and
      drift bounds on Agent Gateway.
 (F) Agent Parameter Tuning: AI Guardrail Assistant pushes recalibrated temporal
-    sensitivity bounds (3 consecutive polling intervals) to TE Traffic AI Agent.
+    Drift bounds (3 consecutive polling intervals) to TE Traffic AI Agent.
 ~~~~
 {: #fail-attr title="Agent Failure Detection and Attribution with AI Guardrail Support" artwork-align="center"}
 
