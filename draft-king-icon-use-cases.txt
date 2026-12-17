@@ -396,8 +396,10 @@ Legend
 Legend
 (A) The AI Guadrail Assistant take Decison (Permit, Deny,Held) from Human Operator
 (B) The AI Guardrail Assistant enforce Gated Tool Call (Hold/Block,etc.)
-(C) On anomaly/drift or override, Agent State Manager triggers Agent Pause & Direct Rollback of Agent State, and enforces an authorization scope downgrade for quarantine
-(D) The AI Guadrail Assistant trigger Network State Rollback Orchestrator and the Network Controller to execute NETCONF Rollback and verify restoration.
+(C) On anomaly/drift or override, Agent State Manager triggers Agent Pause & Direct Rollback of Agent State, and
+    enforces an authorization scope downgrade for quarantine
+(D) The AI Guadrail Assistant trigger Network State Rollback Orchestrator and the Network Controller to execute
+    NETCONF Rollback and verify restoration.
 
    Figure 2: Coordination between Network State Rollback and Agent
                             State Rollback
