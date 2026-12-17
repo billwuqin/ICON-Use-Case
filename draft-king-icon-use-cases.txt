@@ -458,7 +458,7 @@ Legend
    1.  Gated Execution (C): Once cleared by the AI Guardrail Assistant,
        the Network Change AI Agent releases only those validated tool
        calls and candidate configurations—which satisfy both external
-       AuthZ and active runtime guardrails—to the Network Controller
+       AuthZ and active runtime guardrails — to the Network Controller
        (Packet/Optical).
 
    2.  Agent Observability Feedback (D): The AI Guardrail Assistant
@@ -471,7 +471,7 @@ Legend
        revokes write permissions, or triggers agent pause/rollback.
 
    3.  Continuous Auditing (Logging & Analytics): Provide a transparent
-       audit trail for compliance officers and regulators。
+       audit trail for compliance officers and regulators.
 
  +---------------------------------------------------------------+
  |          External Authz, Policy & Knowledge                   |
