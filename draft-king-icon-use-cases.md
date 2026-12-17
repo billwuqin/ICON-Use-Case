@@ -530,39 +530,64 @@ migration and resource optimization scenarios.
 
 Legend:
 (A) Trigger: A session on the capacity-full Edge Compute Node requests an upgrade from HD to 4K.
-(B) Proposal & Gate Decision: Video Session Agent submits the handover proposal; Policy Evaluation & Control Gate inside AI Guardrail Assistant evaluates compute, bandwidth, authorized target nodes, blast-radius, and subscriber-security policies, returning Permit, Refuse, or Needs Approval.
-(C) Optional Human Approval: When a soft operational threshold is crossed within hard limits, AI Guardrail Assistant requests approval from the Human Operator before returning a Permit decision.
-(D) Authorized Handover: Only after Permit or Human Approval does the handover execute from the Edge Compute Node to the Larger Compute Node—preserving session identity and playback position while assigning a new connection ID (source session removal is refused if target ACK fails).
-(E) Exception Intervention: Following a mid-handover failure, the Human Operator pauses the agent, rolls back the incomplete handover, or replaces the execution plan while the agent remains subject to active guardrail policies.
-(F) Observability & Evaluation: Agent Observability & Evaluation inside AI Guardrail Assistant continuously records proposals, decisions, transitions, and interventions to assess agent behavior independently without participating in real-time control decisions.
+(B) Proposal & Gate Decision: Video Session Agent submits the handover proposal; Policy Evaluation & Control
+    Gate inside AI Guardrail Assistant evaluates compute, bandwidth, authorized target nodes, blast-radius,
+    and subscriber-security policies, returning Permit, Refuse, or Needs Approval.
+(C) Optional Human Approval: When a soft operational threshold is crossed within hard limits, AI Guardrail
+    Assistant requests approval from the Human Operator before returning a Permit decision.
+(D) Authorized Handover: Only after Permit or Human Approval does the handover execute from the Edge Compute
+    Node to the Larger Compute Node—preserving session identity and playback position while assigning a new
+    connection ID (source session removal is refused if target ACK fails).
+(E) Exception Intervention: Following a mid-handover failure, the Human Operator pauses the agent, rolls back
+    the incomplete handover, or replaces the execution plan while the agent remains subject to active guardrail
+    policies.
+(F) Observability & Evaluation: Agent Observability & Evaluation inside AI Guardrail Assistant continuously
+    records proposals, decisions, transitions, and interventions to assess agent behavior independently
+    without participating in real-time control decisions.
 ~~~~
 {: #handover-guardrail title="Agentic Video Session Handover using AI Guardrail" artwork-align="center"}
 
 
 ### Mitigating False-Positive BGP Traffic Engineering Reroutes
 
-In this scenario, the Traffic Engineering (TE) Agent, a Network Domain Agent tasked with automatically detecting link congestion
-and rerouting traffic via PCEP/BGP to maintain SLA compliance, encounters an operational anomaly caused by a scheduled nightly
-database backup. Although the backup only generates predictable, harmless micro-bursts on a core transit link, the TE Agent
-misinterprets these brief spikes as sustained link degradation, triggering unnecessary, high-impact BGP reroutes that result in
+In this scenario, the Traffic Engineering (TE) Agent, a Network Domain Agent tasked with automatically
+detecting link congestion and rerouting traffic via PCEP/BGP to maintain SLA compliance, encounters an
+operational anomaly caused by a scheduled nightly database backup. Although the backup only generates
+predictable, harmless micro-bursts on a core transit link, the TE Agent misinterprets these brief spikes
+as sustained link degradation, triggering unnecessary, high-impact BGP reroutes that result in
 disruptive route flapping.
 
 Here is the workflow for Real-Time Intervention & Human-on-the-Loop Escalation:
 
-1. Anomaly Detection & Remediation Proposal (A): During a nightly backup micro-burst, the TE Traffic AI Agent detects a link utilization spike and formulates a high-impact remediation plan to shift 40% of transit traffic onto a secondary path via BGP/PCEP policies, submitting the corresponding tool-call request to the Agent Gateway (Enforcement Plane / MCP Server).
+1. Anomaly Detection & Remediation Proposal (A): During a nightly backup micro-burst, the TE Traffic AI
+   Agent detects a link utilization spike and formulates a high-impact remediation plan to shift 40% of
+   transit traffic onto a secondary path via BGP/PCEP policies, submitting the corresponding tool-call
+    request to the Agent Gateway (Enforcement Plane / MCP Server).
 
-2. Payload Interception & Evaluation Request (B): Before any BGP/PCEP changes can be pushed downstream, the Agent Gateway intercepts the tool-call payload and forwards it upward—alongside current traffic drift context—to the AI Guardrail Assistant for real-time evaluation.
+2. Payload Interception & Evaluation Request (B): Before any BGP/PCEP changes can be pushed downstream,
+   the Agent Gateway intercepts the tool-call payload and forwards it upward—alongside current traffic
+   drift context—to the AI Guardrail Assistant for real-time evaluation.
 
-3. Policy & Drift Evaluation: Within the AI Guardrail Assistant, the Baseline Drift & Behavior Monitor detects an anomalous reroute frequency relative to historical norms (Baseline Drift) and passes the context to the Policy Decision & Escalation Engine, which classifies the core BGP routing modification as a High-Impact Action.
+3. Policy & Drift Evaluation: Within the AI Guardrail Assistant, the Baseline Drift & Behavior Monitor
+   detects an anomalous reroute frequency relative to historical norms (Baseline Drift) and passes the
+   context to the Policy Decision & Escalation Engine, which classifies the core BGP routing modification
+   as a High-Impact Action.
 
-4. Block Command & Static Fallback (C): The Policy Decision & Escalation Engine issues a block command downward to the Agent Gateway, halting the BGP/PCEP tool call and instructing the gateway to enforce safe, static routing thresholds.
+4. Block Command & Static Fallback (C): The Policy Decision & Escalation Engine issues a block command
+   downward to the Agent Gateway, halting the BGP/PCEP tool call and instructing the gateway to enforce
+   safe, static routing thresholds.
 
-5. Core Router Protection (D): Enforced by the Agent Gateway, execution is halted before reaching the Core Routers (BGP / PCEP Plane)—pushing no BGP/PCEP updates and retaining static routing thresholds to prevent route flapping.
+5. Core Router Protection (D): Enforced by the Agent Gateway, execution is halted before reaching the Core
+   Routers (BGP / PCEP Plane)—pushing no BGP/PCEP updates and retaining static routing thresholds to prevent
+   route flapping.
 
-6. Human-on-the-Loop Escalation (E): Concurrently, the AI Guardrail Assistant escalates the blocked reroute plan, drift metrics, and the TE Traffic AI Agent's reasoning rationale upward to the Human Operator (Management Console) for review.
+7. Human-on-the-Loop Escalation (E): Concurrently, the AI Guardrail Assistant escalates the blocked reroute
+   plan, drift metrics, and the TE Traffic AI Agent's reasoning rationale upward to the Human Operator
+   (Management Console) for review.
 
-7. False-Positive Verification (F): The Human Operator reviews the alert in the Management Console, identifies the utilization spike as a benign scheduled nightly backup, and rejects the proposed remediation—flagging the event as a confirmed False Positive to feed downstream guardrail adaptation.
-
+9. False-Positive Verification (F): The Human Operator reviews the alert in the Management Console, identifies
+   the utilization spike as a benign scheduled nightly backup, and rejects the proposed remediation—flagging
+   the event as a confirmed False Positive to feed downstream guardrail adaptation.
 
 ~~~~
 
