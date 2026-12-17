@@ -614,11 +614,20 @@ Legend:
 
 Legend:
 (A) Trigger: A session on the capacity-full Edge Compute Node requests an upgrade from HD to 4K.
-(B) Proposal & Gate Decision: Video Session Agent submits the handover proposal; Policy Evaluation & Control Gate inside AI Guardrail Assistant evaluates compute, bandwidth, authorized target nodes, blast-radius, and subscriber-security policies, returning Permit, Refuse, or Needs Approval.
-(C) Optional Human Approval: When a soft operational threshold is crossed within hard limits, AI Guardrail Assistant requests approval from the Human Operator before returning a Permit decision.
-(D) Authorized Handover: Only after Permit or Human Approval does the handover execute from the Edge Compute Node to the Larger Compute Node—preserving session identity and playback position while assigning a new connection ID (source session removal is refused if target ACK fails).
-(E) Exception Intervention: Following a mid-handover failure, the Human Operator pauses the agent, rolls back the incomplete handover, or replaces the execution plan while the agent remains subject to active guardrail policies.
-(F) Observability & Evaluation: Agent Observability & Evaluation inside AI Guardrail Assistant continuously records proposals, decisions, transitions, and interventions to assess agent behavior independently without participating in real-time control decisions.
+(B) Proposal & Gate Decision: Video Session Agent submits the handover proposal; Policy Evaluation & Control
+    Gate inside AI Guardrail Assistant evaluates compute, bandwidth, authorized target nodes, blast-radius,
+    and subscriber-security policies, returning Permit, Refuse, or Needs Approval.
+(C) Optional Human Approval: When a soft operational threshold is crossed within hard limits, AI Guardrail
+    Assistant requests approval from the Human Operator before returning a Permit decision.
+(D) Authorized Handover: Only after Permit or Human Approval does the handover execute from the Edge Compute
+    Node to the Larger Compute Node—preserving session identity and playback position while assigning a new
+    connection ID (source session removal is refused if target ACK fails).
+(E) Exception Intervention: Following a mid-handover failure, the Human Operator pauses the agent, rolls back
+    the incomplete handover, or replaces the execution plan while the agent remains subject to active guardrail
+    policies.
+(F) Observability & Evaluation: Agent Observability & Evaluation inside AI Guardrail Assistant continuously
+    records proposals, decisions, transitions, and interventions to assess agent behavior independently
+    without participating in real-time control decisions.
 
      Figure 4: Agentic Video Session Handover using AI Guardrail
 
