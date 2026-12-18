@@ -125,7 +125,7 @@ the following key gaps in existing operational tooling and protocols:
 
 ## Relationship to Other IETF and IRTF Work
 
-This document aligns with the ICON initiative {{ICON-PS}}, introduced during an IETF 126 side meeting, and further refined
+This document aligns with the ICON initiative {{ICON}}, introduced during an IETF 126 side meeting, and further refined
 during an IETF 127 side meeting and subsequent discussions on the AINetOPS and ICON mailing lists.
 
 To maintain a focused scope, several adjacent problem areas are explicitly excluded from ICON and are instead
