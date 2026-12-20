@@ -5,14 +5,14 @@
 Network Working Group                                           R. Rokui
 Internet-Draft                                                     Ciena
 Intended status: Informational                                   D. King
-Expires: 20 June 2027                               Lancaster University
+Expires: 23 June 2027                               Lancaster University
                                                                   M. Jin
                                                                   Huawei
                                                                S. Prabhu
                                                                    Nokia
                                                                  C. Zhou
                                                             China Mobile
-                                                        17 December 2026
+                                                        20 December 2026
 
 
       Use Cases for Agent Observability, Intervention and Control
@@ -21,10 +21,10 @@ Expires: 20 June 2027                               Lancaster University
 Abstract
 
    This document depicts use cases for Agent Observability, Intervention
-   and Control based on Network Operator experiements.  The use cases
-   are break down into the follwing two categories.  Category 1 use
-   cases present situations where AI gudardrail protection is provided
-   to a single Agent senarios.  Category 2 use cases presents where AI
+   and Control based on Network Operator experiments.  The use cases are
+   break down into the following two categories.  Category 1 use cases
+   present situations where AI guardrail protection is provided to a
+   single Agent Scenarios.  Category 2 use cases presents where AI
    guardrail protection is provided to multi-Agent interaction
    scenarios.
 
@@ -50,7 +50,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 20 June 2027.
+   This Internet-Draft will expire on 23 June 2027.
 
 Copyright Notice
 
@@ -74,7 +74,7 @@ Table of Contents
      1.3.  Scope
    2.  Conventions and Definitions
    3.  ICON Use-cases
-     3.1.  Single Agent Senarios
+     3.1.  Single Agent Scenarios
        3.1.1.  Agent Resilience Evaluation Testing
        3.1.2.  Coordination between Network State Rollback and Agent
                State Rollback
@@ -150,10 +150,10 @@ Table of Contents
 
 1.2.  Relationship to Other IETF and IRTF Work
 
-   This document aligns with the ICON initiative [ICON]
-
-   *  introduced during an IETF 126 side meeting—and complements ongoing
-      discussions on the AINETOPS mailing list.
+   This document aligns with the ICON initiative [ICON], introduced
+   during an IETF 126 side meeting, and further refined during an IETF
+   127 side meeting and subsequent discussions on the AINetOPS and ICON
+   mailing lists.
 
    To maintain a focused scope, several adjacent problem areas are
    explicitly excluded from ICON and are instead addressed by related
@@ -258,7 +258,7 @@ Table of Contents
    *  Alignment with IETF Standards: Analysis of how existing IETF
       standards can be leveraged or extended to support the use cases.
 
-3.1.  Single Agent Senarios
+3.1.  Single Agent Scenarios
 
 3.1.1.  Agent Resilience Evaluation Testing
 
@@ -284,7 +284,7 @@ Table of Contents
    optical link based on trending attenuation, simulate a fiber cut, and
    evaluate whether IP-layer rerouting maintains SLAs.  If recovery is
    suboptimal, it suggests adjustments (e.g., updating TE policies) and
-   retests.  And then Network Agent Behavior related to Tools Excution,
+   retests.  And then Network Agent Behavior related to Tools Execution,
    Reason can be collected and report to the AI Guardrail.  The AI
    Guardrail can use Evaluate process to Evaluate how well the Fault
    management Network Agent are run to support Network resilience test.
@@ -320,7 +320,7 @@ Table of Contents
 
 Legend
 (A) Fault injection commands (e.g., disable link, drop packets, degrade signal)
-(B) Netwrok Telemetry feedback (e.g., latency, packet loss, BER)
+(B) Network Telemetry feedback (e.g., latency, packet loss, BER)
 (C) The AI Agent invokes tools/Functions provided from the Network Controller
 (D) Network Recovery actions (e.g., reroute traffic, adjust optical parameters)
 (E) Agent Behavior Observability Data Collection (e.g., tool invoking success rate, Task Success rate)
@@ -396,11 +396,11 @@ Legend
 | - Active Tool Scopes   |          |   - NETCONF Commit        |
 +------------------------+          +---------------------------+
 Legend
-(A) The AI Guadrail Assistant take Decison (Permit, Deny,Held) from Human Operator
+(A) The AI Guardrail Assistant take Decison (Permit, Deny,Held) from Human Operator
 (B) The AI Guardrail Assistant enforce Gated Tool Call (Hold/Block,etc.)
 (C) On anomaly/drift or override, Agent State Manager triggers Agent Pause & Direct Rollback of Agent State, and
     enforces an authorization scope downgrade for quarantine
-(D) The AI Guadrail Assistant trigger Network State Rollback Orchestrator and the Network Controller to execute
+(D) The AI Guardrail Assistant trigger Network State Rollback Orchestrator and the Network Controller to execute
     NETCONF Rollback and verify restoration.
 
    Figure 2: Coordination between Network State Rollback and Agent
@@ -477,7 +477,7 @@ Legend
 
  +---------------------------------------------------------------+
  |          External Authz, Policy & Knowledge                   |
- |         (Authz PDP/Regulatory &Thread Feeds)                  |
+ |         (Authz PDP/Regulatory &Threat Feeds)                  |
  +---------------------------------------------------------------+
                               |(A) Authz Decision
                               | &Policy Context
@@ -490,8 +490,8 @@ Legend
  | |(Behavior &Compliance)|         |(Runtime Policy &PEP)|      |
  | +----------------------+         +---------------------+      |
  +----------^------------------------------|---------------------+
-            |(D) Continous Agent
-            |  Behavior Observbility       |(B) Push/Update
+            |(D) Continuous Agent          |
+            |  Behavior Observability      |(B) Push/Update
             |  -Guardrail Violation        |   /Revoke guardrail
             |  -Reasoning&Intent           |& Gated Actions
             |  - Tool Call Sequence        |
@@ -778,7 +778,7 @@ Legend:
           breaches over 3 consecutive polling intervals before
           triggering a TE reroute).
 
-+--------------------------------------+
+  +--------------------------------------+
   |    Network Digital Twin Platform     |
   |                                      |
   |  +---------------+   +------------+  |
@@ -856,7 +856,7 @@ Legend:
 
    Phase 2: Evaluate (Behavioral Anomaly Detection)
 
-   1.  Trajectory Analysis: The Evaluation Process in the AI Gudarail
+   1.  Trajectory Analysis: The Evaluation Process in the AI Guardrail
        Assistant ingests the live telemetry stream to analyze multi-step
        behavior rather than isolated single-turn prompts.
 
@@ -875,7 +875,7 @@ Legend:
    1.  Rule Generation: Triggered by the trust-score drop, the Control &
        Policy Generator formulates a tightened runtime guardrail policy.
 
-   2.  Policy Push: The AI Gudarail Assistant sends a Control Signal to
+   2.  Policy Push: The AI Guardrail Assistant sends a Control Signal to
        the Static & Dynamic Guardrail PEP (Policy Enforcement Point) at
        the Agent Gateway.
 
@@ -897,7 +897,7 @@ Legend:
        B to "reset" the network state.
 
    2.  Immediate Interception: Detecting immediate operational risk, the
-       AI Gudarail Assistant triggers a live Intervention Signal to the
+       AI Guardrail Assistant triggers a live Intervention Signal to the
        gateway.
 
    3.  Session Termination & Isolation:
