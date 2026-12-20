@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-17T04:19:38.745027+00:00",
+  "timestamp": "2026-12-20T03:16:54.669916+00:00",
   "repo": "billwuqin/ICON-Use-Case",
   "labels": [
     {
@@ -507,24 +507,26 @@
       "id": "PR_kwDOU0hRtM8AAAABW8hFgg",
       "title": "Update of Single Agent UCs",
       "url": "https://github.com/billwuqin/ICON-Use-Case/pull/6",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "JinMingshuang",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "",
       "createdAt": "2026-12-15T02:26:27Z",
-      "updatedAt": "2026-12-15T03:23:01Z",
+      "updatedAt": "2026-12-17T09:41:08Z",
       "baseRepository": "billwuqin/ICON-Use-Case",
       "baseRefName": "main",
       "baseRefOid": "d79dd23a9f40d962686b0e24e91b0d1b40a34ea1",
       "headRepository": "billwuqin/ICON-Use-Case",
       "headRefName": "JinMingshuang-patch-1",
       "headRefOid": "9d0eed0aeffcfe4131911a223ebc5298d1b6b63e",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-17T09:41:08Z",
+      "mergedAt": "2026-12-17T09:41:08Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "3d02f47b0a6ca43c639d5f7160a9619ba1049881"
+      },
       "comments": [],
       "reviews": [
         {
@@ -584,8 +586,47 @@
               "updatedAt": "2026-12-15T03:02:06Z"
             }
           ]
+        },
+        {
+          "id": "PRR_kwDOU0hRtM8AAAABfMrDkw",
+          "commit": {
+            "abbreviatedOid": "9d0eed0"
+          },
+          "author": "billwuqin",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-17T09:40:59Z",
+          "updatedAt": "2026-12-17T09:40:59Z",
+          "comments": []
         }
       ]
+    },
+    {
+      "number": 7,
+      "id": "PR_kwDOU0hRtM8AAAABX_eOOw",
+      "title": "Update draft-king-icon-use-cases.md",
+      "url": "https://github.com/billwuqin/ICON-Use-Case/pull/7",
+      "state": "OPEN",
+      "author": "cheneyzhoucheng",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "some editorial changes",
+      "createdAt": "2026-12-18T10:11:34Z",
+      "updatedAt": "2026-12-18T10:23:25Z",
+      "baseRepository": "billwuqin/ICON-Use-Case",
+      "baseRefName": "main",
+      "baseRefOid": "51828badaa670ec0433642889a518b0a3feceac0",
+      "headRepository": "billwuqin/ICON-Use-Case",
+      "headRefName": "chengzhou-patch-1",
+      "headRefOid": "cbd55d193ce5daa1d88a679b8fe42ad3f185b5f6",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
