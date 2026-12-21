@@ -19,6 +19,10 @@ keyword:
 
 author:
 -
+  fullname: Cheng Zhou
+  organization: China Mobile
+  email: zhouchengyjy@chinamobile.com
+-
   fullname: Reza Rokui
   organization: Ciena
   email: rrokui@ciena.com
@@ -34,11 +38,7 @@ author:
   fullname: Shailesh Prabhu
   organization: Nokia
   email: shailesh.prabhu@nokia.com
--
-  fullname: Cheng Zhou
-  organization: China Mobile
-  country: China
-  email: zhouchengyjy@chinamobile.com
+
 
 contributor:
 -
@@ -73,35 +73,50 @@ informative:
 
 --- abstract
 
-This document depicts use cases for Agent Observability, Intervention and
-Control based on Network Operator experiments. The use cases are
-break down into the following two categories.  Category 1 use cases
-present situations where AI guardrail protection is provided to a single
-Agent Scenarios.  Category 2 use cases presents where AI guardrail protection is
-provided to multi-Agent interaction scenarios.
+This document describes use cases for Agent Observability, Intervention, and
+Control (ICON). Autonomous agents run complex multi-step workflows across
+diverse environments, yet static AI guardrails can’t keep up with unexpected
+behaviors. The use cases illustrate the situations in which an operator needs
+to observe what an agent did and why, to constrain what it may do, and to
+interrupt, reverse, or recover from what it has done. The use cases are broken
+down into the following two categories. Category 1 use cases present situations
+where AI guardrail protection is provided to a single Agent Scenarios. Category
+2 use cases presents where AI guardrail protection is provided to multi-Agent
+interaction scenarios.
 
 --- middle
 
 # Introduction
 
 The integration of artificial intelligence into network operations promises greater
-automation, faster troubleshooting, and adaptive resource management. However,
-because AI-native operations are inherently non-deterministic, autonomous network
-management agents can misbehave or deviate from expected operational boundaries.
-Static AI guardrails—typically operating at the input/output or pre-action filter
-level—are insufficient across the full operational lifecycle, as they often fail
+automation, faster troubleshooting, and adaptive resource management. Autonomous
+agents can now construct multi-step workflows across heterogeneous, multi-vendor
+environments, and such workflows may be long-running: an agent can drift from its
+intended goal, exceed its operational boundaries, or trigger cascading changes
+across tools and sub-agents, without the deviation being visible where the operator
+is looking. Because AI-native operations are inherently non-deterministic, static
+AI guardrails — typically operating at the input/output or pre-action filter
+level — are insufficient across the full operational lifecycle, as they often fail
 to detect, interrupt, or recover from unanticipated behaviors occurring at machine
 speed.
 
 This document defines the use cases for the Agent Observability, Intervention and Control{{ICON}}.
-Specifically, it addresses three core pillars necessary for safe autonomous network management:
+Specifically, it addresses three functions necessary for the safe operation of autonomous agents.
 
-* Continuous Observability: Capturing real-time visibility into agent reasoning, state, and operational behavior.
+* Continuous Observability: capturing real-time visibility into an agent's reasoning, state, and
+  operational behavior, so that an operator can establish what the agent is doing and why.
 
-* Runtime Intervention: Enabling human operators to step in when an agent deviates from intent (e.g., via agent
-  intervention, rollback to a last known safe state, or immediate termination).
+* Runtime Intervention: Enabling human operators to step in when an agent deviates from intent, for
+  example to pause, redirect, terminate, or rollback the agent's execution and the operations.
 
-* Dynamic Control: Governing and constraining what an agent is permitted to do both before and during action execution.
+* Dynamic Control: Governing and constraining what an agent is permitted to do, both before and
+  during action execution, including its permitted operational scope, approval requirements, and
+  behavioral guardrails.
+
+The use cases are intended as a source of requirements. Each scenario is analyzed to
+establish what a supervisory interface would need in order to observe, constrain, or
+recover from the situation, and the resulting observations are contributed to the
+ICON requirements work.
 
 ## Key Operational Challenges
 
