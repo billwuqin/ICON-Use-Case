@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-20T03:16:54.669916+00:00",
+  "timestamp": "2026-12-22T05:12:05.829158+00:00",
   "repo": "billwuqin/ICON-Use-Case",
   "labels": [
     {
@@ -54,7 +54,40 @@
       "color": "ffffff"
     }
   ],
-  "issues": [],
+  "issues": [
+    {
+      "number": 8,
+      "id": "I_kwDOU0hRtM8AAAABqjA6Zw",
+      "title": "Refine mapping between 6 case 'dimensions' and case description",
+      "url": "https://github.com/billwuqin/ICON-Use-Case/issues/8",
+      "state": "OPEN",
+      "author": "cheneyzhoucheng",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Or considering add sectoin of 'Correlation Between Use Cases and Requirements' in ICON requirement later?",
+      "createdAt": "2026-12-21T07:04:10Z",
+      "updatedAt": "2026-12-21T07:04:10Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 9,
+      "id": "I_kwDOU0hRtM8AAAABqjMXxA",
+      "title": "Add or refine use cases to over generic Agent other that NMA",
+      "url": "https://github.com/billwuqin/ICON-Use-Case/issues/9",
+      "state": "OPEN",
+      "author": "cheneyzhoucheng",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "1, If ICON is designed for generic agents including agents for network management, we need to add related cases;\n2, The listed cases together should cover most of (if not all)  requirements listed in -req draft. ",
+      "createdAt": "2026-12-21T07:16:17Z",
+      "updatedAt": "2026-12-21T07:16:17Z",
+      "closedAt": null,
+      "comments": []
+    }
+  ],
   "pulls": [
     {
       "number": 1,
@@ -607,26 +640,84 @@
       "id": "PR_kwDOU0hRtM8AAAABX_eOOw",
       "title": "Update draft-king-icon-use-cases.md",
       "url": "https://github.com/billwuqin/ICON-Use-Case/pull/7",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "cheneyzhoucheng",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "some editorial changes",
       "createdAt": "2026-12-18T10:11:34Z",
-      "updatedAt": "2026-12-18T10:23:25Z",
+      "updatedAt": "2026-12-20T23:53:27Z",
       "baseRepository": "billwuqin/ICON-Use-Case",
       "baseRefName": "main",
       "baseRefOid": "51828badaa670ec0433642889a518b0a3feceac0",
       "headRepository": "billwuqin/ICON-Use-Case",
       "headRefName": "chengzhou-patch-1",
       "headRefOid": "cbd55d193ce5daa1d88a679b8fe42ad3f185b5f6",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-20T23:53:27Z",
+      "mergedAt": "2026-12-20T23:53:27Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "58531459593e48b9c89bcc9535df28ed236f3cdb"
+      },
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOU0hRtM8AAAABf3PSBg",
+          "commit": {
+            "abbreviatedOid": "cbd55d1"
+          },
+          "author": "billwuqin",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-20T23:53:17Z",
+          "updatedAt": "2026-12-20T23:53:17Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "id": "PR_kwDOU0hRtM8AAAABYrcYgg",
+      "title": "Update draft-king-icon-use-cases.md",
+      "url": "https://github.com/billwuqin/ICON-Use-Case/pull/10",
+      "state": "MERGED",
+      "author": "cheneyzhoucheng",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "update intro and abstract. 1) sync with charter; 2) remove the strong restrict on NMA.",
+      "createdAt": "2026-12-21T11:44:42Z",
+      "updatedAt": "2026-12-21T12:09:39Z",
+      "baseRepository": "billwuqin/ICON-Use-Case",
+      "baseRefName": "main",
+      "baseRefOid": "58531459593e48b9c89bcc9535df28ed236f3cdb",
+      "headRepository": "billwuqin/ICON-Use-Case",
+      "headRefName": "chengzhou-patch-2",
+      "headRefOid": "be6effc50a825d1fbe0416dde8b3e0cf83ad1f6e",
+      "closedAt": "2026-12-21T12:09:39Z",
+      "mergedAt": "2026-12-21T12:09:39Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "d9c675094754046fffa93f7ebd3307ceb2856244"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOU0hRtM8AAAABf9hRig",
+          "commit": {
+            "abbreviatedOid": "be6effc"
+          },
+          "author": "billwuqin",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-21T12:09:29Z",
+          "updatedAt": "2026-12-21T12:09:29Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
