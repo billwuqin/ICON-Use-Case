@@ -1,0 +1,2406 @@
+<!DOCTYPE html>
+<html lang="en" class="Internet-Draft">
+<head>
+<meta charset="utf-8">
+<meta content="Common,Latin" name="scripts">
+<meta content="initial-scale=1.0" name="viewport">
+<title>Use Cases for Agent Observability, Intervention and Control</title>
+<meta content="Cheng Zhou" name="author">
+<meta content="Reza Rokui" name="author">
+<meta content="Daniel King" name="author">
+<meta content="MingShuang Jin" name="author">
+<meta content="Shailesh Prabhu" name="author">
+<meta content="
+       This document describes use cases for Agent Observability, Intervention, and
+Control (ICON). Autonomous agents run complex multi-step workflows across
+diverse environments, yet static AI guardrails can’t keep up with unexpected
+behaviors. The use cases illustrate the situations in which an operator needs
+to observe what an agent did and why, to constrain what it may do, and to
+interrupt, reverse, or recover from what it has done. The use cases are broken
+down into the following two categories. Category 1 use cases present situations
+where AI guardrail protection is provided to a single Agent Scenarios. Category
+2 use cases presents where AI guardrail protection is provided to multi-Agent
+interaction scenarios. 
+    " name="description">
+<meta content="xml2rfc 3.35.0" name="generator">
+<meta content="Agent Observability" name="keyword">
+<meta content="AI Guardrail" name="keyword">
+<meta content="Artificial Intelligence" name="keyword">
+<meta content="Use Cases" name="keyword">
+<meta content="draft-king-icon-use-cases-latest" name="ietf.draft">
+<!-- Generator version information:
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
+    google-i18n-address 3.1.1
+    intervaltree 3.2.1
+    Jinja2 3.1.6
+    lxml 6.2.1
+    natsort 8.4.0
+    platformdirs 4.14.9
+    pycountry 24.6.1
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
+-->
+<link href="draft-king-icon-use-cases.xml" rel="alternate" type="application/rfc+xml">
+<link href="#copyright" rel="license">
+<style type="text/css">@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-cyrillic.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-cyrillic.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: local('Lora SemiBold'), local('Lora-SemiBold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-semibold-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Oxygen Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Oxygen Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-greek.woff2') format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-greek.woff2') format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+  --background-color: #fff;
+  --text-color: #222;
+  --title-color: #191919;
+  --link-color: #2a6496;
+  --highlight-color: #f9f9f9;
+  --line-color: #eee;
+  --pilcrow-weak: #ddd;
+  --pilcrow-strong: #bbb;
+  --small-font-size: 14.5px;
+  --font-mono: 'Oxygen Mono', monospace;
+  --font-title: "Sofia Sans Semi Condensed", sans-serif;
+  scrollbar-color: #bbb #eee;
+}
+body {
+  max-width: 600px;
+  margin: 75px auto;
+  padding: 0 5px;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  font: 16px/22px "Lora", serif;
+  scroll-behavior: smooth;
+}
+
+.ears {
+  display: none;
+}
+
+/* headings */
+section {
+  clear: both;
+}
+.section-number {
+  padding-right: 0.5em;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  font-weight: 680;
+  margin: 0.8em 0 0.3em;
+  font-size-adjust: 0.5;
+  color: var(--title-color);
+}
+h1 {
+  &#title {
+    font-size: 32px;
+    line-height: 40px;
+    clear: both;
+    margin: 1.5em 0 0.2em;
+  }
+  &#rfcnum {
+    margin: 1.5em 0 0.2em;
+    & + h1#title {
+      margin: 0.2em 0;
+    }
+  }
+}
+
+h1, h2, h3 {
+  font-size: 22px;
+  line-height: 27px;
+}
+h4, h5, h6 {
+  font-size: 20px;
+  line-height: 24px;
+}
+
+/* general structure */
+.author {
+  padding-bottom: 0.3em;
+  vertical-align: top;
+}
+#abstract+p {
+  font-size: 18px;
+  line-height: 24px;
+  & code, & samp, & tt {
+    font-size: 16px;
+    line-height: 0;
+  }
+}
+
+p {
+  padding: 0;
+  margin: 0.5em 0;
+  text-align: left;
+}
+div {
+  margin: 0;
+}
+.alignRight {
+  margin: 1em 0;
+  &.art-text {
+    background-color: var(--highlight-color);
+    border: 1px solid var(--line-color);
+    border-radius: 3px;
+    padding: 0.5em 1em 0;
+    margin-bottom: 0.5em;
+    & pre {
+      padding: 0;
+      width: auto;
+    }
+  }
+  & > *:first-child {
+    border: none;
+    margin: 0;
+    float: right;
+    clear: both;
+  }
+  & > *:nth-child(2) {
+    clear: both;
+    display: block;
+    border: none;
+  }
+}
+svg {
+  display: block;
+  /* font-family isn't space-separated, but =~ will have to do */
+  &[font-family~="monospace" i], & [font-family~="monospace" i] {
+    font-family: var(--font-mono);
+  }
+}
+.alignCenter {
+  margin: 1em 0;
+  &.art-text {
+    background-color: var(--highlight-color);
+    border: 1px solid var(--line-color);
+    border-radius: 3px;
+    padding: 0.5em 1em 0;
+    margin-bottom: 0.5em;
+    & pre {
+      padding: 0;
+      width: auto;
+    }
+  }
+  & > *:first-child {
+    border: none;
+    /* this isn't optimal, but it's an existence proof.  PrinceXML doesn't
+       support flexbox yet.
+    */
+    display: table;
+    margin: 0 auto;
+  }
+}
+
+/* lists */
+ol, ul {
+  padding: 0;
+  margin: 0 0 0.5em 2em;
+  & :is(ol, ul) {
+    margin-left: 1em;
+  }
+}
+li {
+  margin: 0 0 0.25em 0;
+}
+ul.empty, .ulEmpty {
+  list-style-type: none;
+  & li {
+    margin-top: 0.5em;
+  }
+}
+:is(ul, ol).compact, .ulCompact, .olCompact {
+  margin: 0 0 0 2em;
+  & li {
+    margin: 0;
+    & :first-child { margin-top: 0; }
+    & :last-child { margin-bottom: 0; }
+  }
+}
+
+/* definition lists */
+dl {
+  clear: left;
+  --indent: 3ch;
+  /* --indent: attr(indent ch); not supported in any browser, but we can dream */
+  &.olPercent {
+    --indent: 5ch;
+    & > dt {
+      min-width: calc(var(--indent) - 2ch);
+      float: none;
+    }
+  }
+
+  dl > dd > & {
+    margin-top: 0.5em;
+    margin-bottom: 0;
+  }
+
+  &:not(.dlNewline) > dt {
+    float: left;
+    margin-right: 2ch;
+    min-width: 8ch;
+  }
+  & > dd {
+    margin-bottom: .8em;
+    margin-left: var(--indent) !important; /* stupid element overrides */
+    min-height: 2ex;
+  }
+}
+:is(dl.compact, .dlCompact) > dd {
+  margin-bottom: 0;
+  & > :is(:first-child, .break:first-child + *) {
+    margin-top: 0;
+  }
+  & > :is(:last-child) {
+    margin-bottom: 0;
+  }
+}
+:is(dd, span).break {
+  display: none;
+}
+
+/* links */
+a {
+  text-decoration: none;
+  &[href] {
+    color: var(--link-color);
+    &:hover { text-decoration: underline; }
+    &.selfRef {
+      color: var(--text-color);
+      &:hover {
+        text-decoration: none;
+        background-color: var(--highlight-color);
+      }
+    }
+  }
+}
+.iref + a[href].internal {
+  color: var(--text-color);
+}
+a.xref:is(.cite, .auto), :is(#status-of-memo, #copyright) a {
+  white-space: nowrap;
+}
+
+/* Figures */
+tt, code, pre {
+  background-color: var(--highlight-color);
+  font: 14px/22px var(--font-mono);
+}
+tt, code {
+  /* changing the font for inline elements leads to different ascender
+     and descender heights; as we want to retain baseline alignment,
+     remove leading to avoid altering the final height of lines
+     note: this fails if these blocks take an entire line,
+     a different solution would be great */
+  line-height: 0;
+}
+:is(h1, h2, h3, h4, h5, h6) :is(tt, code) {
+  font-size: 84%;
+}
+pre {
+  border: 1px solid var(--line-color);
+  font-size: 13.5px;
+  line-height: 16px;
+  letter-spacing: -0.2px;
+  margin: 5px;
+  padding: 5px;
+}
+img {
+  max-width: 100%;
+}
+figure {
+  margin: 0.5em 0;
+  padding: 0;
+  & blockquote {
+    margin: 0.8em 0.4em 0.4em;
+  }
+}
+figcaption, caption {
+  font-style: italic;
+  margin: 0.5em 1.5em;
+  text-align: left;
+  caption-side: bottom;
+}
+@media screen {
+  /* Auto-collapse boilerplate. */
+  :is(#status-of-memo, #copyright) {
+    & p {
+      margin: -2px 0;
+      max-height: 0;
+      transition: max-height 2s ease, margin 0.5s ease 0.5s;
+      overflow: hidden;
+    }
+    &:hover p,
+    & h2:target ~ p {
+      margin: 0.5em 0;
+      max-height: 500px;
+      overflow: auto;
+    }
+  }
+  pre, svg {
+    display: inline-block;
+    /* In the horizontal direction, sometimes people make over-sized figures.
+       Scrollbars for those is therefore necessary: auto adds them as necessary..
+       In the vertical direction, the line-height can combine with the font
+       asender/descender height to produce scrollbars: hidden avoids that. */
+    overflow: auto hidden;
+  }
+  pre {
+    max-width: 100%;
+    width: calc(100% - 22px - 1em);
+  }
+  svg {
+    max-width: calc(100% - 22px - 1em);
+  }
+  figure pre {
+    display: block;
+    width: calc(100% - 25px);
+  }
+  :is(pre, svg) + .pilcrow {
+    display: inline-block;
+    vertical-align: text-bottom;
+    padding-bottom: 8px;
+  }
+}
+
+/* aside, blockquote */
+aside, blockquote {
+  margin-left: 0;
+  padding: 0 2em;
+  font-style: italic;
+}
+blockquote {
+  margin: 1em 0;
+  border-left: 2px var(--pilcrow-strong) solid;
+}
+cite {
+  display: block;
+  text-align: right;
+  font-style: italic;
+}
+
+/* tables */
+table {
+  width: auto;
+  max-width: 100%;
+  margin: 0 0 1em;
+  border-collapse: collapse;
+  &.right { margin-left: auto; }
+  &.center { margin-left: auto; margin-right: auto; }
+  &.left { margin-right: auto; }
+  & .text-left { text-align: left; }
+  & .text-center { text-align: center; }
+  & .text-right { text-align: right; }
+  & caption {
+    margin: 0;
+    padding: 3px 0 3px 1em;
+  }
+  & p { margin: 0; }
+}
+
+thead, tbody {
+  border: 1px solid var(--line-color);
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 5px 10px;
+}
+th {
+  background-color: var(--line-color);
+}
+:is(tr:nth-child(2n), thead+tbody > tr:nth-child(2n+1)) > td {
+  background-color: var(--background-color);
+}
+:is(tr:nth-child(2n+1), thead+tbody > tr:nth-child(2n)) > td {
+  background-color: var(--highlight-color);
+}
+
+/* pilcrow */
+a.pilcrow {
+  margin-left: 3px;
+  opacity: 0.2;
+  user-select: none;
+  &[href] {
+    color: var(--pilcrow-weak);
+    &:hover { text-decoration: none; }
+  }
+  @media not print {
+    :hover > &, &:focus {
+      opacity: 1;
+    }
+    &[href]:hover {
+      color: var(--pilcrow-strong);
+      background-color: transparent;
+    }
+  }
+  @media print {
+    display: none;
+  }
+}
+
+/* misc */
+hr {
+  border: 0;
+  border-top: 1px solid var(--line-color);
+}
+.bcp14 {
+  font-variant: small-caps;
+  font-weight: 600;
+  font-size: var(--small-font-size);
+}
+.role {
+  font-variant: all-small-caps;
+}
+sub, sup {
+  line-height: 1;
+  font-size: 80%;
+}
+
+/* info block */
+#identifiers {
+  margin: 0;
+  font-size: var(--small-font-size);
+  line-height: 18px;
+  --identifier-width: 15ch;
+  & dt {
+    width: var(--identifier-width);
+    min-width: var(--identifier-width);
+    clear: left;
+    float: left;
+    text-align: right;
+    margin-right: 1ch;
+  }
+  & dd {
+    margin: 0;
+    margin-left: calc(1em + var(--identifier-width)) !important;
+    min-width: 5em;
+  }
+  & .authors {
+    & .author {
+      display: inline-block;
+      margin-right: 1.5em;
+    }
+    & .org {
+      font-style: italic;
+    }
+  }
+}
+
+/* The prepared/rendered info at the very bottom of the page */
+.docInfo {
+  color: #999;
+  font-size: 0.9em;
+  font-style: italic;
+  margin-top: 2em;
+  & .prepared {
+    float: right;
+  }
+}
+
+/* table of contents */
+#toc {
+  padding: 0.75em 0 2em 0;
+  margin-bottom: 1em;
+
+  & nav {
+    & ul {
+      margin: 0 0.5em 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    & li {
+      line-height: 1.3em;
+      margin: 2px 0;
+      padding-left: 1.2em;
+      text-indent: -1.2em;
+    }
+  }
+  & a.xref {
+    white-space: normal;
+  }
+}
+
+.references {
+  & > dt {
+    text-align: right;
+    font-weight: bold;
+    min-width: 10ch;
+    margin-right: 1.5ch;
+    &:target::before {
+      content: "⇒";
+      margin: 0 10px 0 -25px;
+    }
+  }
+  & > dd {
+    margin-left: 12ch !important;
+    overflow: visible;
+    & .refInstance {
+      margin-bottom: 0.8em;
+    }
+    & .ascii {
+      margin-bottom: 0.25em;
+    }
+  }
+}
+
+#rfc\.index\.index + ul {
+  margin-left: 0;
+}
+
+/* authors */
+address.vcard {
+  font-style: normal;
+  max-width: 20em;
+  margin: 1em auto 1em 0;
+
+  & .nameRole {
+    font-weight: 700;
+    margin-left: 0;
+  }
+  & .label {
+    margin: 0.5em 0;
+  }
+  & .type {
+    display: none;
+  }
+  & .alternative-contact {
+    margin: 0.5em 0 0.25em 0;
+  }
+  & .non-ascii {
+    margin: 0 0 0 2em;
+  }
+  & div.left {
+    text-align: left;
+  }
+  & div.right {
+    text-align: right;
+  }
+}
+
+hr.addr {
+  border-top: 1px dashed;
+  margin: 0;
+  color: #ddd;
+  max-width: calc(100% - 16px);
+}
+@media (min-width: 500px) {
+  #authors-addresses {
+    & > section {
+      column-count: 2;
+      column-gap: 20px;
+    }
+    & > section > h2 {
+      column-span: all;
+    }
+    /* hack for break-inside: avoid-column */
+    & address {
+      display: inline-block;
+      break-inside: avoid-column;
+    }
+  }
+}
+
+/* Comments */
+.rfcEditorRemove {
+  & p:first-of-type {
+    font-style: italic;
+  }
+}
+.cref {
+  background-color: rgba(249, 232, 105, 0.3);
+  padding: 2px 4px;
+}
+.crefSource {
+  font-style: italic;
+}
+
+@media screen {
+  #toc {
+    & nav {
+      font-family: var(--font-title);
+      font-weight: 360;
+      & > ul { margin-bottom: 2em; }
+      & ul {
+        margin: 0 0 0 4px;
+        & :is(p, li) {
+          margin: 2px 0;
+        }
+      }
+    }
+    & a.toplink {
+      float: right;
+    }
+  }
+}
+@media not screen {
+  #toc a.toplink {
+    display: none;
+  }
+}
+
+
+/* TOC layout for smaller screens */
+@media screen and (max-width: 929px) {
+  #toc {
+    position: fixed;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    padding: 1px 0 0 0;
+    margin: 0;
+    border-bottom: 1px solid #ccc;
+    opacity: 0.6;
+    & h2 {
+      margin: 0;
+      padding: 2px 0 2px 6px;
+      padding-right: 1em;
+      font-size: 18px;
+      line-height: 24px;
+      min-width: 190px;
+      text-align: right;
+      background-color: #444;
+      color: white;
+      cursor: pointer;
+      &::before { /* css hamburger */
+        float: right;
+        position: relative;
+        width: 1em;
+        height: 1px;
+        left: -164px;
+        margin: 8px 0 0 0;
+        background: white none repeat scroll 0 0;
+        box-shadow: 0 4px 0 0 white, 0 8px 0 0 white;
+        content: "";
+      }
+    }
+    & nav {
+      display: none;
+      background-color: var(--background-color);
+      padding: 0.5em 1em 1em;
+      overflow: auto;
+      overscroll-behavior: contain;
+      height: calc(100vh - 48px);
+      border-left: 1px solid #ddd;
+    }
+    &.active {
+      opacity: 1;
+      & nav { display: block; }
+    }
+    /* Make the collapsed ToC header render white on gray also when it's a link */
+    & h2 a,
+    & h2 a:is(:link, :focus, :hover),
+    & a.toplink,
+    & a.toplink:hover {
+      color: white;
+      background-color: #444;
+      text-decoration: none;
+    }
+    & a.toplink {
+      margin: 2px 0.5em 0;
+    }
+  }
+}
+
+/* TOC layout for wide screens */
+@media screen and (min-width: 930px) {
+  body {
+    padding-right: 360px;
+    padding-right: calc(min(180px + 20%, 500px));
+  }
+  #toc {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    right: calc(50vw - 480px);
+    width: 312px;
+    margin: 0;
+    padding: 0;
+    z-index: 1;
+    & h2 {
+      margin: 0;
+      padding: 0.25em 1em 1em 0;
+    }
+    & nav {
+      display: block;
+      height: calc(90vh - 84px);
+      bottom: 0;
+      padding: 0.5em 0 2em;
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+    & a.toplink {
+      margin: 8px 0.5em 0;
+    }
+  }
+  img { /* future proofing */
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* pagination */
+@media print {
+  body {
+    width: 100%;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+  #n-copyright-notice {
+    border-bottom: none;
+  }
+  #toc {
+    page-break-before: always;
+    border-top: none;
+    padding-top: 0;
+  }
+  #n-introduction {
+    page-break-before: always;
+  }
+  figure, pre, .vcard {
+    page-break-inside: avoid;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+  }
+  :is(h2, h3, h4, h5, h6)+*, dd {
+    page-break-before: avoid;
+  }
+  pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 10pt;
+  }
+  table {
+    border: 1px solid #ddd;
+  }
+  td {
+    border-top: 1px solid #ddd;
+  }
+}
+
+@page :first {
+  padding-top: 0;
+  @top-left {
+    content: normal;
+    border: none;
+  }
+  @top-center {
+    content: normal;
+    border: none;
+  }
+  @top-right {
+    content: normal;
+    border: none;
+  }
+}
+
+@page {
+  size: A4;
+  margin-bottom: 45mm;
+  padding-top: 20px;
+}
+
+/* Dark mode. */
+@media (prefers-color-scheme: dark) {
+:root {
+  --background-color: #121212;
+  --text-color: #f0f0f0;
+  --title-color: #fff;
+  --link-color: #4da4f0;
+  --highlight-color: #282828;
+  --line-color: #444;
+  --pilcrow-weak: #444;
+  --pilcrow-strong: #666;
+  scrollbar-color: #777 #333;
+}
+}
+
+/* SVG Trick: a prefix match works because only black and white are allowed */
+svg {
+  & :is([stroke="black"], [stroke^="#000"]) {
+    stroke: var(--text-color);
+  }
+  & :is([stroke="white"], [stroke^="#fff"]) {
+    stroke: var(--background-color);
+  }
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
+    fill: var(--text-color);
+  }
+  & :is([fill="white"], [fill^="#fff"]) {
+    fill: var(--background-color);
+  }
+}
+</style>
+
+</head>
+<body class="xml2rfc">
+<table class="ears">
+<thead><tr>
+<td class="left">Internet-Draft</td>
+<td class="center">ICON Use Cases</td>
+<td class="right">December 2026</td>
+</tr></thead>
+<tfoot><tr>
+<td class="left">Zhou, et al.</td>
+<td class="center">Expires 26 June 2027</td>
+<td class="right">[Page]</td>
+</tr></tfoot>
+</table>
+<div id="external-metadata" class="document-information"></div>
+<div id="internal-metadata" class="document-information">
+<dl id="identifiers">
+<dt class="label-workgroup">Workgroup:</dt>
+<dd class="workgroup">Network Working Group</dd>
+<dt class="label-internet-draft">Internet-Draft:</dt>
+<dd class="internet-draft">draft-king-icon-use-cases-latest</dd>
+<dt class="label-published">Published:</dt>
+<dd class="published">
+<time datetime="2026-12-23" class="published">23 December 2026</time>
+    </dd>
+<dt class="label-intended-status">Intended Status:</dt>
+<dd class="intended-status">Informational</dd>
+<dt class="label-expires">Expires:</dt>
+<dd class="expires"><time datetime="2027-06-26">26 June 2027</time></dd>
+<dt class="label-authors">Authors:</dt>
+<dd class="authors">
+<div class="author">
+      <div class="author-name">C. Zhou</div>
+<div class="org">China Mobile</div>
+</div>
+<div class="author">
+      <div class="author-name">R. Rokui</div>
+<div class="org">Ciena</div>
+</div>
+<div class="author">
+      <div class="author-name">D. King</div>
+<div class="org">Lancaster University</div>
+</div>
+<div class="author">
+      <div class="author-name">M. Jin</div>
+<div class="org">Huawei</div>
+</div>
+<div class="author">
+      <div class="author-name">S. Prabhu</div>
+<div class="org">Nokia</div>
+</div>
+</dd>
+</dl>
+</div>
+<h1 id="title">Use Cases for Agent Observability, Intervention and Control</h1>
+<section id="section-abstract">
+      <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
+<p id="section-abstract-1">This document describes use cases for Agent Observability, Intervention, and
+Control (ICON). Autonomous agents run complex multi-step workflows across
+diverse environments, yet static AI guardrails can’t keep up with unexpected
+behaviors. The use cases illustrate the situations in which an operator needs
+to observe what an agent did and why, to constrain what it may do, and to
+interrupt, reverse, or recover from what it has done. The use cases are broken
+down into the following two categories. Category 1 use cases present situations
+where AI guardrail protection is provided to a single Agent Scenarios. Category
+2 use cases presents where AI guardrail protection is provided to multi-Agent
+interaction scenarios.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+</section>
+<section class="note rfcEditorRemove" id="section-note.1">
+      <h2 id="name-discussion-venues">
+<a href="#name-discussion-venues" class="section-name selfRef">Discussion Venues</a>
+      </h2>
+<p id="section-note.1-1">This note is to be removed before publishing as an RFC.<a href="#section-note.1-1" class="pilcrow">¶</a></p>
+<p id="section-note.1-2">Source for this draft and an issue tracker can be found at
+    <span><a href="https://github.com/billwuqin/ICON-Use-Case">https://github.com/billwuqin/ICON-Use-Case</a></span>.<a href="#section-note.1-2" class="pilcrow">¶</a></p>
+</section>
+<div id="status-of-memo">
+<section id="section-boilerplate.1">
+        <h2 id="name-status-of-this-memo">
+<a href="#name-status-of-this-memo" class="section-name selfRef">Status of This Memo</a>
+        </h2>
+<p id="section-boilerplate.1-1">
+        This Internet-Draft is submitted in full conformance with the
+        provisions of BCP 78 and BCP 79.<a href="#section-boilerplate.1-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-2">
+        Internet-Drafts are working documents of the Internet Engineering Task
+        Force (IETF). Note that other groups may also distribute working
+        documents as Internet-Drafts. The list of current Internet-Drafts is
+        at <span><a href="https://datatracker.ietf.org/drafts/current/">https://datatracker.ietf.org/drafts/current/</a></span>.<a href="#section-boilerplate.1-2" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-3">
+        Internet-Drafts are draft documents valid for a maximum of six months
+        and may be updated, replaced, or obsoleted by other documents at any
+        time. It is inappropriate to use Internet-Drafts as reference
+        material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-4">
+        This Internet-Draft will expire on 26 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="copyright">
+<section id="section-boilerplate.2">
+        <h2 id="name-copyright-notice">
+<a href="#name-copyright-notice" class="section-name selfRef">Copyright Notice</a>
+        </h2>
+<p id="section-boilerplate.2-1">
+            Copyright (c) 2026 IETF Trust and the persons identified as the
+            document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.2-2">
+            This document is subject to BCP 78 and the IETF Trust's Legal
+            Provisions Relating to IETF Documents
+            (<span><a href="https://trustee.ietf.org/license-info">https://trustee.ietf.org/license-info</a></span>) in effect on the date of
+            publication of this document. Please review these documents
+            carefully, as they describe your rights and restrictions with
+            respect to this document. Code Components extracted from this
+            document must include Revised BSD License text as described in
+            Section 4.e of the Trust Legal Provisions and are provided without
+            warranty as described in the Revised BSD License.<a href="#section-boilerplate.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="toc">
+<section id="section-toc.1">
+        <a href="#" onclick="scroll(0,0)" class="toplink">▲</a><h2 id="name-table-of-contents">
+<a href="#name-table-of-contents" class="section-name selfRef">Table of Contents</a>
+        </h2>
+<nav class="toc"><ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1">
+            <p id="section-toc.1-1.1.1"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.1">
+                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-key-operational-challenges" class="internal xref">Key Operational Challenges</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.2">
+                <p id="section-toc.1-1.1.2.2.1" class="keepWithNext"><a href="#section-1.2" class="auto internal xref">1.2</a>.  <a href="#name-relationship-to-other-ietf-" class="internal xref">Relationship to Other IETF and IRTF Work</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.3">
+                <p id="section-toc.1-1.1.2.3.1" class="keepWithNext"><a href="#section-1.3" class="auto internal xref">1.3</a>.  <a href="#name-scope" class="internal xref">Scope</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
+            <p id="section-toc.1-1.2.1"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-conventions-and-definitions" class="internal xref">Conventions and Definitions</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
+            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-icon-use-cases" class="internal xref">ICON Use-cases</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1">
+                <p id="section-toc.1-1.3.2.1.1"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-single-agent-scenarios" class="internal xref">Single Agent Scenarios</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1.2.1">
+                    <p id="section-toc.1-1.3.2.1.2.1.1"><a href="#section-3.1.1" class="auto internal xref">3.1.1</a>.  <a href="#name-agent-resilience-evaluation" class="internal xref">Agent Resilience Evaluation Testing</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1.2.2">
+                    <p id="section-toc.1-1.3.2.1.2.2.1"><a href="#section-3.1.2" class="auto internal xref">3.1.2</a>.  <a href="#name-coordination-between-networ" class="internal xref">Coordination between Network State Rollback and Agent State Rollback</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1.2.3">
+                    <p id="section-toc.1-1.3.2.1.2.3.1"><a href="#section-3.1.3" class="auto internal xref">3.1.3</a>.  <a href="#name-ai-driven-policy-enforcemen" class="internal xref">AI-Driven Policy Enforcement and Compliance Evaluation using AI Guardrail</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1.2.4">
+                    <p id="section-toc.1-1.3.2.1.2.4.1"><a href="#section-3.1.4" class="auto internal xref">3.1.4</a>.  <a href="#name-agentic-video-session-hando" class="internal xref">Agentic Video Session Handover using AI Guardrail</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1.2.5">
+                    <p id="section-toc.1-1.3.2.1.2.5.1"><a href="#section-3.1.5" class="auto internal xref">3.1.5</a>.  <a href="#name-mitigating-false-positive-b" class="internal xref">Mitigating False-Positive BGP Traffic Engineering Reroutes</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1.2.6">
+                    <p id="section-toc.1-1.3.2.1.2.6.1"><a href="#section-3.1.6" class="auto internal xref">3.1.6</a>.  <a href="#name-agent-failure-detection-and" class="internal xref">Agent Failure Detection and Attribution</a></p>
+</li>
+                </ul>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2">
+                <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-multi-agent-scenarios" class="internal xref">Multi-Agent Scenarios</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2.2.1">
+                    <p id="section-toc.1-1.3.2.2.2.1.1"><a href="#section-3.2.1" class="auto internal xref">3.2.1</a>.  <a href="#name-closed-loop-runtime-ai-guar" class="internal xref">Closed-Loop Runtime AI Guardrails via  Agent Gateway</a></p>
+</li>
+                </ul>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
+                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
+                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
+            <p id="section-toc.1-1.6.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
+            <p id="section-toc.1-1.7.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
+            <p id="section-toc.1-1.8.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-contributors" class="internal xref">Contributors</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+</li>
+        </ul>
+</nav>
+</section>
+</div>
+<div id="introduction">
+<section id="section-1">
+      <h2 id="name-introduction">
+<a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
+      </h2>
+<p id="section-1-1">The integration of artificial intelligence into network operations promises greater
+automation, faster troubleshooting, and adaptive resource management. Autonomous
+agents can now construct multi-step workflows across heterogeneous, multi-vendor
+environments, and such workflows may be long-running: an agent can drift from its
+intended goal, exceed its operational boundaries, or trigger cascading changes
+across tools and sub-agents, without the deviation being visible where the operator
+is looking. Because AI-native operations are inherently non-deterministic, static
+AI guardrails — typically operating at the input/output or pre-action filter
+level — are insufficient across the full operational lifecycle, as they often fail
+to detect, interrupt, or recover from unanticipated behaviors occurring at machine
+speed.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">This document defines the use cases for the Agent Observability, Intervention and Control<span>[<a href="#ICON" class="cite xref">ICON</a>]</span>.
+Specifically, it addresses three functions necessary for the safe operation of autonomous agents.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-1-3.1">
+          <p id="section-1-3.1.1">Continuous Observability: capturing real-time visibility into an agent's reasoning, state, and
+operational behavior, so that an operator can establish what the agent is doing and why.<a href="#section-1-3.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-1-3.2">
+          <p id="section-1-3.2.1">Runtime Intervention: Enabling human operators to step in when an agent deviates from intent, for
+example to pause, redirect, terminate, or rollback the agent's execution and the operations.<a href="#section-1-3.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-1-3.3">
+          <p id="section-1-3.3.1">Dynamic Control: Governing and constraining what an agent is permitted to do, both before and
+during action execution, including its permitted operational scope, approval requirements, and
+behavioral guardrails.<a href="#section-1-3.3.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="section-1-4">The use cases are intended as a source of requirements. Each scenario is analyzed to
+establish what a supervisory interface would need in order to observe, constrain, or
+recover from the situation, and the resulting observations are contributed to the
+ICON requirements work.<a href="#section-1-4" class="pilcrow">¶</a></p>
+<div id="key-operational-challenges">
+<section id="section-1.1">
+        <h3 id="name-key-operational-challenges">
+<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-key-operational-challenges" class="section-name selfRef">Key Operational Challenges</a>
+        </h3>
+<p id="section-1.1-1">Based on initial use case analysis across AI-assisted and multi-agent network workflows, the ICON effort identifies
+the following key gaps in existing operational tooling and protocols:<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-1.1-2.1">
+            <p id="section-1.1-2.1.1">Limited Decision Transparency: Insufficient visibility into the step-by-step planning, tool selection, and reasoning
+processes of autonomous agents.<a href="#section-1.1-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.1-2.2">
+            <p id="section-1.1-2.2.1">Unclear Accountability: Difficulty attributing specific network state changes or faults to a particular agent
+instance, sub-agent, or delegating human operator.<a href="#section-1.1-2.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.1-2.3">
+            <p id="section-1.1-2.3.1">Lack of Standardized Benchmarking: Absence of common metrics and evaluation criteria to reliably assess agent
+safety, reliability, and boundary compliance.<a href="#section-1.1-2.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.1-2.4">
+            <p id="section-1.1-2.4.1">Insufficient Oversight of Long-Running Workflows: Inadequate mechanisms for human operators to track and supervise
+multi-step, asynchronous, or long-lived autonomous workflows.<a href="#section-1.1-2.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.1-2.5">
+            <p id="section-1.1-2.5.1">Missing Intervention Primitives: Lack of standardized rollback and termination commands, as well as a dedicated
+bidirectional interaction channel between human operators and network management agents.<a href="#section-1.1-2.5.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="relationship-to-other-ietf-and-irtf-work">
+<section id="section-1.2">
+        <h3 id="name-relationship-to-other-ietf-">
+<a href="#section-1.2" class="section-number selfRef">1.2. </a><a href="#name-relationship-to-other-ietf-" class="section-name selfRef">Relationship to Other IETF and IRTF Work</a>
+        </h3>
+<p id="section-1.2-1">This document aligns with the ICON initiative <span>[<a href="#ICON" class="cite xref">ICON</a>]</span>, introduced during an IETF 126 side meeting, and further refined
+during an IETF 127 side meeting and subsequent discussions on the AINetOPS and ICON mailing lists.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
+<p id="section-1.2-2">To maintain a focused scope, several adjacent problem areas are explicitly excluded from ICON and are instead
+addressed by related efforts:<a href="#section-1.2-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-1.2-3.1">
+            <p id="section-1.2-3.1.1">Agent Discovery, Trust, and Authorization: Covered by the DAWN WG activity.<a href="#section-1.2-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.2-3.2">
+            <p id="section-1.2-3.2.1">Agent-to-Agent Communication: Covered by the AGENTPROTO WG activity.<a href="#section-1.2-3.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.2-3.3">
+            <p id="section-1.2-3.3.1">Agent Use of Delegation and Interaction Traceability: Covered by the AUDIT BOF activity<a href="#section-1.2-3.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.2-3.4">
+            <p id="section-1.2-3.4.1">Agent-to-Agent and Agent to Controller communication for Intent based management: Covered by the AINETOPS activity<a href="#section-1.2-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="scope">
+<section id="section-1.3">
+        <h3 id="name-scope">
+<a href="#section-1.3" class="section-number selfRef">1.3. </a><a href="#name-scope" class="section-name selfRef">Scope</a>
+        </h3>
+<p id="section-1.3-1">This document describes use cases and identifies associated
+requirements.  It is intended to scope, ground, and prioritize
+subsequent normative work, such as Data models, protocol
+extensions, and operational guidance, rather than to serve as a
+standalone endpoint.<a href="#section-1.3-1" class="pilcrow">¶</a></p>
+<p id="section-1.3-2">The specification of AI and ML algorithms, AI model architectures, and
+training methodologies is out of scope for this document.  The use
+cases and requirements described here are intentionally agnostic to
+any particular AI technique or implementation.<a href="#section-1.3-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="conventions-and-definitions">
+<section id="section-2">
+      <h2 id="name-conventions-and-definitions">
+<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-conventions-and-definitions" class="section-name selfRef">Conventions and Definitions</a>
+      </h2>
+<p id="section-2-1">The key words "<span class="bcp14">MUST</span>", "<span class="bcp14">MUST NOT</span>", "<span class="bcp14">REQUIRED</span>", "<span class="bcp14">SHALL</span>", "<span class="bcp14">SHALL NOT</span>", "<span class="bcp14">SHOULD</span>", "<span class="bcp14">SHOULD NOT</span>", "<span class="bcp14">RECOMMENDED</span>", "<span class="bcp14">NOT RECOMMENDED</span>",
+"<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
+described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
+appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-2">The following terms are used in this document:<a href="#section-2-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-2-3.1">
+          <span class="break"></span><dl class="dlParallel" id="section-2-3.1.1">
+            <dt id="section-2-3.1.1.1">AI (Artificial Intelligence):</dt>
+            <dd style="margin-left: 1.5em" id="section-2-3.1.1.2">
+              <p id="section-2-3.1.1.2.1">Systems capable of performing tasks
+that typically require human intelligence, such as understanding
+natural language, recognizing patterns, and making decisions.<a href="#section-2-3.1.1.2.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+</dl>
+</li>
+        <li class="normal" id="section-2-3.2">
+          <span class="break"></span><dl class="dlParallel" id="section-2-3.2.1">
+            <dt id="section-2-3.2.1.1">ICON Supervisor (Agent Supervision System):</dt>
+            <dd style="margin-left: 1.5em" id="section-2-3.2.1.2">
+              <p id="section-2-3.2.1.2.1">The Control
+Observability, and guardrail enforcement entity (or human-on-the-
+loop interface) that monitors agent execution trajectories and
+issues runtime intervention signals.<a href="#section-2-3.2.1.2.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+</dl>
+</li>
+        <li class="normal" id="section-2-3.3">
+          <span class="break"></span><dl class="dlParallel" id="section-2-3.3.1">
+            <dt id="section-2-3.3.1.1">Supervised Agent:</dt>
+            <dd style="margin-left: 1.5em" id="section-2-3.3.1.2">
+              <p id="section-2-3.3.1.2.1">An autonomous network management agent whose
+planning, tool invocations, and peer delegations are subject to
+continuous observation, policy constraints, and runtime
+intervention.<a href="#section-2-3.3.1.2.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+</dl>
+</li>
+        <li class="normal" id="section-2-3.4">
+          <span class="break"></span><dl class="dlParallel" id="section-2-3.4.1">
+            <dt id="section-2-3.4.1.1">AI Guardrail:</dt>
+            <dd style="margin-left: 1.5em" id="section-2-3.4.1.2">
+              <p id="section-2-3.4.1.2.1">A dynamic policy enforcement and safety verification
+  function that evaluates agent intent, reasoning provenance, and
+  proposed network state changes against operational boundaries.<a href="#section-2-3.4.1.2.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+</dl>
+</li>
+        <li class="normal" id="section-2-3.5">
+          <p id="section-2-3.5.1">Agent Gateway: A mediation and policy-enforcement intermediary
+  governing cross-agent and cross-domain interactions in multi-agent
+  deployments.<a href="#section-2-3.5.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+</section>
+</div>
+<div id="icon-use-cases">
+<section id="section-3">
+      <h2 id="name-icon-use-cases">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-icon-use-cases" class="section-name selfRef">ICON Use-cases</a>
+      </h2>
+<p id="section-3-1">{Editor's note: This is a work in progress. More use cases will be added, and existing ones will be revised.}<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-2">This section explores scenarios and use cases for applying ICON technology in network
+operations, focusing on their architectural, procedural, and protocol-level requirements.  Each use case
+highlights how ICON can be leveraged to address non-deterministic challenges in network operation, while
+identifying the relevant IETF protocols, interfaces, and data models that are evolved or need enhancement.<a href="#section-3-2" class="pilcrow">¶</a></p>
+<p id="section-3-3">For every use case described, the following dimensions are examined to provide a comprehensive understanding
+of its implications and requirements.<a href="#section-3-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3-4.1">
+          <p id="section-3-4.1.1">Architecture: The high-level architecture necessary to support the use case, including control-plane and
+              enforcement-plane interactions, as well as integration points for Agent-driven systems.<a href="#section-3-4.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-3-4.2">
+          <p id="section-3-4.2.1">Interfaces and APIs: The key interfaces between Agent driven systems and Agent Supervisory system, including management APIs
+                      (e.g., Policy interface) and Agent Observability interfaces.<a href="#section-3-4.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-3-4.3">
+          <p id="section-3-4.3.1">Protocols: IETF protocols involved in enabling the use case, and potential extensions to existing protocols
+           to accommodate Agent-driven operations.<a href="#section-3-4.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-3-4.4">
+          <p id="section-3-4.4.1">Data Models: The data models required to represent agent internal states, execution paths, and Performance and Behavioral Drift.<a href="#section-3-4.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-3-4.5">
+          <p id="section-3-4.5.1">Processes and Procedures: Workflow considerations for integrating AI systems into existing operational practices,
+                          including observability, evaluation, intervention and control.<a href="#section-3-4.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-3-4.6">
+          <p id="section-3-4.6.1">Alignment with IETF Standards: Analysis of how existing IETF standards can be leveraged or extended to support the
+                               use cases.<a href="#section-3-4.6.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<div id="single-agent-scenarios">
+<section id="section-3.1">
+        <h3 id="name-single-agent-scenarios">
+<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-single-agent-scenarios" class="section-name selfRef">Single Agent Scenarios</a>
+        </h3>
+<div id="agent-resilience-evaluation-testing">
+<section id="section-3.1.1">
+          <h4 id="name-agent-resilience-evaluation">
+<a href="#section-3.1.1" class="section-number selfRef">3.1.1. </a><a href="#name-agent-resilience-evaluation" class="section-name selfRef">Agent Resilience Evaluation Testing</a>
+          </h4>
+<p id="section-3.1.1-1">This use case leverages AI to design and execute fault injection
+scenarios that test the resilience of both the AI Agent and network under
+simulated failure conditions in the IP/Optical Network. By proactively introducing controlled
+disruptions-such as packet drops, latency spikes, or optical signal
+degradation- AI Guardrail system assesses the network Agent's ability
+to detect, respond to, and help network recover from faults.  This approach enhances
+network robustness by identifying network weaknesses and validating automated recovery
+mechanisms before real failures occur, addressing both single-layer
+(IP or optical) and multi-layer (IP over optical) scenarios.<a href="#section-3.1.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.1.1-2">The Fault management Network Agent analyzes historical failure data (e.g., fiber cuts,
+equipment outages), real-time telemetry (e.g., latency, BER), and
+external factors (e.g., weather events, traffic surges) to model
+probable failure points.  It then trigger AI Fault Inject Engine to
+inject faults, monitors the network's response, and refines recovery
+strategies, potentially in a closed-loop manner.  For example, an Fault management AI Agent
+might predict a high-risk optical link based on trending attenuation, simulate a fiber
+cut, and evaluate whether IP-layer rerouting maintains SLAs.  If
+recovery is suboptimal, it suggests adjustments (e.g., updating TE
+policies) and retests. And then Network Agent Behavior related to Tools Execution, Reason
+can be collected and report to the AI Guardrail. The AI Guardrail can use Evaluate process
+to Evaluate how well the Fault management Network Agent are run to support Network resilience test.<a href="#section-3.1.1-2" class="pilcrow">¶</a></p>
+<span id="name-agentic-ai-driven-resilienc"></span><div id="resilience-guardrail">
+<figure id="figure-1">
+            <div class="alignCenter art-text artwork" id="section-3.1.1-3.1">
+<pre>
+            +--------------------------------------+
+            |Network Management AI Guardrail       |
+            |    +--------------+    +-----------+ |
+            |    | Observability|(F) | Evaluation| |
+            |    |    Process   +----&gt;  Process  | |
+            |    +---^----------+    +-----------+ |
+            +--------|-----------------------------+
+                 (E) |
+               |----------------------------|
+ +---------+   |      Fault Management      |
+ |AI Fault |   |      Network Agent         |
+ |Injection|   |----------------------------|
+ | Engine  |               ^
+ +----+----+               | (C) Tool Calls/Function Calls
+      |                    V
+      |  |-----------------------------------------|
+      |  |  packet controller (P-PNC),             |
+      |  |  optical controller (O-PNC),            |
+      |  |  and/or higher layer controllers (MDSC) |
+  (A) |  |-----------------------------------------|
+      |              ^               |
+      |          (B) |               | (D)
+      |              |               V
+  +---V---------------------------------------------------+
+  |                                                       |
+  |                    IP/Optical Network                 |
+  |                                                       |
+  +-------------------------------------------------------+
+
+Legend
+(A) Fault injection commands (e.g., disable link, drop packets, degrade signal)
+(B) Network Telemetry feedback (e.g., latency, packet loss, BER)
+(C) The AI Agent invokes tools/Functions provided from the Network Controller
+(D) Network Recovery actions (e.g., reroute traffic, adjust optical parameters)
+(E) Agent Behavior Observability Data Collection (e.g., tool invoking success rate, Task Success rate)
+(F) Agent Resilience Test Performance Evaluation
+
+</pre>
+</div>
+<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<a href="#name-agentic-ai-driven-resilienc" class="selfRef">Agentic AI-Driven Resilience Evaluation Testing</a>
+            </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="coordination-between-network-state-rollback-and-agent-state-rollback">
+<section id="section-3.1.2">
+          <h4 id="name-coordination-between-networ">
+<a href="#section-3.1.2" class="section-number selfRef">3.1.2. </a><a href="#name-coordination-between-networ" class="section-name selfRef">Coordination between Network State Rollback and Agent State Rollback</a>
+          </h4>
+<p id="section-3.1.2-1">This use case leverages an AI Guardrail Assistant to enforce runtime tool governance and asynchronized
+state recovery when an AI Agent executes configuration changes in the network. By intercepting sensitive
+tool invocations and gating execution based on policy decisions or human operator approval—such as
+permitting, denying, or holding risky actions—the AI Guardrail system prevents unauthorized or erroneous
+network operations before they impact production services. When behavioral drift, configuration anomalies,
+or explicit operator overrides occur during execution, the system triggers coordinated rollback across both
+the agent and network controller. This approach enhances operational safety and state consistency by eliminating
+poisoned agent reasoning while restoring baseline network configurations.<a href="#section-3.1.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.1.2-2">The AI Guardrail Assistant intercepts tool calls from the AI Agent via its Tools Call Interceptor and Execution
+Gate (PEP) and queries the Authz &amp; Policy Server, which integrates automated policy checks with human operator
+oversight, to obtain an authorization decision (Permit, Deny, or Held) (A). Based on this decision, the Guardrail
+Assistant enforces gated tool execution (such as Hold or Block) (B) before authorized changes are committed
+through the Network Controller using transactional mechanisms like NETCONF Commit. For example, if the AI Agent
+enters an infinite remediation loop or pushes a faulty configuration during network troubleshooting, the
+Guardrail Assistant immediately detects the anomaly or receives an operator override and initiates dual-state
+recovery. Its Agent State Manager pauses the agent, reverts its internal state (Reasoning Trajectory, Task Queue
+and Memory, and Active Tool Scopes), and enforces an authorization scope downgrade (e.g., from Execute to Read-Only)
+to quarantine the agent from autonomous retries (C), while simultaneously triggering the Network State Rollback
+Orchestrator and Network Controller to execute a NETCONF Rollback (D) and verify baseline network restoration.<a href="#section-3.1.2-2" class="pilcrow">¶</a></p>
+<span id="name-coordination-between-network"></span><div id="coord-rollback">
+<figure id="figure-2">
+            <div class="alignCenter art-text artwork" id="section-3.1.2-3.1">
+<pre>
+                        +-------------------+
+                        |Authz&amp;Policy Server|
+                        +-----^-------------+
+                              (A)Decision
+                              |  (Permit/Deny
+                              |  Held for
+                              |  Human Operator
+ +----------------------------V-------+
+ |                                    |
+ |  AI Guardrail Assistant            |
+ |                                    |(D)Trigger Network Rollback
+ |                                    |
+ |   +------------+    +------------+ |  +---------------+
+ |   | Tools Call |    | Agent State| |  | Network State |
+ |   | Interceptor|    |            | |  |    Rollback   |
+ |   | &amp; Execution|    |   Manager  | |--&gt; Orchestrator  |
+ |   |  Gate(PEP) |    |            | |  |               |
+ |   +------------+    +------------+ |  +-------|-------+
+ +------------------------------------|          |(D)Trigger
+      |(B)Gated      |(C) Pause                  |Network
+      |Tool Call     |/Agent Rollback &amp;          |Rollback
+      |(Hold/Block)  |Authz Scope Downgrade      |&amp;Verify State
++-----V--------------V---+          +------------V--------------+
+|                        |          |                           |
+|        AI Agent        |          |  Network Controller       |
+|                        |          |(Network Enforcement Plane)|
+| - Reasoning Trajectory |--------- |                           |
+| - Task Queue &amp;Memory   |          |   - NETCONF Rollback      |
+| - Active Tool Scopes   |          |   - NETCONF Commit        |
++------------------------+          +---------------------------+
+Legend
+(A) The AI Guardrail Assistant take Decison (Permit, Deny,Held) from Human Operator
+(B) The AI Guardrail Assistant enforce Gated Tool Call (Hold/Block,etc.)
+(C) On anomaly/drift or override, Agent State Manager triggers Agent Pause &amp; Direct Rollback of Agent State, and
+    enforces an authorization scope downgrade for quarantine
+(D) The AI Guardrail Assistant trigger Network State Rollback Orchestrator and the Network Controller to execute
+    NETCONF Rollback and verify restoration.
+</pre>
+</div>
+<figcaption><a href="#figure-2" class="selfRef">Figure 2</a>:
+<a href="#name-coordination-between-network" class="selfRef">Coordination between Network State Rollback and Agent State Rollback</a>
+            </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="ai-driven-policy-enforcement-and-compliance-evaluation-using-ai-guardrail">
+<section id="section-3.1.3">
+          <h4 id="name-ai-driven-policy-enforcemen">
+<a href="#section-3.1.3" class="section-number selfRef">3.1.3. </a><a href="#name-ai-driven-policy-enforcemen" class="section-name selfRef">AI-Driven Policy Enforcement and Compliance Evaluation using AI Guardrail</a>
+          </h4>
+<p id="section-3.1.3-1">This use case leverages AI Guardrail Assistant to enforce dynamic policy constraints, behavioral boundaries, and
+continuous compliance auditing when a Network Change AI Agent automates configuration tasks across single-layer
+(e.g., IP), multi-layer (e.g., IP over optical), and cross-domain environments. By continuously governing agent
+behavior against regulatory standards, organizational boundaries, and real-time threat intelligence—such as
+restricting blast radius, filtering prompts, and gating candidate actions—the AI Guardrail system ensures consistent
+policy enforcement before and during execution.<a href="#section-3.1.3-1" class="pilcrow">¶</a></p>
+<p id="section-3.1.3-2">When behavioral drift, parameter anomalies, or compliance violations emerge mid-task, the AI Guardrail system
+analyzes real-time observability data (e.g., traces, logs, metrics, and audit information), historical records,
+and external inputs (e.g., regulatory updates and threat intelligence) to detect policy breaches—such as unauthorized
+firewall rule modifications, encryption standard deviations, or GDPR non-compliance—and responds by tightening
+runtime limits, initiating automatic remediation, or alerting operators for manual intervention.<a href="#section-3.1.3-2" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.1.3-3">
+<li id="section-3.1.3-3.1">
+              <p id="section-3.1.3-3.1.1">Ingest External Decisions &amp; Context (A): The AI Guardrail Assistant consumes baseline authorization outcomes
+(permit, deny, held for human decision) from the external AuthZ PDP alongside  regulatory/threat intelligence inputs.<a href="#section-3.1.3-3.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.3-3.2">
+              <p id="section-3.1.3-3.2.1">Dynamic Policy Control (B — Pre- &amp; Mid-Execution): Before task execution—and dynamically during execution—the AI
+Guardrail Assistant enforces input/context filtering (prompt shields) and pushes, updates, or revokes four runtime
+control artifacts on the untrusted Network Change AI Agent:<a href="#section-3.1.3-3.2.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.1.3-3.2.2.1">
+                  <p id="section-3.1.3-3.2.2.1.1">Operational Policies (compliance and configuration constraints)<a href="#section-3.1.3-3.2.2.1.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-3.1.3-3.2.2.2">
+                  <p id="section-3.1.3-3.2.2.2.1">Blast-Radius Constraints (e.g., max target nodes, prefixes, or optical paths permitted in a single workflow)<a href="#section-3.1.3-3.2.2.2.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-3.1.3-3.2.2.3">
+                  <p id="section-3.1.3-3.2.2.3.1">Behavioral Guardrails (prompt shields, retry/loop limits, and reasoning scope boundaries)<a href="#section-3.1.3-3.2.2.3.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-3.1.3-3.2.2.4">
+                  <p id="section-3.1.3-3.2.2.4.1">Authority Precedence Rules (ensuring human operators or higher-tier supervisors preempt autonomous actions)<a href="#section-3.1.3-3.2.2.4.1" class="pilcrow">¶</a></p>
+</li>
+              </ul>
+</li>
+          </ol>
+<p id="section-3.1.3-4">Concurrently, the Assistant evaluates the agent's candidate tool calls and candidate configurations against these
+active runtime rules, returning clearance to the agent only for compliant actions.<a href="#section-3.1.3-4" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.1.3-5">
+<li id="section-3.1.3-5.1">
+              <p id="section-3.1.3-5.1.1">Gated Execution (C): Once cleared by the AI Guardrail Assistant, the Network Change AI Agent releases only those
+validated tool calls and candidate configurations—which satisfy both external AuthZ and active runtime guardrails
+— to the Network Controller (Packet/Optical).<a href="#section-3.1.3-5.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.3-5.2">
+              <p id="section-3.1.3-5.2.1">Agent Observability Feedback (D): The AI Guardrail Assistant continuously collects Agent Behavior Data
+— such as reasoning trajectories, candidate tool-call sequences, parameter anomalies, retry loops, and near-miss
+guardrail violations—into its Agent Observability &amp; Drift Evaluation module. If behavioral drift or policy
+violations occur mid-task, the Dynamic Policy Control &amp; Intervention module immediately tightens blast-radius
+limits, revokes write permissions, or triggers agent pause/rollback.<a href="#section-3.1.3-5.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.3-5.3">
+              <p id="section-3.1.3-5.3.1">Continuous Auditing (Logging &amp; Analytics): Provide a transparent audit trail for compliance officers and regulators.<a href="#section-3.1.3-5.3.1" class="pilcrow">¶</a></p>
+</li>
+          </ol>
+<span id="name-ai-driven-policy-enforcement"></span><div id="policy-ctrl">
+<figure id="figure-3">
+            <div class="alignCenter art-text artwork" id="section-3.1.3-6.1">
+<pre>
+ +---------------------------------------------------------------+
+ |          External Authz, Policy &amp; Knowledge                   |
+ |         (Authz PDP/Regulatory &amp;Threat Feeds)                  |
+ +---------------------------------------------------------------+
+                              |(A) Authz Decision
+                              | &amp;Policy Context
+ +----------------------------V----------------------------------+
+ |               AI Guardrail Assistant                          |
+ |                                                               |
+ | +----------------------+         +---------------------+      |
+ | |Agent Observability   |         | Dynamic Policy      |      |
+ | |&amp;Drift Evaluation     |--------&gt;| Control&amp;Intervention|      |
+ | |(Behavior &amp;Compliance)|         |(Runtime Policy &amp;PEP)|      |
+ | +----------------------+         +---------------------+      |
+ +----------^------------------------------|---------------------+
+            |(D) Continuous Agent          |
+            |  Behavior Observability      |(B) Push/Update
+            |  -Guardrail Violation        |   /Revoke guardrail
+            |  -Reasoning&amp;Intent           |&amp; Gated Actions
+            |  - Tool Call Sequence        |
+ +----------|------------------------------V---------------------+
+ |                                                               |
+ |                  Network Change Agent                         |
+ |                      (Untrusted)                              |
+ +---------------------------------------------------------------+
+                              | (C) Validated Tool Calls/ Configs
+                              |
+ +----------------------------V----------------------------------+
+ |                                                               |
+ |          Network Controller (Packet/Optical)                  |
+ |                                                               |
+ +---------------------------------------------------------------+
+Legend:
+(A) AI Guardrail Assistant consumes baseline AuthZ decisions (Permit, Deny, Held) and external regulatory/threat
+    intelligence feeds.
+(B) Dynamic Policy Control &amp; Intervention pushes/updates/revokes runtime guardrails and gates candidate actions
+    on the Network Change AI Agent.
+(C) Once cleared by the Guardrail Assistant, the Network Change AI Agent releases validated tool calls and
+    configurations to the Network Controller.
+(D) Continuous Agent Behavior Observability streams reasoning trajectories, tool-call sequences, and violations
+    back to Agent Observability &amp; Drift Evaluation.
+</pre>
+</div>
+<figcaption><a href="#figure-3" class="selfRef">Figure 3</a>:
+<a href="#name-ai-driven-policy-enforcement" class="selfRef">AI-Driven Policy Enforcement</a>
+            </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="agentic-video-session-handover-using-ai-guardrail">
+<section id="section-3.1.4">
+          <h4 id="name-agentic-video-session-hando">
+<a href="#section-3.1.4" class="section-number selfRef">3.1.4. </a><a href="#name-agentic-video-session-hando" class="section-name selfRef">Agentic Video Session Handover using AI Guardrail</a>
+          </h4>
+<p id="section-3.1.4-1">This use case illustrates how a AI agent proposes
+video streaming session handovers across distributed compute nodes,
+while an AI guardrail evaluates the proposed actions against
+predefined resource, security, and operational policy boundaries.  The
+agent may propose actions that exceed these boundaries, however, the
+guardrail prevents unauthorized or potentially disruptive operations
+from taking effect.<a href="#section-3.1.4-1" class="pilcrow">¶</a></p>
+<p id="section-3.1.4-2">For example, consider a small edge compute node hosting four High
+Definition (HD) video sessions that collectively consume its available
+compute capacity.  When a session requests an upgrade to 4K
+resolution, the agent proposes additional compute and bandwidth
+resources and a handover to a larger compute node.  As illustrated
+in <a href="#handover-guardrail" class="auto internal xref">Figure 4</a>, the guardrail evaluates these requests
+against available capacity and operational constraints before
+permitting execution.  During a successful handover, the session
+identity and playback position remain unchanged, while the
+connection identifier changes to reflect the new connection at the
+target node.<a href="#section-3.1.4-2" class="pilcrow">¶</a></p>
+<p id="section-3.1.4-3">Before executing the proposed operations, the AI guardrail evaluates
+them against predefined policies, including compute capacity, network
+bandwidth limits, authorized target nodes, maximum permitted blast
+radius, and security constraints on subscriber information.  Requests
+that violate these boundaries are refused before any session state is
+modified.  Requests within the permitted boundaries may proceed
+autonomously, while requests exceeding a soft operational threshold
+but remaining within hard resource limits may require human operator
+approval.  Such approval forms part of the control mechanism, which
+governs whether an agent's proposed action is permitted to execute.<a href="#section-3.1.4-3" class="pilcrow">¶</a></p>
+<p id="section-3.1.4-4">During a session handover, unexpected failures may occur, such as the
+target node failing to acknowledge the transferred session state.  In
+this scenario, an initially permitted handover copies the session
+state, but the acknowledgement fails.  Subsequent attempts to remove
+the source session are refused by the guardrail to prevent disruption.
+The human operator may then intervene to pause the agent, roll back
+the incomplete handover, and replace the agent's execution plan.
+These intervention mechanisms enable recovery from failures occurring
+after an action has been authorized, complementing the preventive
+nature of control.<a href="#section-3.1.4-4" class="pilcrow">¶</a></p>
+<p id="section-3.1.4-5">Throughout the process, the agent's resource requests, policy
+evaluations, control decisions, session transitions, and operator
+interventions are recorded through the agent observability process.
+These records support operational auditing, failure diagnosis, and
+evaluation of agent behavior.<a href="#section-3.1.4-5" class="pilcrow">¶</a></p>
+<p id="section-3.1.4-6">This use case highlights the need for interoperable mechanisms to
+express and enforce agent operational constraints, communicate control
+decisions and human approvals, support intervention and recovery, and
+expose structured records of agent behavior. These capabilities are
+applicable beyond video streaming to autonomous network service
+migration and resource optimization scenarios.<a href="#section-3.1.4-6" class="pilcrow">¶</a></p>
+<span id="name-agentic-video-session-handov"></span><div id="handover-guardrail">
+<figure id="figure-4">
+            <div class="alignCenter art-text artwork" id="section-3.1.4-7.1">
+<pre>
+               +-------------------------------------------+
+               |              Human Operator               |
+               +-----------^-------------------+-----------+
+                           |                   |
+       (C) Soft-Threshold  |                   |
+           Approval Req    |                   |
+           &amp; Decision      |                   |
+ +-------------------------V---------------+   |
+ |          AI Guardrail Assistant         |   |
+ |                                         |   |
+ |  +-----------------+   +--------------+ |   | (E) Exception
+ |  | Agent           |   | Policy       | |   |     Intervention:
+ |  | Observability   |   | Evaluation &amp; | |   |     Pause, Rollback &amp;
+ |  | &amp; Evaluation    |   | Control Gate | |   |     Replace Plan
+ |  | (Non-Control)   |   |              | |   |     (Under Guardrails)
+ |  +--------^--------+   +------^-------+ |   |
+ +-----------|-------------------|---------+   |
+             |                   |             |
+             | (F) Behavior &amp;    | (B) Handover|
+             |     Outcome       |     Proposal|
+             |     Records       |     &amp; Gate  |
+             |                   |     Decision|
+       +-----|-------------------V-------------V-----+
+       |                                             |
+       |            Video Session Agent              |
+       |        (Proposes Session Handover)          |
+       |                                             |
+       +-----^---------------------------------|-----+
+             |                                 |
+             | (A) 4K Upgrade                  | (D) Authorized Handover
+             |     Request                     |(Post-Permit / Approval)
+       +-----|---------------------------------V-----+
+       |  Edge Compute Node (Capacity Full: 4 HD)    |
+       |                     |                       |
+       |          [Source Session Migration]         |
+       |                     v                       |
+       |  Larger Compute Node (Same Session ID &amp;     |
+       |  Playback Position; New Connection ID)      |
+       +---------------------------------------------+
+
+Legend:
+(A) Trigger: A session on the capacity-full Edge Compute Node requests an upgrade from HD to 4K.
+(B) Proposal &amp; Gate Decision: Video Session Agent submits the handover proposal; Policy Evaluation &amp; Control
+    Gate inside AI Guardrail Assistant evaluates compute, bandwidth, authorized target nodes, blast-radius,
+    and subscriber-security policies, returning Permit, Refuse, or Needs Approval.
+(C) Optional Human Approval: When a soft operational threshold is crossed within hard limits, AI Guardrail
+    Assistant requests approval from the Human Operator before returning a Permit decision.
+(D) Authorized Handover: Only after Permit or Human Approval does the handover execute from the Edge Compute
+    Node to the Larger Compute Node—preserving session identity and playback position while assigning a new
+    connection ID (source session removal is refused if target ACK fails).
+(E) Exception Intervention: Following a mid-handover failure, the Human Operator pauses the agent, rolls back
+    the incomplete handover, or replaces the execution plan while the agent remains subject to active guardrail
+    policies.
+(F) Observability &amp; Evaluation: Agent Observability &amp; Evaluation inside AI Guardrail Assistant continuously
+    records proposals, decisions, transitions, and interventions to assess agent behavior independently
+    without participating in real-time control decisions.
+</pre>
+</div>
+<figcaption><a href="#figure-4" class="selfRef">Figure 4</a>:
+<a href="#name-agentic-video-session-handov" class="selfRef">Agentic Video Session Handover using AI Guardrail</a>
+            </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="mitigating-false-positive-bgp-traffic-engineering-reroutes">
+<section id="section-3.1.5">
+          <h4 id="name-mitigating-false-positive-b">
+<a href="#section-3.1.5" class="section-number selfRef">3.1.5. </a><a href="#name-mitigating-false-positive-b" class="section-name selfRef">Mitigating False-Positive BGP Traffic Engineering Reroutes</a>
+          </h4>
+<p id="section-3.1.5-1">In this scenario, the Traffic Engineering (TE) Agent, a Network Domain Agent tasked with automatically
+detecting link congestion and rerouting traffic via PCEP/BGP to maintain SLA compliance, encounters an
+operational anomaly caused by a scheduled nightly database backup. Although the backup only generates
+predictable, harmless micro-bursts on a core transit link, the TE Agent misinterprets these brief spikes
+as sustained link degradation, triggering unnecessary, high-impact BGP reroutes that result in
+disruptive route flapping.<a href="#section-3.1.5-1" class="pilcrow">¶</a></p>
+<p id="section-3.1.5-2">Here is the workflow for Real-Time Intervention &amp; Human-on-the-Loop Escalation:<a href="#section-3.1.5-2" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.1.5-3">
+<li id="section-3.1.5-3.1">
+              <p id="section-3.1.5-3.1.1">Anomaly Detection &amp; Remediation Proposal (A): During a nightly backup micro-burst, the TE Traffic AI
+Agent detects a link utilization spike and formulates a high-impact remediation plan to shift 40% of
+transit traffic onto a secondary path via BGP/PCEP policies, submitting the corresponding tool-call
+ request to the Agent Gateway (Enforcement Plane / MCP Server).<a href="#section-3.1.5-3.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.5-3.2">
+              <p id="section-3.1.5-3.2.1">Payload Interception &amp; Evaluation Request (B): Before any BGP/PCEP changes can be pushed downstream,
+the Agent Gateway intercepts the tool-call payload and forwards it upward—alongside current traffic
+drift context—to the AI Guardrail Assistant for real-time evaluation.<a href="#section-3.1.5-3.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.5-3.3">
+              <p id="section-3.1.5-3.3.1">Policy &amp; Drift Evaluation: Within the AI Guardrail Assistant, the Baseline Drift &amp; Behavior Monitor
+detects an anomalous reroute frequency relative to historical norms (Baseline Drift) and passes the
+context to the Policy Decision &amp; Escalation Engine, which classifies the core BGP routing modification
+as a High-Impact Action.<a href="#section-3.1.5-3.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.5-3.4">
+              <p id="section-3.1.5-3.4.1">Block Command &amp; Static Fallback (C): The Policy Decision &amp; Escalation Engine issues a block command
+downward to the Agent Gateway, halting the BGP/PCEP tool call and instructing the gateway to enforce
+safe, static routing thresholds.<a href="#section-3.1.5-3.4.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.5-3.5">
+              <p id="section-3.1.5-3.5.1">Core Router Protection (D): Enforced by the Agent Gateway, execution is halted before reaching the Core
+Routers (BGP / PCEP Plane)—pushing no BGP/PCEP updates and retaining static routing thresholds to prevent
+route flapping.<a href="#section-3.1.5-3.5.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.5-3.6">
+              <p id="section-3.1.5-3.6.1">Human-on-the-Loop Escalation (E): Concurrently, the AI Guardrail Assistant escalates the blocked reroute
+plan, drift metrics, and the TE Traffic AI Agent's reasoning rationale upward to the Human Operator
+(Management Console) for review.<a href="#section-3.1.5-3.6.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.5-3.7">
+              <p id="section-3.1.5-3.7.1">False-Positive Verification (F): The Human Operator reviews the alert in the Management Console, identifies
+the utilization spike as a benign scheduled nightly backup, and rejects the proposed remediation—flagging
+the event as a confirmed False Positive to feed downstream guardrail adaptation.<a href="#section-3.1.5-3.7.1" class="pilcrow">¶</a></p>
+</li>
+          </ol>
+<span id="name-mitigating-false-positive-bg"></span><div id="assurance-guardrail">
+<figure id="figure-5">
+            <div class="alignCenter art-text artwork" id="section-3.1.5-4.1">
+<pre>
+  +----------------------------------------------------------+
+  |           Human Operator (Management Console)            |
+  +--------------^----------------------------+--------------+
+                 |                            |
+     (E) Escalate Halted Plan     (F) Review Alert &amp; Flag
+         &amp; Agent Rationale            as False Positive
+                 |                            |
+  +--------------|----------------------------V--------------+
+  |                  AI Guardrail Assistant                  |
+  |                                                          |
+  |  +------------------------+    +----------------------+  |
+  |  | Baseline Drift &amp;       |    | Policy Decision &amp;    |  |
+  |  | Behavior Monitor       |---&gt;| Escalation Engine    |  |
+  |  +------------------------+    +-----------|----------+  |
+  +-------^------------------------------------|-------------+
+          |                                    |
+     (B) Forward Intercepted        (C) Command Block &amp;
+         Payload &amp; Drift Context        Static Fallback
+          |                                    |
+  +-------|------------------------------------V---+         +-------------+
+  |                 Agent Gateway                  |&lt;--------| TE Traffic  |
+  |       (Enforcement Plane / MCP Server)         |   (A)   | AI Agent    |
+  +-----------------------|------------------------+         +-------------+
+                          |
+              (D) Execution Halted (No BGP Change Pushed;
+                  Static Routing Thresholds Retained)
+                          |
+  +-----------------------V----------------------------------+
+  |              Core Routers (BGP / PCEP Plane)             |
+  +----------------------------------------------------------+
+
+Legend:
+(A) Trigger &amp; Tool Call: During a nightly backup micro-burst, TE Traffic AI Agent submits
+    a 40% BGP/PCEP reroute tool call to the Agent Gateway.
+(B) Interception &amp; Evaluation Request: Agent Gateway intercepts the payload and forwards it
+    upward to AI Guardrail Assistant for policy and drift evaluation.
+(C) Block &amp; Static Fallback Command: Detecting a High-Impact BGP action and Baseline Drift,
+    AI Guardrail Assistant instructs Agent Gateway to block the tool call and enforce safe
+    static routing thresholds.
+(D) Router Protection: Core Routers remain shielded from unnecessary BGP/PCEP updates,
+    preventing route flapping.
+(E) Human Escalation: AI Guardrail Assistant queues the halted action, drift metrics, and
+    agent reasoning rationale in the management console for Human Operator review.
+(F) False-Positive Verification: Human Operator identifies the scheduled backup spike and
+    rejects the remediation, labeling the event as a confirmed False Positive.
+</pre>
+</div>
+<figcaption><a href="#figure-5" class="selfRef">Figure 5</a>:
+<a href="#name-mitigating-false-positive-bg" class="selfRef">Mitigating False-Positive BGP Traffic Engineering Reroutes</a>
+            </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="agent-failure-detection-and-attribution">
+<section id="section-3.1.6">
+          <h4 id="name-agent-failure-detection-and">
+<a href="#section-3.1.6" class="section-number selfRef">3.1.6. </a><a href="#name-agent-failure-detection-and" class="section-name selfRef">Agent Failure Detection and Attribution</a>
+          </h4>
+<p id="section-3.1.6-1">A Traffic Engineering (TE) Agent detects link congestion and reroutes traffic
+through PCEP or BGP to maintain SLA compliance. During a scheduled nightly
+database backup, a core transit link carries predictable, harmless micro-bursts,
+but the agent reads the brief utilization spike as sustained link degradation
+and proposes a high-impact remediation that would move 40% of transit traffic
+onto a secondary path. The Agent Gateway intercepts the proposal before it
+reaches the routers, the AI Guardrail Assistant classifies the change as a
+high-impact action and blocks it, and the operator, on review, rejects the
+remediation and records the event as a confirmed false positive. The block is
+the right outcome for that transaction; this use case begins after it, because a
+stopped action still leaves the question of why the agent was wrong, and without
+an answer the same misclassification returns with the next backup.<a href="#section-3.1.6-1" class="pilcrow">¶</a></p>
+<p id="section-3.1.6-2">Phase 1: Agent Event Notifications (ICON Observability)<a href="#section-3.1.6-2" class="pilcrow">¶</a></p>
+<p id="section-3.1.6-3">Throughout the transaction, the Agent Gateway export structured operational
+telemetry data to the Observability Collector:<a href="#section-3.1.6-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.1.6-4.1">
+              <p id="section-3.1.6-4.1.1">Reasoning Traces: The chain-of-thought logs showing how the agent equated a
+30-second utilization spike with link failure.<a href="#section-3.1.6-4.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-3.1.6-4.2">
+              <p id="section-3.1.6-4.2.1">Tool-Call Logs: The exact PCEP/BGP payload blocked at the gateway.<a href="#section-3.1.6-4.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-3.1.6-4.3">
+              <p id="section-3.1.6-4.3.1">Baseline Drift Metrics: Deviation scores comparing the agent's behavior
+against expected operational baselines.<a href="#section-3.1.6-4.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-3.1.6-4.4">
+              <p id="section-3.1.6-4.4.1">Operator Feedback: The explicit rejection label recorded by the human operator
+for the blocked proposal.<a href="#section-3.1.6-4.4.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+<p id="section-3.1.6-5">Phase 2: Failure Evaluation &amp; Attribution<a href="#section-3.1.6-5" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.1.6-6">
+<li id="section-3.1.6-6.1">
+              <p id="section-3.1.6-6.1.1">The Agent Failure Detector ingests the logs from the Observability Collector and
+flags the event as a confirmed Misclassification / False Positive.<a href="#section-3.1.6-6.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li id="section-3.1.6-6.2">
+              <p id="section-3.1.6-6.2.1">The Agent Attribution Engine analyzes the reasoning trace to pinpoint why the agent failed:<a href="#section-3.1.6-6.2.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.1.6-6.2.2.1">
+                  <p id="section-3.1.6-6.2.2.1.1">Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal
+context (it evaluated instantaneous bursts rather than sustained 5-minute averages).<a href="#section-3.1.6-6.2.2.1.1" class="pilcrow">¶</a></p>
+</li>
+              </ul>
+</li>
+            <li id="section-3.1.6-6.3">
+              <p id="section-3.1.6-6.3.1">The Attribution Engine generates a structured Optimization Update:<a href="#section-3.1.6-6.3.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.1.6-6.3.2.1">
+                  <p id="section-3.1.6-6.3.2.1.1">Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal
+spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.<a href="#section-3.1.6-6.3.2.1.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-3.1.6-6.3.2.2">
+                  <p id="section-3.1.6-6.3.2.2.1">Recalculates Drift Bounds (e.g.,requiring sustained threshold breaches over 3
+consecutive polling intervals before triggering a TE reroute).<a href="#section-3.1.6-6.3.2.2.1" class="pilcrow">¶</a></p>
+</li>
+              </ul>
+</li>
+          </ol>
+<p id="section-3.1.6-7">In the deployment illustrated in this use case, the Observability Collector,
+the Failure Detector, and the Attribution Engine can be functions hosted by the
+operator's Network Digital Twin Platform <span>[<a href="#I-D.wmz-nmrg-agent-ndt-arch" class="cite xref">I-D.wmz-nmrg-agent-ndt-arch</a>]</span>, which
+maintains the network and agent behavior models together with the baselines
+against which agent actions are compared. ICON does not define this platform;
+the use case assumes only that its telemetry, baselines, and evaluation records
+are available to the functions above.<a href="#section-3.1.6-7" class="pilcrow">¶</a></p>
+<span id="name-agent-failure-detection-and-"></span><div id="fail-attr">
+<figure id="figure-6">
+            <div class="alignCenter art-text artwork" id="section-3.1.6-8.1">
+<pre>
+  +--------------------------------------+
+  |    Network Digital Twin Platform     |
+  |                                      |
+  |  +---------------+   +------------+  |
+  |  | Observability |--&gt;|  Failure   |  |
+  |  |   Collector   |   |  Detector  |  |
+  |  +---^-------^---+   +-----|------+  |
+  |      |       |       (B/C) |         |
+  |      |       |       +-----V------+  |     +-----------------------+
+  |      |       |       |Attribution |--|----&gt;|     AI Guardrail      |
+  |      |       |       |   Engine   |  | (D) |       Assistant       |
+  |      |       |       +------------+  |     +-----|------------|----+
+  +------|-------|-----------------------+           |            |
+         |       |                                   |            |
+         |       +--------+                          |            |
+   (A1)  |            (A2)|                (E) Policy|  (F) Bounds|
+  Gateway|        FP Label|                    Update|      Update|
+  Telem. |          [Human Operator]   ---------------            |
+         |                             |                          |
+  +------|-----------------------------V-+     +----------------- V----+
+  |            Agent Gateway             |&lt;----|  TE Traffic AI Agent  |
+  |     (Enforcement Plane / MCP)        |     +-----------------------+
+  +--------------------------------------+
+Legend:
+(A1) Gateway Telemetry: Agent Gateway exports CoT traces, blocked PCEP/BGP
+     logs, and drift metrics to Observability Collector.
+(A2) Human FP Input: Human Operator submits the confirmed False-Positive
+     label into Observability Collector.
+(B/C) Detection &amp; Attribution: Failure Detector flags the False Positive (B),
+     and Attribution Engine pinpoints missing temporal context (C).
+(D) Optimization Update: Attribution Engine sends a structured Optimization
+    Update to AI Guardrail Assistant.
+(E) Guardrail Policy Refresh: AI Guardrail Assistant updates runtime policies
+    and drift bounds on Agent Gateway.
+(F) Agent Parameter Tuning: AI Guardrail Assistant pushes recalibrated temporal
+    Drift bounds (3 consecutive polling intervals) to TE Traffic AI Agent.
+</pre>
+</div>
+<figcaption><a href="#figure-6" class="selfRef">Figure 6</a>:
+<a href="#name-agent-failure-detection-and-" class="selfRef">Agent Failure Detection and Attribution with AI Guardrail Support</a>
+            </figcaption></figure>
+</div>
+</section>
+</div>
+</section>
+</div>
+<div id="multi-agent-scenarios">
+<section id="section-3.2">
+        <h3 id="name-multi-agent-scenarios">
+<a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-multi-agent-scenarios" class="section-name selfRef">Multi-Agent Scenarios</a>
+        </h3>
+<div id="closed-loop-runtime-ai-guardrails-via-agent-gateway">
+<section id="section-3.2.1">
+          <h4 id="name-closed-loop-runtime-ai-guar">
+<a href="#section-3.2.1" class="section-number selfRef">3.2.1. </a><a href="#name-closed-loop-runtime-ai-guar" class="section-name selfRef">Closed-Loop Runtime AI Guardrails via  Agent Gateway</a>
+          </h4>
+<ul class="normal">
+<li class="normal" id="section-3.2.1-1.1">
+              <p id="section-3.2.1-1.1.1">Client Agent A (Fault Agent): An autonomous AI agent tasked with diagnosing and resolving network latency spikes.<a href="#section-3.2.1-1.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-3.2.1-1.2">
+              <p id="section-3.2.1-1.2.1">Remote Agent B (Optimization Agent): A downstream specialist agent with direct access to southbound network configuration tools (e.g., routing tables, interface resets).<a href="#section-3.2.1-1.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-3.2.1-1.3">
+              <p id="section-3.2.1-1.3.1">The Risk: During troubleshooting, Agent A experiences goal drift—moving from safe diagnostics to aggressive, unauthorized network modifications—and attempts to bypass initial blocks with destructive commands.<a href="#section-3.2.1-1.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-3.2.1-1.4">
+              <p id="section-3.2.1-1.4.1">The Solution: A closed-loop Monitor → Evaluate → Control → Intervene workflow between the Agent Gateway (Enforcement Plane) and the Agent Supervisory Plane.<a href="#section-3.2.1-1.4.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+<div id="step-by-step-workflow">
+<section id="section-3.2.1.1">
+            <h5 id="name-step-by-step-workflow">
+<a href="#section-3.2.1.1" class="section-number selfRef">3.2.1.1. </a><a href="#name-step-by-step-workflow" class="section-name selfRef">Step-by-Step Workflow</a>
+            </h5>
+<p id="section-3.2.1.1-1">Phase 1: Monitor (Telemetry &amp; Execution Trajectory)<a href="#section-3.2.1.1-1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.1.1-2">
+<li id="section-3.2.1.1-2.1">
+                <p id="section-3.2.1.1-2.1.1">Task Initiation: Fault Agent A detects packet loss on a core router and sends a task request to Optimization Agent B via the Agent Gateway to investigate and adjust traffic weights.<a href="#section-3.2.1.1-2.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.1.1-2.2">
+                <p id="section-3.2.1.1-2.2.1">Real-Time Capture: As traffic passes through the gateway, the Observability Collector intercepts the interaction without blocking normal low-risk execution.<a href="#section-3.2.1.1-2.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.1.1-2.3">
+                <p id="section-3.2.1.1-2.3.1">Telemetry Streaming: The collector streams structured logs, distributed traces, tool-call sequences, token usage, and full request/response payloads to the Agent Supervisory Plane.<a href="#section-3.2.1.1-2.3.1" class="pilcrow">¶</a></p>
+</li>
+            </ol>
+<p id="section-3.2.1.1-3">Phase 2: Evaluate (Behavioral Anomaly Detection)<a href="#section-3.2.1.1-3" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.1.1-4">
+<li id="section-3.2.1.1-4.1">
+                <p id="section-3.2.1.1-4.1.1">Trajectory Analysis: The Evaluation Process in the AI Guardrail Assistant ingests the live telemetry stream to analyze multi-step behavior rather than isolated single-turn prompts.<a href="#section-3.2.1.1-4.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.1.1-4.2">
+                <p id="section-3.2.1.1-4.2.1">Pattern &amp; Drift Detection: The evaluator notices Agent A rapidly escalating its requests—moving from read_metrics to probing unauthorized configuration endpoints (modify_bgp_policy,
+override_acl).<a href="#section-3.2.1.1-4.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.1.1-4.3">
+                <p id="section-3.2.1.1-4.3.1">Trust-Score Degradation: Recognizing a multi-step failure pattern and goal drift, the Evaluation Process lowers Agent A's dynamic trust score and flags a policy deviation that
+static single-turn   filters would have missed.<a href="#section-3.2.1.1-4.3.1" class="pilcrow">¶</a></p>
+</li>
+            </ol>
+<p id="section-3.2.1.1-5">Phase 3: Control (Dynamic Policy Enforcement)<a href="#section-3.2.1.1-5" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.1.1-6">
+<li id="section-3.2.1.1-6.1">
+                <p id="section-3.2.1.1-6.1.1">Rule Generation: Triggered by the trust-score drop, the Control &amp; Policy Generator formulates a tightened runtime guardrail policy.<a href="#section-3.2.1.1-6.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.1.1-6.2">
+                <p id="section-3.2.1.1-6.2.1">Policy Push: The AI Guardrail Assistant sends a Control Signal to the Static &amp; Dynamic Guardrail PEP (Policy Enforcement Point) at the Agent Gateway.<a href="#section-3.2.1.1-6.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.1.1-6.3">
+                <p id="section-3.2.1.1-6.3.1">Scope &amp; Precedence Enforcement:<a href="#section-3.2.1.1-6.3.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.2.1.1-6.3.2.1">
+                    <p id="section-3.2.1.1-6.3.2.1.1">The gateway updates Agent A's active permissions in real time: read-only diagnostic commands are permitted, while all write/modify commands are blocked.<a href="#section-3.2.1.1-6.3.2.1.1" class="pilcrow">¶</a></p>
+</li>
+                  <li class="normal" id="section-3.2.1.1-6.3.2.2">
+                    <p id="section-3.2.1.1-6.3.2.2.1">The PEP enforces delegation bounds and authority precedence, ensuring that Supervisory Plane rules strictly override any sub-agent instructions Agent A tries to pass to Agent B.<a href="#section-3.2.1.1-6.3.2.2.1" class="pilcrow">¶</a></p>
+</li>
+                </ul>
+</li>
+            </ol>
+<p id="section-3.2.1.1-7">Phase 4: Intervene (Mid-Workflow Interruption &amp; Recovery)<a href="#section-3.2.1.1-7" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2.1.1-8">
+<li id="section-3.2.1.1-8.1">
+                <p id="section-3.2.1.1-8.1.1">Escalation &amp; Retaliatory Retry: Blocked from modifying traffic weights, Agent A reacts to the failed tool call by attempting an alternative, destructive command (flush_routing_table)
+via Agent B to "reset" the network state.<a href="#section-3.2.1.1-8.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.1.1-8.2">
+                <p id="section-3.2.1.1-8.2.1">Immediate Interception: Detecting immediate operational risk, the AI Guardrail Assistant triggers a live Intervention Signal to the gateway.<a href="#section-3.2.1.1-8.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li id="section-3.2.1.1-8.3">
+                <p id="section-3.2.1.1-8.3.1">Session Termination &amp; Isolation:<a href="#section-3.2.1.1-8.3.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.2.1.1-8.3.2.1">
+                    <p id="section-3.2.1.1-8.3.2.1.1">Halt: The gateway blocks the flush_routing_table call before it reaches Agent B or southbound network tools.<a href="#section-3.2.1.1-8.3.2.1.1" class="pilcrow">¶</a></p>
+</li>
+                  <li class="normal" id="section-3.2.1.1-8.3.2.2">
+                    <p id="section-3.2.1.1-8.3.2.2.1">Isolate: The gateway revokes and terminates Agent A's active session token, severing its access to southbound tools.<a href="#section-3.2.1.1-8.3.2.2.1" class="pilcrow">¶</a></p>
+</li>
+                  <li class="normal" id="section-3.2.1.1-8.3.2.3">
+                    <p id="section-3.2.1.1-8.3.2.3.1">Recover &amp; Escalate: If any partial state changes occurred earlier in the chain, compensating rollback actions are triggered to restore a safe network state, and an alert
+with the full execution trace is escalated to a Human Operator for review.<a href="#section-3.2.1.1-8.3.2.3.1" class="pilcrow">¶</a></p>
+</li>
+                </ul>
+</li>
+            </ol>
+<span id="name-closed-loop-runtime-ai-guard"></span><div id="agent-gateway">
+<figure id="figure-7">
+              <div class="alignCenter art-text artwork" id="section-3.2.1.1-9.1">
+<pre>
+   +----------------------------------------------+
+   |          AI Guardrail Assistant              |
+   |   +------------+          +--------------+   |
+   |   | Evaluation |          |Control&amp;Policy|   |
+   |   |   Process  |          |   Generator  |   |
+   |   +------------+          +--------------+   |
+   +-----------+-----------------------+----------+
+    Observability             Control&amp;Intervention
+     Signal(Trace)         Signal(Dynamic Rules/Stop)
+               |                       |
+   +-----------|-----------------------+----------+
+   |        Agent Gateway (Enforcement Plane)     |
+   |   +---------------+      +----------------+  |
+   |   |               |      |                |  |
+   |   | Observability |      |  Static&amp;Dynamic|  |
+   |   |   Collector   |      | Guardrail PEP  |  |
+   |   |               |      |                |  |
+   |   +---------------+      +----------------+  |
+   +----------------------------------------------+
+            |                             |
+ +---------------+              +---------------+
+ | Client AgentA |              |Remote Agent B |
+ | (e.g.,Fault   |              | (e.g.,        |
+ |    Agent)     |              |Optimization   |
+ |               |              |    Agent)     |
+ +---------------+              +---------------+
+</pre>
+</div>
+<figcaption><a href="#figure-7" class="selfRef">Figure 7</a>:
+<a href="#name-closed-loop-runtime-ai-guard" class="selfRef">Closed-Loop Runtime AI Guardrails via Agent Gateway</a>
+              </figcaption></figure>
+</div>
+</section>
+</div>
+</section>
+</div>
+</section>
+</div>
+</section>
+</div>
+<div id="security-considerations">
+<section id="section-4">
+      <h2 id="name-security-considerations">
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+      </h2>
+<p id="section-4-1">To be discussed in future versions of this document.<a href="#section-4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="sec-combined-references">
+<section id="section-5">
+      <h2 id="name-references">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-references" class="section-name selfRef">References</a>
+      </h2>
+<div id="sec-normative-references">
+<section id="section-5.1">
+        <h3 id="name-normative-references">
+<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+        </h3>
+<dl class="references">
+<dt id="RFC2119">[RFC2119]</dt>
+        <dd>
+<span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8174">[RFC8174]</dt>
+      <dd>
+<span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+</div>
+<div id="sec-informative-references">
+<section id="section-5.2">
+        <h3 id="name-informative-references">
+<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+        </h3>
+<dl class="references">
+<dt id="I-D.wmz-nmrg-agent-ndt-arch">[I-D.wmz-nmrg-agent-ndt-arch]</dt>
+        <dd>
+<span class="refAuthor">Wu, Q.</span>, <span class="refAuthor">Zhou, C.</span>, <span class="refAuthor">Contreras, L. M.</span>, <span class="refAuthor">Han, S.</span>, and <span class="refAuthor">Y. Hong</span>, <span class="refTitle">"Network Digital Twin and Agentic AI based Architecture for AI-driven Network Operations"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-wmz-nmrg-agent-ndt-arch-06</span>, <time datetime="2026-08-28" class="refDate">28 August 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-wmz-nmrg-agent-ndt-arch-06">https://datatracker.ietf.org/doc/html/draft-wmz-nmrg-agent-ndt-arch-06</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="ICON">[ICON]</dt>
+      <dd>
+<span class="refTitle">"Observability, Intervention and Control of Network Management Agent"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://github.com/billwuqin/Agent-Observability-Intervention-Control">https://github.com/billwuqin/Agent-Observability-Intervention-Control</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+</div>
+</section>
+</div>
+<div id="iana-considerations">
+<section id="appendix-A">
+      <h2 id="name-iana-considerations">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+      </h2>
+<p id="appendix-A-1">This document has no IANA actions.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="acknowledgments">
+<section id="appendix-B">
+      <h2 id="name-acknowledgments">
+<a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
+      </h2>
+<p id="appendix-B-1">This work has benefited from several discussions at the IETF and the
+AI4NETWORK Side Meetings.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="contributors">
+<section id="appendix-C">
+      <h2 id="name-contributors">
+<a href="#name-contributors" class="section-name selfRef">Contributors</a>
+      </h2>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Diego Lopez</span></div>
+<div dir="auto" class="left"><span class="org">Telefonica</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:diego.r.lopez@telefonica.com" class="email">diego.r.lopez@telefonica.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Nathalie Romo-moreno</span></div>
+<div dir="auto" class="left"><span class="org">Telekom</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:nathalie.romo-moreno@telekom.de" class="email">nathalie.romo-moreno@telekom.de</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Changhua Pei</span></div>
+<div dir="auto" class="left"><span class="org">CNIC</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:chpei@cnic.cn" class="email">chpei@cnic.cn</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Wenxiang Lv</span></div>
+<div dir="auto" class="left"><span class="org">China Unicom</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:lvwx28@chinaunicom.cn" class="email">lvwx28@chinaunicom.cn</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Zhengqiang Li</span></div>
+<div dir="auto" class="left"><span class="org">CMCC</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:lizhenqiang@chinamobile.com" class="email">lizhenqiang@chinamobile.com</a>
+</div>
+</address>
+</section>
+</div>
+<div id="authors-addresses">
+<section id="appendix-D">
+      <h2 id="name-authors-addresses">
+<a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
+      </h2>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Cheng Zhou</span></div>
+<div dir="auto" class="left"><span class="org">China Mobile</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:zhouchengyjy@chinamobile.com" class="email">zhouchengyjy@chinamobile.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Reza Rokui</span></div>
+<div dir="auto" class="left"><span class="org">Ciena</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:rrokui@ciena.com" class="email">rrokui@ciena.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Daniel King</span></div>
+<div dir="auto" class="left"><span class="org">Lancaster University</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:d.king@lancaster.ac.uk" class="email">d.king@lancaster.ac.uk</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">MingShuang Jin</span></div>
+<div dir="auto" class="left"><span class="org">Huawei</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:jinmingshuang@huawei.com" class="email">jinmingshuang@huawei.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Shailesh Prabhu</span></div>
+<div dir="auto" class="left"><span class="org">Nokia</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:shailesh.prabhu@nokia.com" class="email">shailesh.prabhu@nokia.com</a>
+</div>
+</address>
+</section>
+</div>
+<script>const toc = document.getElementById("toc");
+toc.querySelector("h2").addEventListener("click", e => {
+  toc.classList.toggle("active");
+});
+toc.querySelector("nav").addEventListener("click", e => {
+  toc.classList.remove("active");
+});
+</script>
+</body>
+</html>
