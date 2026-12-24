@@ -38,7 +38,10 @@ author:
   fullname: Shailesh Prabhu
   organization: Nokia
   email: shailesh.prabhu@nokia.com
-
+-
+  fullname: Jing Zhao
+  organization: China Unicom
+  email: zhaoj501@chinaunicom.cn
 
 contributor:
 -
