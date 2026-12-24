@@ -769,7 +769,7 @@ Legend:
 (C) Mediated Access: Task requests from Agent A and tool calls from Agent B
     reach the network only through the gateway.
 (D) Escalation: The alert, together with the full execution trace, is passed to
-    the Human Operator for review. 
+    the Human Operator for review.
 ~~~~
 {: #agent-gateway title="Closed-Loop Runtime AI Guardrails via Agent Gateway" artwork-align="center"}
 
