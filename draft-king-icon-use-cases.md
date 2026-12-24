@@ -569,29 +569,43 @@ Legend:
 
 ### Agent Failure Detection and Attribution
 
+A Traffic Engineering (TE) Agent detects link congestion and reroutes traffic
+through PCEP or BGP to maintain SLA compliance. During a scheduled nightly
+database backup, a core transit link carries predictable, harmless micro-bursts,
+but the agent reads the brief utilization spike as sustained link degradation
+and proposes a high-impact remediation that would move 40% of transit traffic
+onto a secondary path. The Agent Gateway intercepts the proposal before it
+reaches the routers, the AI Guardrail Assistant classifies the change as a
+high-impact action and blocks it, and the operator, on review, rejects the
+remediation and records the event as a confirmed false positive. The block is
+the right outcome for that transaction; this use case begins after it, because a
+stopped action still leaves the question of why the agent was wrong, and without
+an answer the same misclassification returns with the next backup.
+
 Phase 1: Agent Event Notifications (ICON Observability)
 
-Throughout the transaction, the Agent Gateway export structured operational telemetry data to the
-Observability Collector:
+Throughout the transaction, the Agent Gateway export structured operational
+telemetry data to the Observability Collector:
 
   * Reasoning Traces: The chain-of-thought logs showing how the agent equated a
     30-second utilization spike with link failure.
   * Tool-Call Logs: The exact PCEP/BGP payload blocked at the gateway.
   * Baseline Drift Metrics: Deviation scores comparing the agent's behavior
     against expected operational baselines.
-  * Operator Feedback: The explicit rejection label from the human operator.
+  * Operator Feedback: The explicit rejection label recorded by the human operator
+    for the blocked proposal.
 
 Phase 2: Failure Evaluation & Attribution
 
 1. The Agent Failure Detector ingests the logs from the Observability Collector and
    flags the event as a confirmed Misclassification / False Positive.
 
-3. The Agent Attribution Engine analyzes the reasoning trace to pinpoint why the agent failed:
+2. The Agent Attribution Engine analyzes the reasoning trace to pinpoint why the agent failed:
 
    * Root Cause: The agent's sensitivity threshold for utilization spikes lacked temporal
      context (it evaluated instantaneous bursts rather than sustained 5-minute averages).
 
-5. The Attribution Engine generates a structured Optimization Update:
+3. The Attribution Engine generates a structured Optimization Update:
 
    * Updates the Cause-and-Failure Mapping Table to associate "short-duration nocturnal
      spikes on Interface X" with Scheduled Backup Traffic rather than Link Degradation.
@@ -599,7 +613,16 @@ Phase 2: Failure Evaluation & Attribution
    * Recalculates Drift Bounds (e.g.,requiring sustained threshold breaches over 3
      consecutive polling intervals before triggering a TE reroute).
 
+In the deployment illustrated in this use case, the Observability Collector,
+the Failure Detector, and the Attribution Engine can be functions hosted by the
+operator's Network Digital Twin Platform {{?I-D.wmz-nmrg-agent-ndt-arch}}, which
+maintains the network and agent behavior models together with the baselines
+against which agent actions are compared. ICON does not define this platform;
+the use case assumes only that its telemetry, baselines, and evaluation records
+are available to the functions above.
+
 ~~~~
+
   +--------------------------------------+
   |    Network Digital Twin Platform     |
   |                                      |
@@ -614,26 +637,26 @@ Phase 2: Failure Evaluation & Attribution
   |      |       |       +------------+  |     +-----|------------|----+
   +------|-------|-----------------------+           |            |
          |       |                                   |            |
-         |       +----------------+                  |            |
-   (A1)  |                  (A2)  |        (E) Policy|  (F) Bounds|
-  Gateway|          Human FP Label|            Update|      Update|
-  Telem. |           [Human Operator]  ---------------            |
+         |       +--------+                          |            |
+   (A1)  |            (A2)|                (E) Policy|  (F) Bounds|
+  Gateway|        FP Label|                    Update|      Update|
+  Telem. |          [Human Operator]   ---------------            |
          |                             |                          |
   +------|-----------------------------V-+     +----------------- V----+
   |            Agent Gateway             |<----|  TE Traffic AI Agent  |
   |     (Enforcement Plane / MCP)        |     +-----------------------+
   +--------------------------------------+
 Legend:
-(A1) Gateway Telemetry: Agent Gateway exports CoT traces, blocked PCEP/BGP logs,
-     and drift metrics to Observability Collector.
-(A2) Human FP Input: Human Operator submits the confirmed False-Positive label
-     (from UC-4) into Observability Collector.
+(A1) Gateway Telemetry: Agent Gateway exports CoT traces, blocked PCEP/BGP
+     logs, and drift metrics to Observability Collector.
+(A2) Human FP Input: Human Operator submits the confirmed False-Positive
+     label into Observability Collector.
 (B/C) Detection & Attribution: Failure Detector flags the False Positive (B),
-      and Attribution Engine pinpoints missing temporal context (C).
+     and Attribution Engine pinpoints missing temporal context (C).
 (D) Optimization Update: Attribution Engine sends a structured Optimization
     Update to AI Guardrail Assistant.
-(E) Guardrail Policy Refresh: AI Guardrail Assistant updates runtime policies and
-     drift bounds on Agent Gateway.
+(E) Guardrail Policy Refresh: AI Guardrail Assistant updates runtime policies
+    and drift bounds on Agent Gateway.
 (F) Agent Parameter Tuning: AI Guardrail Assistant pushes recalibrated temporal
     Drift bounds (3 consecutive polling intervals) to TE Traffic AI Agent.
 ~~~~
