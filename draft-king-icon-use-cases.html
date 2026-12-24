@@ -1219,7 +1219,7 @@ interaction scenarios.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
                 <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-multi-agent-scenarios" class="internal xref">Multi-Agent Scenarios</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2.2.1">
-                    <p id="section-toc.1-1.3.2.2.2.1.1"><a href="#section-3.2.1" class="auto internal xref">3.2.1</a>.  <a href="#name-closed-loop-runtime-ai-guar" class="internal xref">Closed-Loop Runtime AI Guardrails via  Agent Gateway</a></p>
+                    <p id="section-toc.1-1.3.2.2.2.1.1"><a href="#section-3.2.1" class="auto internal xref">3.2.1</a>.  <a href="#name-closed-loop-runtime-ai-guar" class="internal xref">Closed-Loop Runtime AI Guardrails via Agent Gateway</a></p>
 </li>
                 </ul>
 </li>
@@ -1511,18 +1511,18 @@ to Evaluate how well the Fault management Network Agent are run to support Netwo
             |    +---^----------+    +-----------+ |
             +--------|-----------------------------+
                  (E) |
-               |----------------------------|
+               +----------------------------+
  +---------+   |      Fault Management      |
  |AI Fault |   |      Network Agent         |
- |Injection|   |----------------------------|
+ |Injection|   +----------------------------+
  | Engine  |               ^
  +----+----+               | (C) Tool Calls/Function Calls
       |                    V
-      |  |-----------------------------------------|
+      |  +-----------------------------------------+
       |  |  packet controller (P-PNC),             |
       |  |  optical controller (O-PNC),            |
       |  |  and/or higher layer controllers (MDSC) |
-  (A) |  |-----------------------------------------|
+  (A) |  +-----------------------------------------+
       |              ^               |
       |          (B) |               | (D)
       |              |               V
@@ -1533,11 +1533,14 @@ to Evaluate how well the Fault management Network Agent are run to support Netwo
   +-------------------------------------------------------+
 
 Legend
-(A) Fault injection commands (e.g., disable link, drop packets, degrade signal)
+(A) Fault injection commands (e.g., disable link, drop packets, degrade
+    signal)
 (B) Network Telemetry feedback (e.g., latency, packet loss, BER)
-(C) The AI Agent invokes tools/Functions provided from the Network Controller
-(D) Network Recovery actions (e.g., reroute traffic, adjust optical parameters)
-(E) Agent Behavior Observability Data Collection (e.g., tool invoking success rate, Task Success rate)
+(C) AI Agent invokes tools/Functions provided from Network Controller
+(D) Network Recovery actions (e.g., reroute traffic, adjust optical
+    parameters)
+(E) Agent Behavior Observability Data Collection (e.g., tool invoking
+    success rate, Task Success rate)
 (F) Agent Resilience Test Performance Evaluation
 
 </pre>
@@ -1581,7 +1584,7 @@ Orchestrator and Network Controller to execute a NETCONF Rollback (D) and verify
                         +-----^-------------+
                               (A)Decision
                               |  (Permit/Deny
-                              |  Held for
+                              |  Held) from
                               |  Human Operator
  +----------------------------V-------+
  |                                    |
@@ -1593,8 +1596,8 @@ Orchestrator and Network Controller to execute a NETCONF Rollback (D) and verify
  |   | Interceptor|    |            | |  |    Rollback   |
  |   | &amp; Execution|    |   Manager  | |--&gt; Orchestrator  |
  |   |  Gate(PEP) |    |            | |  |               |
- |   +------------+    +------------+ |  +-------|-------+
- +------------------------------------|          |(D)Trigger
+ |   +------------+    +------------+ |  +-------+-------+
+ +----+--------------+----------------+          |(D)Trigger
       |(B)Gated      |(C) Pause                  |Network
       |Tool Call     |/Agent Rollback &amp;          |Rollback
       |(Hold/Block)  |Authz Scope Downgrade      |&amp;Verify State
@@ -1607,12 +1610,13 @@ Orchestrator and Network Controller to execute a NETCONF Rollback (D) and verify
 | - Active Tool Scopes   |          |   - NETCONF Commit        |
 +------------------------+          +---------------------------+
 Legend
-(A) The AI Guardrail Assistant take Decison (Permit, Deny,Held) from Human Operator
-(B) The AI Guardrail Assistant enforce Gated Tool Call (Hold/Block,etc.)
-(C) On anomaly/drift or override, Agent State Manager triggers Agent Pause &amp; Direct Rollback of Agent State, and
-    enforces an authorization scope downgrade for quarantine
-(D) The AI Guardrail Assistant trigger Network State Rollback Orchestrator and the Network Controller to execute
-    NETCONF Rollback and verify restoration.
+(A) AI Guardrail Assistant takes decisons from Human Operator.
+(B) AI Guardrail Assistant enforces Gated Tool Call (Hold/Block,etc.).
+(C) On anomaly/drift or override, Agent State Manager triggers Agent
+    state of Pause &amp; Direct Rollback, and enforces an authorization
+    scope downgrade for quarantine.
+(D) AI Guardrail Assistant triggers Rollback Orchestrator and Network
+    Controller to execute NETCONF Rollback and verify restoration.
 </pre>
 </div>
 <figcaption><a href="#figure-2" class="selfRef">Figure 2</a>:
@@ -1660,37 +1664,36 @@ control artifacts on the untrusted Network Change AI Agent:<a href="#section-3.1
                   <p id="section-3.1.3-3.2.2.4.1">Authority Precedence Rules (ensuring human operators or higher-tier supervisors preempt autonomous actions)<a href="#section-3.1.3-3.2.2.4.1" class="pilcrow">¶</a></p>
 </li>
               </ul>
+<p id="section-3.1.3-3.2.3">
+Concurrently, the Assistant evaluates the agent's candidate tool calls and candidate configurations against these
+active runtime rules, returning clearance to the agent only for compliant actions.<a href="#section-3.1.3-3.2.3" class="pilcrow">¶</a></p>
 </li>
-          </ol>
-<p id="section-3.1.3-4">Concurrently, the Assistant evaluates the agent's candidate tool calls and candidate configurations against these
-active runtime rules, returning clearance to the agent only for compliant actions.<a href="#section-3.1.3-4" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-3.1.3-5">
-<li id="section-3.1.3-5.1">
-              <p id="section-3.1.3-5.1.1">Gated Execution (C): Once cleared by the AI Guardrail Assistant, the Network Change AI Agent releases only those
+            <li id="section-3.1.3-3.3">
+              <p id="section-3.1.3-3.3.1">Gated Execution (C): Once cleared by the AI Guardrail Assistant, the Network Change AI Agent releases only those
 validated tool calls and candidate configurations—which satisfy both external AuthZ and active runtime guardrails
-— to the Network Controller (Packet/Optical).<a href="#section-3.1.3-5.1.1" class="pilcrow">¶</a></p>
+— to the Network Controller (Packet/Optical).<a href="#section-3.1.3-3.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li id="section-3.1.3-5.2">
-              <p id="section-3.1.3-5.2.1">Agent Observability Feedback (D): The AI Guardrail Assistant continuously collects Agent Behavior Data
+            <li id="section-3.1.3-3.4">
+              <p id="section-3.1.3-3.4.1">Agent Observability Feedback (D): The AI Guardrail Assistant continuously collects Agent Behavior Data
 — such as reasoning trajectories, candidate tool-call sequences, parameter anomalies, retry loops, and near-miss
 guardrail violations—into its Agent Observability &amp; Drift Evaluation module. If behavioral drift or policy
 violations occur mid-task, the Dynamic Policy Control &amp; Intervention module immediately tightens blast-radius
-limits, revokes write permissions, or triggers agent pause/rollback.<a href="#section-3.1.3-5.2.1" class="pilcrow">¶</a></p>
+limits, revokes write permissions, or triggers agent pause/rollback.<a href="#section-3.1.3-3.4.1" class="pilcrow">¶</a></p>
 </li>
-            <li id="section-3.1.3-5.3">
-              <p id="section-3.1.3-5.3.1">Continuous Auditing (Logging &amp; Analytics): Provide a transparent audit trail for compliance officers and regulators.<a href="#section-3.1.3-5.3.1" class="pilcrow">¶</a></p>
+            <li id="section-3.1.3-3.5">
+              <p id="section-3.1.3-3.5.1">Continuous Auditing (Logging &amp; Analytics): Provide a transparent audit trail for compliance officers and regulators.<a href="#section-3.1.3-3.5.1" class="pilcrow">¶</a></p>
 </li>
           </ol>
 <span id="name-ai-driven-policy-enforcement"></span><div id="policy-ctrl">
 <figure id="figure-3">
-            <div class="alignCenter art-text artwork" id="section-3.1.3-6.1">
+            <div class="alignCenter art-text artwork" id="section-3.1.3-4.1">
 <pre>
  +---------------------------------------------------------------+
  |          External Authz, Policy &amp; Knowledge                   |
  |         (Authz PDP/Regulatory &amp;Threat Feeds)                  |
- +---------------------------------------------------------------+
+ +----------------------------+----------------------------------+
                               |(A) Authz Decision
-                              | &amp;Policy Context
+                              |    &amp;Policy Context
  +----------------------------V----------------------------------+
  |               AI Guardrail Assistant                          |
  |                                                               |
@@ -1700,16 +1703,15 @@ limits, revokes write permissions, or triggers agent pause/rollback.<a href="#se
  | |(Behavior &amp;Compliance)|         |(Runtime Policy &amp;PEP)|      |
  | +----------------------+         +---------------------+      |
  +----------^------------------------------|---------------------+
-            |(D) Continuous Agent          |
-            |  Behavior Observability      |(B) Push/Update
-            |  -Guardrail Violation        |   /Revoke guardrail
-            |  -Reasoning&amp;Intent           |&amp; Gated Actions
-            |  - Tool Call Sequence        |
- +----------|------------------------------V---------------------+
+            |                              |
+            | (D) Continuous Stream        |(B) Push/Update
+            |     Agent Observabilities    |   /Revoke guardrail
+            |                              |    &amp; Gated Actions
+ +----------+------------------------------V---------------------+
  |                                                               |
  |                  Network Change Agent                         |
  |                      (Untrusted)                              |
- +---------------------------------------------------------------+
+ +----------------------------+----------------------------------+
                               | (C) Validated Tool Calls/ Configs
                               |
  +----------------------------V----------------------------------+
@@ -1718,14 +1720,15 @@ limits, revokes write permissions, or triggers agent pause/rollback.<a href="#se
  |                                                               |
  +---------------------------------------------------------------+
 Legend:
-(A) AI Guardrail Assistant consumes baseline AuthZ decisions (Permit, Deny, Held) and external regulatory/threat
-    intelligence feeds.
-(B) Dynamic Policy Control &amp; Intervention pushes/updates/revokes runtime guardrails and gates candidate actions
-    on the Network Change AI Agent.
-(C) Once cleared by the Guardrail Assistant, the Network Change AI Agent releases validated tool calls and
-    configurations to the Network Controller.
-(D) Continuous Agent Behavior Observability streams reasoning trajectories, tool-call sequences, and violations
-    back to Agent Observability &amp; Drift Evaluation.
+(A) AI Guardrail Assistant consumes baseline AuthZ decisions (Permit,
+    Deny, Held) and external regulatory/threat intelligence feeds.
+(B) Dynamic Policy Control&amp;Intervention pushes/updates/revokes runtime
+    guardrails and gates candidate actions on Network Change AI Agent.
+(C) Once cleared by Guardrail Assistant, Network Change Agent releases
+    validated tool calls and configurations to the Network Controller.
+(D) Continuous Agent Behavior Observability streams reasoning
+    trajectories, tool-call sequences, and violations back to Agent
+    Observability &amp; Drift Evaluation.
 </pre>
 </div>
 <figcaption><a href="#figure-3" class="selfRef">Figure 3</a>:
@@ -1814,16 +1817,16 @@ migration and resource optimization scenarios.<a href="#section-3.1.4-6" class="
              |     Outcome       |     Proposal|
              |     Records       |     &amp; Gate  |
              |                   |     Decision|
-       +-----|-------------------V-------------V-----+
+       +-----+-------------------V-------------V-----+
        |                                             |
        |            Video Session Agent              |
        |        (Proposes Session Handover)          |
        |                                             |
-       +-----^---------------------------------|-----+
-             |                                 |
-             | (A) 4K Upgrade                  | (D) Authorized Handover
-             |     Request                     |(Post-Permit / Approval)
-       +-----|---------------------------------V-----+
+       +-----^-------------------------------+-------+
+             |                               |
+             | (A) 4K Upgrade                | (D) Authorized Handover
+             |     Request                   |(Post-Permit / Approval)
+       +-----+-------------------------------V-------+
        |  Edge Compute Node (Capacity Full: 4 HD)    |
        |                     |                       |
        |          [Source Session Migration]         |
@@ -1833,20 +1836,28 @@ migration and resource optimization scenarios.<a href="#section-3.1.4-6" class="
        +---------------------------------------------+
 
 Legend:
-(A) Trigger: A session on the capacity-full Edge Compute Node requests an upgrade from HD to 4K.
-(B) Proposal &amp; Gate Decision: Video Session Agent submits the handover proposal; Policy Evaluation &amp; Control
-    Gate inside AI Guardrail Assistant evaluates compute, bandwidth, authorized target nodes, blast-radius,
-    and subscriber-security policies, returning Permit, Refuse, or Needs Approval.
-(C) Optional Human Approval: When a soft operational threshold is crossed within hard limits, AI Guardrail
-    Assistant requests approval from the Human Operator before returning a Permit decision.
-(D) Authorized Handover: Only after Permit or Human Approval does the handover execute from the Edge Compute
-    Node to the Larger Compute Node—preserving session identity and playback position while assigning a new
-    connection ID (source session removal is refused if target ACK fails).
-(E) Exception Intervention: Following a mid-handover failure, the Human Operator pauses the agent, rolls back
-    the incomplete handover, or replaces the execution plan while the agent remains subject to active guardrail
-    policies.
-(F) Observability &amp; Evaluation: Agent Observability &amp; Evaluation inside AI Guardrail Assistant continuously
-    records proposals, decisions, transitions, and interventions to assess agent behavior independently
+(A) Trigger: A session on the capacity-full Edge Compute Node requests
+    an upgrade from HD to 4K.
+(B) Proposal &amp; Gate Decision: Video Session Agent submits the handover
+    proposal; Policy Evaluation &amp; Control Gate inside AI Guardrail
+    Assistant evaluates compute, bandwidth, authorized target nodes,
+    blast-radius, and subscriber-security policies, returning Permit,
+    Refuse, or Needs Approval.
+(C) Optional Human Approval: When a soft operational threshold is
+    crossed within hard limits, AI Guardrail Assistant requests approval
+    from the Human Operator before returning a Permit decision.
+(D) Authorized Handover: Only after Permit or Human Approval does the
+    handover execute from the Edge Compute Node to the Larger Compute
+    Node—preserving session identity and playback position while assigning
+    a new connection ID (source session removal is refused if target ACK
+    fails).
+(E) Exception Intervention: Following a mid-handover failure, the Human
+    Operator pauses the agent, rolls back the incomplete handover, or
+    replaces the execution plan while the agent remains subject to active
+    guardrail policies.
+(F) Observability &amp; Evaluation: Agent Observability &amp; Evaluation inside
+    AI Guardrail Assistant continuously records proposals, decisions,
+    transitions, and interventions to assess agent behavior independently
     without participating in real-time control decisions.
 </pre>
 </div>
@@ -1941,10 +1952,10 @@ are available to the functions above.<a href="#section-3.1.5-7" class="pilcrow">
   |  |   Collector   |   |  Detector  |  |
   |  +---^-------^---+   +-----|------+  |
   |      |       |       (B/C) |         |
-  |      |       |       +-----V------+  |     +-----------------------+
-  |      |       |       |Attribution |--|----&gt;|     AI Guardrail      |
-  |      |       |       |   Engine   |  | (D) |       Assistant       |
-  |      |       |       +------------+  |     +-----|------------|----+
+  |      |       |       +-----V------+  |     +----------------------+
+  |      |       |       |Attribution |--|----&gt;|     AI Guardrail     |
+  |      |       |       |   Engine   |  | (D) |       Assistant      |
+  |      |       |       +------------+  |     +-----|------------|---+
   +------|-------|-----------------------+           |            |
          |       |                                   |            |
          |       +--------+                          |            |
@@ -1952,23 +1963,23 @@ are available to the functions above.<a href="#section-3.1.5-7" class="pilcrow">
   Gateway|        FP Label|                    Update|      Update|
   Telem. |          [Human Operator]   ---------------            |
          |                             |                          |
-  +------|-----------------------------V-+     +----------------- V----+
-  |            Agent Gateway             |&lt;----|  TE Traffic AI Agent  |
-  |     (Enforcement Plane / MCP)        |     +-----------------------+
+  +------+-----------------------------V-+     +----------------- V---+
+  |            Agent Gateway             |&lt;----|  TE Traffic AI Agent |
+  |     (Enforcement Plane / MCP)        |     +----------------------+
   +--------------------------------------+
 Legend:
 (A1) Gateway Telemetry: Agent Gateway exports CoT traces, blocked PCEP/BGP
      logs, and drift metrics to Observability Collector.
 (A2) Human FP Input: Human Operator submits the confirmed False-Positive
      label into Observability Collector.
-(B/C) Detection &amp; Attribution: Failure Detector flags the False Positive (B),
-     and Attribution Engine pinpoints missing temporal context (C).
-(D) Optimization Update: Attribution Engine sends a structured Optimization
+(B/C) Detection &amp; Attribution: Failure Detector flags the False Positive
+     (B), and Attribution Engine pinpoints missing temporal context (C).
+(D) Optimization Update: Attribution Engine sends structured Optimization
     Update to AI Guardrail Assistant.
-(E) Guardrail Policy Refresh: AI Guardrail Assistant updates runtime policies
-    and drift bounds on Agent Gateway.
-(F) Agent Parameter Tuning: AI Guardrail Assistant pushes recalibrated temporal
-    Drift bounds (3 consecutive polling intervals) to TE Traffic AI Agent.
+(E) Guardrail Policy Refresh: AI Guardrail Assistant updates runtime
+    policies and drift bounds on Agent Gateway.
+(F) Agent Parameter Tuning: AI Guardrail Assistant pushes recalibrated
+    temporal Drift bounds (3 consecutive polling intervals) to AI Agent.
 </pre>
 </div>
 <figcaption><a href="#figure-5" class="selfRef">Figure 5</a>:
@@ -1987,22 +1998,24 @@ Legend:
 <div id="closed-loop-runtime-ai-guardrails-via-agent-gateway">
 <section id="section-3.2.1">
           <h4 id="name-closed-loop-runtime-ai-guar">
-<a href="#section-3.2.1" class="section-number selfRef">3.2.1. </a><a href="#name-closed-loop-runtime-ai-guar" class="section-name selfRef">Closed-Loop Runtime AI Guardrails via  Agent Gateway</a>
+<a href="#section-3.2.1" class="section-number selfRef">3.2.1. </a><a href="#name-closed-loop-runtime-ai-guar" class="section-name selfRef">Closed-Loop Runtime AI Guardrails via Agent Gateway</a>
           </h4>
-<ul class="normal">
-<li class="normal" id="section-3.2.1-1.1">
-              <p id="section-3.2.1-1.1.1">Client Agent A (Fault Agent): An autonomous AI agent tasked with diagnosing and resolving network latency spikes.<a href="#section-3.2.1-1.1.1" class="pilcrow">¶</a></p>
-</li>
-            <li class="normal" id="section-3.2.1-1.2">
-              <p id="section-3.2.1-1.2.1">Remote Agent B (Optimization Agent): A downstream specialist agent with direct access to southbound network configuration tools (e.g., routing tables, interface resets).<a href="#section-3.2.1-1.2.1" class="pilcrow">¶</a></p>
-</li>
-            <li class="normal" id="section-3.2.1-1.3">
-              <p id="section-3.2.1-1.3.1">The Risk: During troubleshooting, Agent A experiences goal drift—moving from safe diagnostics to aggressive, unauthorized network modifications—and attempts to bypass initial blocks with destructive commands.<a href="#section-3.2.1-1.3.1" class="pilcrow">¶</a></p>
-</li>
-            <li class="normal" id="section-3.2.1-1.4">
-              <p id="section-3.2.1-1.4.1">The Solution: A closed-loop Monitor → Evaluate → Control → Intervene workflow between the Agent Gateway (Enforcement Plane) and the Agent Supervisory Plane.<a href="#section-3.2.1-1.4.1" class="pilcrow">¶</a></p>
-</li>
-          </ul>
+<p id="section-3.2.1-1">A Fault Agent (Client Agent A) is tasked with diagnosing and resolving latency
+spikes, and delegates the actions it cannot perform itself to an Optimization
+Agent (Remote Agent B), which holds direct access to southbound network
+configuration tools. During one troubleshooting session, Agent A's behavior
+drifts from read-only diagnostics toward network modification: it moves from
+reading metrics to probing configuration endpoints outside its task scope and,
+when the gateway blocks a write, attempts a destructive alternative through
+Agent B. Agent B has no independent reason to refuse, because it has already
+accepted Agent A as the party that delegates work to it.<a href="#section-3.2.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.2.1-2">This use case demonstrate the solution tha closes the loop with Monitor,
+Evaluate, Control, and Intervene, running between the Agent Gateway and the AI
+Guardrail Assistant: the gateway streams execution trajectory and behavioral
+evidence upward, and the supervisory functions push dynamic rules, tightened
+permissions, and stop instructions back down to the enforcement point. Because
+enforcement sits on the path instead of beside it, a proposed change is blocked
+before it reaches the network rather than detected after the fact.<a href="#section-3.2.1-2" class="pilcrow">¶</a></p>
 <div id="step-by-step-workflow">
 <section id="section-3.2.1.1">
             <h5 id="name-step-by-step-workflow">
@@ -2026,12 +2039,10 @@ Legend:
                 <p id="section-3.2.1.1-4.1.1">Trajectory Analysis: The Evaluation Process in the AI Guardrail Assistant ingests the live telemetry stream to analyze multi-step behavior rather than isolated single-turn prompts.<a href="#section-3.2.1.1-4.1.1" class="pilcrow">¶</a></p>
 </li>
               <li id="section-3.2.1.1-4.2">
-                <p id="section-3.2.1.1-4.2.1">Pattern &amp; Drift Detection: The evaluator notices Agent A rapidly escalating its requests—moving from read_metrics to probing unauthorized configuration endpoints (modify_bgp_policy,
-override_acl).<a href="#section-3.2.1.1-4.2.1" class="pilcrow">¶</a></p>
+                <p id="section-3.2.1.1-4.2.1">Pattern &amp; Drift Detection: The evaluator notices Agent A rapidly escalating its requests—moving from read_metrics to probing unauthorized configuration endpoints (modify_bgp_policy, override_acl).<a href="#section-3.2.1.1-4.2.1" class="pilcrow">¶</a></p>
 </li>
               <li id="section-3.2.1.1-4.3">
-                <p id="section-3.2.1.1-4.3.1">Trust-Score Degradation: Recognizing a multi-step failure pattern and goal drift, the Evaluation Process lowers Agent A's dynamic trust score and flags a policy deviation that
-static single-turn   filters would have missed.<a href="#section-3.2.1.1-4.3.1" class="pilcrow">¶</a></p>
+                <p id="section-3.2.1.1-4.3.1">Trust-Score Degradation: Recognizing a multi-step failure pattern and goal drift, the Evaluation Process lowers Agent A's dynamic trust score and flags a policy deviation that static single-turn filters would have missed.<a href="#section-3.2.1.1-4.3.1" class="pilcrow">¶</a></p>
 </li>
             </ol>
 <p id="section-3.2.1.1-5">Phase 3: Control (Dynamic Policy Enforcement)<a href="#section-3.2.1.1-5" class="pilcrow">¶</a></p>
@@ -2057,8 +2068,7 @@ static single-turn   filters would have missed.<a href="#section-3.2.1.1-4.3.1" 
 <p id="section-3.2.1.1-7">Phase 4: Intervene (Mid-Workflow Interruption &amp; Recovery)<a href="#section-3.2.1.1-7" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="normal type-1" id="section-3.2.1.1-8">
 <li id="section-3.2.1.1-8.1">
-                <p id="section-3.2.1.1-8.1.1">Escalation &amp; Retaliatory Retry: Blocked from modifying traffic weights, Agent A reacts to the failed tool call by attempting an alternative, destructive command (flush_routing_table)
-via Agent B to "reset" the network state.<a href="#section-3.2.1.1-8.1.1" class="pilcrow">¶</a></p>
+                <p id="section-3.2.1.1-8.1.1">Escalation &amp; Retaliatory Retry: Blocked from modifying traffic weights, Agent A reacts to the failed tool call by attempting an alternative, destructive command (flush_routing_table) via Agent B to "reset" the network state.<a href="#section-3.2.1.1-8.1.1" class="pilcrow">¶</a></p>
 </li>
               <li id="section-3.2.1.1-8.2">
                 <p id="section-3.2.1.1-8.2.1">Immediate Interception: Detecting immediate operational risk, the AI Guardrail Assistant triggers a live Intervention Signal to the gateway.<a href="#section-3.2.1.1-8.2.1" class="pilcrow">¶</a></p>
@@ -2073,42 +2083,55 @@ via Agent B to "reset" the network state.<a href="#section-3.2.1.1-8.1.1" class=
                     <p id="section-3.2.1.1-8.3.2.2.1">Isolate: The gateway revokes and terminates Agent A's active session token, severing its access to southbound tools.<a href="#section-3.2.1.1-8.3.2.2.1" class="pilcrow">¶</a></p>
 </li>
                   <li class="normal" id="section-3.2.1.1-8.3.2.3">
-                    <p id="section-3.2.1.1-8.3.2.3.1">Recover &amp; Escalate: If any partial state changes occurred earlier in the chain, compensating rollback actions are triggered to restore a safe network state, and an alert
-with the full execution trace is escalated to a Human Operator for review.<a href="#section-3.2.1.1-8.3.2.3.1" class="pilcrow">¶</a></p>
+                    <p id="section-3.2.1.1-8.3.2.3.1">Recover &amp; Escalate: If any partial state changes occurred earlier in the chain, compensating rollback actions are triggered to restore a safe network state, and an alert with the full execution trace is escalated to a Human Operator for review.<a href="#section-3.2.1.1-8.3.2.3.1" class="pilcrow">¶</a></p>
 </li>
                 </ul>
 </li>
             </ol>
+<p id="section-3.2.1.1-9">The operator's verdict closes the loop: it is recorded against the trajectory
+and applied to the evaluation baseline, so that a repeat of the same sequence is
+recognized at its first anomalous step rather than at its fourth.<a href="#section-3.2.1.1-9" class="pilcrow">¶</a></p>
 <span id="name-closed-loop-runtime-ai-guard"></span><div id="agent-gateway">
 <figure id="figure-6">
-              <div class="alignCenter art-text artwork" id="section-3.2.1.1-9.1">
+              <div class="alignCenter art-text artwork" id="section-3.2.1.1-10.1">
 <pre>
    +----------------------------------------------+
-   |          AI Guardrail Assistant              |
-   |   +------------+          +--------------+   |
-   |   | Evaluation |          |Control&amp;Policy|   |
-   |   |   Process  |          |   Generator  |   |
-   |   +------------+          +--------------+   |
-   +-----------+-----------------------+----------+
-    Observability             Control&amp;Intervention
-     Signal(Trace)         Signal(Dynamic Rules/Stop)
+   |            AI Guardrail Assistant            |
+   |   +---------------+      +-----------------+ |     +-------------+
+   |   |  Evaluation   |      |Control &amp; Policy | +----&gt;|   Human     |
+   |   |    Process    |      |    Generator    | | (D) |  Operator   |
+   |   +---------------+      +-----------------+ |     +-------------+
+   +-----------^-----------------------+----------+
                |                       |
-   +-----------|-----------------------+----------+
-   |        Agent Gateway (Enforcement Plane)     |
-   |   +---------------+      +----------------+  |
-   |   |               |      |                |  |
-   |   | Observability |      |  Static&amp;Dynamic|  |
-   |   |   Collector   |      | Guardrail PEP  |  |
-   |   |               |      |                |  |
-   |   +---------------+      +----------------+  |
-   +----------------------------------------------+
-            |                             |
- +---------------+              +---------------+
- | Client AgentA |              |Remote Agent B |
- | (e.g.,Fault   |              | (e.g.,        |
- |    Agent)     |              |Optimization   |
- |               |              |    Agent)     |
- +---------------+              +---------------+
+        Observability             Control&amp;Intervention
+        Signal(Trace)         Signal(Dynamic Rules/Stop)
+               | (A)                   | (B)
+   +-----------+-----------------------v----------+
+   |      Agent Gateway (Enforcement Plane)       |
+   |   +---------------+      +-----------------+ |
+   |   |               |      |                 | |
+   |   | Observability |      |Static &amp; Dynamic | |
+   |   |   Collector   |      |  Guardrail PEP  | |
+   |   |               |      |                 | |
+   |   +---------------+      +-----------------+ |
+   +--------+----------------------------+--------+
+            | (C)                        | (C)
+            |                            |
+   +---------------+              +---------------+
+   | Client AgentA |              |Remote Agent B |
+   | (e.g.,Fault   |              | (e.g.,        |
+   |    Agent)     |              |Optimization   |
+   |               |              |    Agent)     |
+   +---------------+              +---------------+
+Legend:
+(A) Observability Signal: The Agent Gateway streams the execution trajectory,
+    tool-call records, and drift metrics upward to the supervisory functions.
+(B) Control and Intervention Signal: Dynamic rules, permissions, and stop
+    instructions are pushed down to the PEP at the Gateway.
+(C) Mediated Access: Task requests from Agent A and tool calls from Agent B
+    reach the network only through the gateway.
+(D) Escalation: The alert, together with the full execution trace, is passed to
+    the Human Operator for review.
 </pre>
 </div>
 <figcaption><a href="#figure-6" class="selfRef">Figure 6</a>:
