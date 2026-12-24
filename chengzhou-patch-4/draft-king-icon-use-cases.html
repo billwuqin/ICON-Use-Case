@@ -1511,18 +1511,18 @@ to Evaluate how well the Fault management Network Agent are run to support Netwo
             |    +---^----------+    +-----------+ |
             +--------|-----------------------------+
                  (E) |
-               |----------------------------|
+               +----------------------------+
  +---------+   |      Fault Management      |
  |AI Fault |   |      Network Agent         |
- |Injection|   |----------------------------|
+ |Injection|   +----------------------------+
  | Engine  |               ^
  +----+----+               | (C) Tool Calls/Function Calls
       |                    V
-      |  |-----------------------------------------|
+      |  +-----------------------------------------+
       |  |  packet controller (P-PNC),             |
       |  |  optical controller (O-PNC),            |
       |  |  and/or higher layer controllers (MDSC) |
-  (A) |  |-----------------------------------------|
+  (A) |  +-----------------------------------------+
       |              ^               |
       |          (B) |               | (D)
       |              |               V
@@ -1533,11 +1533,14 @@ to Evaluate how well the Fault management Network Agent are run to support Netwo
   +-------------------------------------------------------+
 
 Legend
-(A) Fault injection commands (e.g., disable link, drop packets, degrade signal)
+(A) Fault injection commands (e.g., disable link, drop packets, degrade
+    signal)
 (B) Network Telemetry feedback (e.g., latency, packet loss, BER)
-(C) The AI Agent invokes tools/Functions provided from the Network Controller
-(D) Network Recovery actions (e.g., reroute traffic, adjust optical parameters)
-(E) Agent Behavior Observability Data Collection (e.g., tool invoking success rate, Task Success rate)
+(C) AI Agent invokes tools/Functions provided from Network Controller
+(D) Network Recovery actions (e.g., reroute traffic, adjust optical
+    parameters)
+(E) Agent Behavior Observability Data Collection (e.g., tool invoking
+    success rate, Task Success rate)
 (F) Agent Resilience Test Performance Evaluation
 
 </pre>
@@ -1593,8 +1596,8 @@ Orchestrator and Network Controller to execute a NETCONF Rollback (D) and verify
  |   | Interceptor|    |            | |  |    Rollback   |
  |   | &amp; Execution|    |   Manager  | |--&gt; Orchestrator  |
  |   |  Gate(PEP) |    |            | |  |               |
- |   +------------+    +------------+ |  +-------|-------+
- +------------------------------------|          |(D)Trigger
+ |   +------------+    +------------+ |  +-------+-------+
+ +----+--------------+----------------+          |(D)Trigger
       |(B)Gated      |(C) Pause                  |Network
       |Tool Call     |/Agent Rollback &amp;          |Rollback
       |(Hold/Block)  |Authz Scope Downgrade      |&amp;Verify State
@@ -1717,14 +1720,15 @@ limits, revokes write permissions, or triggers agent pause/rollback.<a href="#se
  |                                                               |
  +---------------------------------------------------------------+
 Legend:
-(A) AI Guardrail Assistant consumes baseline AuthZ decisions (Permit, Deny,
-    Held) and external regulatory/threat intelligence feeds.
-(B) Dynamic Policy Control &amp; Intervention pushes/updates/revokes runtime
-    guardrails and gates candidate actions on the Network Change AI Agent.
-(C) Once cleared by Guardrail Assistant, the Network Change Agent releases
+(A) AI Guardrail Assistant consumes baseline AuthZ decisions (Permit,
+    Deny, Held) and external regulatory/threat intelligence feeds.
+(B) Dynamic Policy Control&amp;Intervention pushes/updates/revokes runtime
+    guardrails and gates candidate actions on Network Change AI Agent.
+(C) Once cleared by Guardrail Assistant, Network Change Agent releases
     validated tool calls and configurations to the Network Controller.
-(D) Continuous Agent Behavior Observability streams reasoning trajectories,
-    tool-call sequences, and violations back to Agent Observability &amp; Drift Evaluation.
+(D) Continuous Agent Behavior Observability streams reasoning
+    trajectories, tool-call sequences, and violations back to Agent
+    Observability &amp; Drift Evaluation.
 </pre>
 </div>
 <figcaption><a href="#figure-3" class="selfRef">Figure 3</a>:
@@ -1813,16 +1817,16 @@ migration and resource optimization scenarios.<a href="#section-3.1.4-6" class="
              |     Outcome       |     Proposal|
              |     Records       |     &amp; Gate  |
              |                   |     Decision|
-       +-----|-------------------V-------------V-----+
+       +-----+-------------------V-------------V-----+
        |                                             |
        |            Video Session Agent              |
        |        (Proposes Session Handover)          |
        |                                             |
-       +-----^---------------------------------|-----+
-             |                                 |
-             | (A) 4K Upgrade                  | (D) Authorized Handover
-             |     Request                     |(Post-Permit / Approval)
-       +-----|---------------------------------V-----+
+       +-----^-------------------------------+-------+
+             |                               |
+             | (A) 4K Upgrade                | (D) Authorized Handover
+             |     Request                   |(Post-Permit / Approval)
+       +-----+-------------------------------V-------+
        |  Edge Compute Node (Capacity Full: 4 HD)    |
        |                     |                       |
        |          [Source Session Migration]         |
@@ -1959,7 +1963,7 @@ are available to the functions above.<a href="#section-3.1.5-7" class="pilcrow">
   Gateway|        FP Label|                    Update|      Update|
   Telem. |          [Human Operator]   ---------------            |
          |                             |                          |
-  +------|-----------------------------V-+     +----------------- V---+
+  +------+-----------------------------V-+     +----------------- V---+
   |            Agent Gateway             |&lt;----|  TE Traffic AI Agent |
   |     (Enforcement Plane / MCP)        |     +----------------------+
   +--------------------------------------+

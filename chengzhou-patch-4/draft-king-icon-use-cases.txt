@@ -304,44 +304,47 @@ Table of Contents
    Guardrail can use Evaluate process to Evaluate how well the Fault
    management Network Agent are run to support Network resilience test.
 
-            +--------------------------------------+
-            |Network Management AI Guardrail       |
-            |    +--------------+    +-----------+ |
-            |    | Observability|(F) | Evaluation| |
-            |    |    Process   +---->  Process  | |
-            |    +---^----------+    +-----------+ |
-            +--------|-----------------------------+
-                 (E) |
-               |----------------------------|
- +---------+   |      Fault Management      |
- |AI Fault |   |      Network Agent         |
- |Injection|   |----------------------------|
- | Engine  |               ^
- +----+----+               | (C) Tool Calls/Function Calls
-      |                    V
-      |  |-----------------------------------------|
-      |  |  packet controller (P-PNC),             |
-      |  |  optical controller (O-PNC),            |
-      |  |  and/or higher layer controllers (MDSC) |
-  (A) |  |-----------------------------------------|
-      |              ^               |
-      |          (B) |               | (D)
-      |              |               V
-  +---V---------------------------------------------------+
-  |                                                       |
-  |                    IP/Optical Network                 |
-  |                                                       |
-  +-------------------------------------------------------+
+             +--------------------------------------+
+             |Network Management AI Guardrail       |
+             |    +--------------+    +-----------+ |
+             |    | Observability|(F) | Evaluation| |
+             |    |    Process   +---->  Process  | |
+             |    +---^----------+    +-----------+ |
+             +--------|-----------------------------+
+                  (E) |
+                +----------------------------+
+  +---------+   |      Fault Management      |
+  |AI Fault |   |      Network Agent         |
+  |Injection|   +----------------------------+
+  | Engine  |               ^
+  +----+----+               | (C) Tool Calls/Function Calls
+       |                    V
+       |  +-----------------------------------------+
+       |  |  packet controller (P-PNC),             |
+       |  |  optical controller (O-PNC),            |
+       |  |  and/or higher layer controllers (MDSC) |
+   (A) |  +-----------------------------------------+
+       |              ^               |
+       |          (B) |               | (D)
+       |              |               V
+   +---V---------------------------------------------------+
+   |                                                       |
+   |                    IP/Optical Network                 |
+   |                                                       |
+   +-------------------------------------------------------+
 
-Legend
-(A) Fault injection commands (e.g., disable link, drop packets, degrade signal)
-(B) Network Telemetry feedback (e.g., latency, packet loss, BER)
-(C) The AI Agent invokes tools/Functions provided from the Network Controller
-(D) Network Recovery actions (e.g., reroute traffic, adjust optical parameters)
-(E) Agent Behavior Observability Data Collection (e.g., tool invoking success rate, Task Success rate)
-(F) Agent Resilience Test Performance Evaluation
+ Legend
+ (A) Fault injection commands (e.g., disable link, drop packets, degrade
+     signal)
+ (B) Network Telemetry feedback (e.g., latency, packet loss, BER)
+ (C) AI Agent invokes tools/Functions provided from Network Controller
+ (D) Network Recovery actions (e.g., reroute traffic, adjust optical
+     parameters)
+ (E) Agent Behavior Observability Data Collection (e.g., tool invoking
+     success rate, Task Success rate)
+ (F) Agent Resilience Test Performance Evaluation
 
-      Figure 1: Agentic AI-Driven Resilience Evaluation Testing
+       Figure 1: Agentic AI-Driven Resilience Evaluation Testing
 
 3.1.2.  Coordination between Network State Rollback and Agent State
         Rollback
@@ -397,8 +400,8 @@ Legend
    |   | Interceptor|    |            | |  |    Rollback   |
    |   | & Execution|    |   Manager  | |--> Orchestrator  |
    |   |  Gate(PEP) |    |            | |  |               |
-   |   +------------+    +------------+ |  +-------|-------+
-   +------------------------------------|          |(D)Trigger
+   |   +------------+    +------------+ |  +-------+-------+
+   +----+--------------+----------------+          |(D)Trigger
         |(B)Gated      |(C) Pause                  |Network
         |Tool Call     |/Agent Rollback &          |Rollback
         |(Hold/Block)  |Authz Scope Downgrade      |&Verify State
@@ -492,48 +495,49 @@ Legend
    5.  Continuous Auditing (Logging & Analytics): Provide a transparent
        audit trail for compliance officers and regulators.
 
- +---------------------------------------------------------------+
- |          External Authz, Policy & Knowledge                   |
- |         (Authz PDP/Regulatory &Threat Feeds)                  |
- +----------------------------+----------------------------------+
-                              |(A) Authz Decision
-                              |    &Policy Context
- +----------------------------V----------------------------------+
- |               AI Guardrail Assistant                          |
- |                                                               |
- | +----------------------+         +---------------------+      |
- | |Agent Observability   |         | Dynamic Policy      |      |
- | |&Drift Evaluation     |-------->| Control&Intervention|      |
- | |(Behavior &Compliance)|         |(Runtime Policy &PEP)|      |
- | +----------------------+         +---------------------+      |
- +----------^------------------------------|---------------------+
-            |                              |
-            | (D) Continuous Stream        |(B) Push/Update
-            |     Agent Observabilities    |   /Revoke guardrail
-            |                              |    & Gated Actions
- +----------+------------------------------V---------------------+
- |                                                               |
- |                  Network Change Agent                         |
- |                      (Untrusted)                              |
- +----------------------------+----------------------------------+
-                              | (C) Validated Tool Calls/ Configs
-                              |
- +----------------------------V----------------------------------+
- |                                                               |
- |          Network Controller (Packet/Optical)                  |
- |                                                               |
- +---------------------------------------------------------------+
-Legend:
-(A) AI Guardrail Assistant consumes baseline AuthZ decisions (Permit, Deny,
-    Held) and external regulatory/threat intelligence feeds.
-(B) Dynamic Policy Control & Intervention pushes/updates/revokes runtime
-    guardrails and gates candidate actions on the Network Change AI Agent.
-(C) Once cleared by Guardrail Assistant, the Network Change Agent releases
-    validated tool calls and configurations to the Network Controller.
-(D) Continuous Agent Behavior Observability streams reasoning trajectories,
-    tool-call sequences, and violations back to Agent Observability & Drift Evaluation.
+   +---------------------------------------------------------------+
+   |          External Authz, Policy & Knowledge                   |
+   |         (Authz PDP/Regulatory &Threat Feeds)                  |
+   +----------------------------+----------------------------------+
+                                |(A) Authz Decision
+                                |    &Policy Context
+   +----------------------------V----------------------------------+
+   |               AI Guardrail Assistant                          |
+   |                                                               |
+   | +----------------------+         +---------------------+      |
+   | |Agent Observability   |         | Dynamic Policy      |      |
+   | |&Drift Evaluation     |-------->| Control&Intervention|      |
+   | |(Behavior &Compliance)|         |(Runtime Policy &PEP)|      |
+   | +----------------------+         +---------------------+      |
+   +----------^------------------------------|---------------------+
+              |                              |
+              | (D) Continuous Stream        |(B) Push/Update
+              |     Agent Observabilities    |   /Revoke guardrail
+              |                              |    & Gated Actions
+   +----------+------------------------------V---------------------+
+   |                                                               |
+   |                  Network Change Agent                         |
+   |                      (Untrusted)                              |
+   +----------------------------+----------------------------------+
+                                | (C) Validated Tool Calls/ Configs
+                                |
+   +----------------------------V----------------------------------+
+   |                                                               |
+   |          Network Controller (Packet/Optical)                  |
+   |                                                               |
+   +---------------------------------------------------------------+
+  Legend:
+  (A) AI Guardrail Assistant consumes baseline AuthZ decisions (Permit,
+      Deny, Held) and external regulatory/threat intelligence feeds.
+  (B) Dynamic Policy Control&Intervention pushes/updates/revokes runtime
+      guardrails and gates candidate actions on Network Change AI Agent.
+  (C) Once cleared by Guardrail Assistant, Network Change Agent releases
+      validated tool calls and configurations to the Network Controller.
+  (D) Continuous Agent Behavior Observability streams reasoning
+      trajectories, tool-call sequences, and violations back to Agent
+      Observability & Drift Evaluation.
 
-                Figure 3: AI-Driven Policy Enforcement
+                  Figure 3: AI-Driven Policy Enforcement
 
 3.1.4.  Agentic Video Session Handover using AI Guardrail
 
@@ -612,16 +616,16 @@ Legend:
              |     Outcome       |     Proposal|
              |     Records       |     & Gate  |
              |                   |     Decision|
-       +-----|-------------------V-------------V-----+
+       +-----+-------------------V-------------V-----+
        |                                             |
        |            Video Session Agent              |
        |        (Proposes Session Handover)          |
        |                                             |
-       +-----^---------------------------------|-----+
-             |                                 |
-             | (A) 4K Upgrade                  | (D) Authorized Handover
-             |     Request                     |(Post-Permit / Approval)
-       +-----|---------------------------------V-----+
+       +-----^-------------------------------+-------+
+             |                               |
+             | (A) 4K Upgrade                | (D) Authorized Handover
+             |     Request                   |(Post-Permit / Approval)
+       +-----+-------------------------------V-------+
        |  Edge Compute Node (Capacity Full: 4 HD)    |
        |                     |                       |
        |          [Source Session Migration]         |
@@ -742,7 +746,7 @@ Legend:
   Gateway|        FP Label|                    Update|      Update|
   Telem. |          [Human Operator]   ---------------            |
          |                             |                          |
-  +------|-----------------------------V-+     +----------------- V---+
+  +------+-----------------------------V-+     +----------------- V---+
   |            Agent Gateway             |<----|  TE Traffic AI Agent |
   |     (Enforcement Plane / MCP)        |     +----------------------+
   +--------------------------------------+
