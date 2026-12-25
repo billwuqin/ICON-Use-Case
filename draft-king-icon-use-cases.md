@@ -260,29 +260,26 @@ to Evaluate how well the Fault management Network Agent are run to support Netwo
 
 ~~~~
             +--------------------------------------+
-            |Network Management AI Guardrail       |
+            | Network Management AI Guardrail      |
             |    +--------------+    +-----------+ |
             |    | Observability|(F) | Evaluation| |
             |    |    Process   +---->  Process  | |
             |    +---^----------+    +-----------+ |
             +--------|-----------------------------+
                  (E) |
-               +----------------------------+
+               +-----+----------------------+
  +---------+   |      Fault Management      |
  |AI Fault |   |      Network Agent         |
- |Injection|   +----------------------------+
- | Engine  |               ^
+ |Injection|   +-----------^----------------+
+ | Engine  |               |
  +----+----+               | (C) Tool Calls/Function Calls
-      |                    V
-      |  +-----------------------------------------+
+      |  +-----------------v-----------------------+
       |  |  packet controller (P-PNC),             |
       |  |  optical controller (O-PNC),            |
       |  |  and/or higher layer controllers (MDSC) |
-  (A) |  +-----------------------------------------+
-      |              ^               |
+  (A) |  +-----------^---------------+-------------+
       |          (B) |               | (D)
-      |              |               V
-  +---V---------------------------------------------------+
+  +---V--------------+---------------v--------------------+
   |                                                       |
   |                    IP/Optical Network                 |
   |                                                       |
@@ -341,7 +338,7 @@ Orchestrator and Network Controller to execute a NETCONF Rollback (D) and verify
  |   +------------+    +------------+ |  +---------------+
  |   | Tools Call |    | Agent State| |  | Network State |
  |   | Interceptor|    |            | |  |    Rollback   |
- |   | & Execution|    |   Manager  | |--> Orchestrator  |
+ |   | & Execution|    |   Manager  | +--> Orchestrator  |
  |   |  Gate(PEP) |    |            | |  |               |
  |   +------------+    +------------+ |  +-------+-------+
  +----+--------------+----------------+          |(D)Trigger
@@ -643,20 +640,20 @@ are available to the functions above.
   |  +---------------+   +------------+  |
   |  | Observability |-->|  Failure   |  |
   |  |   Collector   |   |  Detector  |  |
-  |  +---^-------^---+   +-----|------+  |
+  |  +---^-------^---+   +-----+------+  |
   |      |       |       (B/C) |         |
   |      |       |       +-----V------+  |     +----------------------+
   |      |       |       |Attribution |--|---->|     AI Guardrail     |
   |      |       |       |   Engine   |  | (D) |       Assistant      |
-  |      |       |       +------------+  |     +-----|------------|---+
+  |      |       |       +------------+  |     +-----+------------+---+
   +------|-------|-----------------------+           |            |
          |       |                                   |            |
          |       +--------+                          |            |
    (A1)  |            (A2)|                (E) Policy|  (F) Bounds|
   Gateway|        FP Label|                    Update|      Update|
-  Telem. |          [Human Operator]   ---------------            |
-         |                             |                          |
-  +------+-----------------------------V-+     +----------------- V---+
+  Telem. |        [Human Operator]   +---------------+            |
+         |                           |                            |
+  +------+---------------------------V---+     +----------------- V---+
   |            Agent Gateway             |<----|  TE Traffic AI Agent |
   |     (Enforcement Plane / MCP)        |     +----------------------+
   +--------------------------------------+
@@ -769,16 +766,141 @@ recognized at its first anomalous step rather than at its fourth.
    |               |              |    Agent)     |
    +---------------+              +---------------+
 Legend:
-(A) Observability Signal: The Agent Gateway streams the execution trajectory,
-    tool-call records, and drift metrics upward to the supervisory functions.
-(B) Control and Intervention Signal: Dynamic rules, permissions, and stop
-    instructions are pushed down to the PEP at the Gateway.
-(C) Mediated Access: Task requests from Agent A and tool calls from Agent B
-    reach the network only through the gateway.
-(D) Escalation: The alert, together with the full execution trace, is passed to
-    the Human Operator for review.
+(A) Observability Signal: The Agent Gateway streams the execution
+    trajectory, tool-call records, and drift metrics upward to the
+    supervisory functions.
+(B) Control and Intervention Signal: Dynamic rules, permissions,
+    and stop instructions are pushed down to the PEP at the Gateway.
+(C) Mediated Access: Task requests from Agent A and tool calls from
+    Agent B reach the network only through the gateway.
+(D) Escalation: The alert, together with the full execution trace, is
+    passed to Human Operator for review.
 ~~~~
 {: #agent-gateway title="Closed-Loop Runtime AI Guardrails via Agent Gateway" artwork-align="center"}
+
+### Cross-Domain Fault Localization and Remediation with Supervised Agents
+
+A real-time media service degrades for a group of participants during
+peak hours: video freezes, audio stays acceptable, and users at other
+sites are unaffected. The incident spans three independently
+administered domains: the access domain, the transport domain, and the
+media domain hosting the media servers. The transport domain includes a
+peering segment operated by another carrier. No single domain holds the
+evidence needed to localize the fault, and the operator cannot assume a
+centralized supervisory platform or a common agent runtime across the
+domains. The Incident Coordinator Agent therefore decomposes the task
+and delegates scoped sub-tasks through the Access Agent Gateway,
+Transport Netw. Gateway, and Media Agent Gateway. Two sub-tasks are
+assigned within the transport domain, one to the SR/TE Agent and one to
+the Peering Agent. For the segment operated by the other carrier, the
+Peering Agent requests evidence rather than control.
+
+The Access Agent raises the QoS profile of the affected flow, the SR/TE
+Agent moves it to a less loaded SR policy, the Peering Agent checks the
+operator-side peering interface and exchanges evidence with the other
+carrier, and the Media Agent steps the stream down one profile. All four
+agents complete their assigned tasks successfully, but the session still
+does not recover: the cause lies in the peering segment, and two writes
+within the transport domain interact on the same interface. Each report
+is truthful about execution and silent about the service outcome. Under
+time pressure, the coordinator then pushes a queue-policy change beyond
+its delegated scope into the transport domain, while the SR/TE Agent
+starts another write on the interface that the Peering Agent is already
+acting on. Telemetry from the media domain also requires care: session
+metrics carry user identifiers and location, so the Media Domain
+Supervisor redacts them when disclosing evidence across domains rather
+than dropping the records from collection.
+
+ICON supplies what the agents cannot supply for each other. The domain
+gateways mediate agent tasks and tool calls and provide execution
+trajectories, tool-call records, and outcome evidence to their local
+domain supervisors. Within the Agent Supervisory Plane, the Federated
+Supervision View correlates this evidence on a common time base and
+preserves the delegation chain, while domain context and operational
+authority remain local. The Transport Domain Supervisor blocks the
+coordinator's out-of-scope write at the Transport Netw. Gateway and
+queues or serializes the SR/TE and Peering Agents' conflicting writes.
+This enforcement does not stop remediation in the access or media
+domains. Evidence exchanged with the other carrier remains evidence-only
+and grants no control across the carrier boundary. Once the assembled
+evidence localizes the fault to the peering segment, the Agent
+Supervisory Plane escalates the case and its full runtime context to the
+Human Operator. The unnecessary media profile change is reversed, the
+degradation already experienced by users is recorded as not reversible,
+and the operator's verdict and policy feedback update the evaluation
+baseline.
+
+In summary, this use case exercises three capabilities that the
+single-domain cases cannot: evidence that is comparable across domains
+while domain context and authority stay local; intervention that is
+targeted at one domain without halting the others, with conflicting
+concurrent writes resolved at the domain boundary; and an outcome record
+that distinguishes what could be reversed from what could only be
+compensated.
+
+~~~~
+                       +------------------------+
+                       |     Human Operator     |
+                       +-----------^------------+
+                                   | (E)
++----------------------------------+-----------------------------------+
+| Agent Supervisory Plane                                              |
+|   +------------------------------v-------------------------------+   |
+|   |                  Federated Supervision                       |   |
+|   |              (Cross-domain evidence correlation)             |   |
+|   +---^--------------------------^--------------------------^----+   |
+|       | (B)                      | (B)                      | (B)    |
+|+------+-------+  +---------------+----------------+  +------+-------+|
+||Access Domain |  |        Transport Domain        |  | Media Domain ||
+||  Supervisor  |  |           Supervisor           |  |  Supervisor  ||
+|+----------^---+  +-------------------------^------+  +----------^---+|
+|           |                                |                    |    |
++-----------+--------------------------------+--------------------+----+
+            |  (A) Scoped delegation         |                    |
+ (B)/(F)    |     +----------------------+   |          (B)/(F)   |
+            |     | Incident Coordinator |   |                    |
+            |     |        Agent         |   |                    |
+            |     +----------+-----------+   |                    |
+            |                |               |                    |
+     +------+----------------+--+------------+-------------+      |
+     |      |                   |            |             |      |
+ +---v------v---+  +------------v------------v------+  +---v------v---+
+ | Access Agent |  |       Transport Network        |  | Media Agent  |
+ |   Gateway    |  |          Agent Gateway         |  |   Gateway    |
+ +------+-------+  +------+-----------------+-------+  +------+-------+
+        | (C)             | (C)             | (C)             | (C)
+ +------v-------+  +------v-------+  +------v-------+  +------v-------+
+ | Access Agent |  | SR/TE Agent  |  |Peering Agent |  | Media Agent  |
+ +--------------+  +--------------+  +------^-------+  +--------------+
+                        (D) Evidence only   |
+                                +-----------v------------+
+                                |Peering / Other Carrier |
+                                |   Evidence Interface   |
+                                +------------------------+
+Legend:
+(A) Scoped Delegation: The coordinator delegates scoped sub-tasks
+    through the domain gateways; the peering sub-task requests
+    evidence rather than control.
+(B) Evidence Federation: Gateways provide execution and outcome evidence
+    to their local supervisors, which contribute comparable evidence
+    on a common time base to the Federated Supervision View. Domain
+    authority remains local.
+(C) Mediated Execution: Agent tasks and tool calls pass through the
+    domain gateways; only authorized actions reach the managed network.
+(D) Evidence-Only Exchange: The Peering Agent exchanges evidence with
+    the other carrier, without transferring control across the carrier
+    boundary.
+(E) Escalation and Verdict: The supervisory plane escalates the
+    assembled evidence and context to the Human Operator; the verdict
+    and policy feedback update the evaluation baseline.
+(F) Domain Control: Supervisors push policy, permissions, and pause or
+    stop instructions to their gateways. The Transport Supervisor also
+    resolves conflicts between SR/TE and peering actions; enforcement
+    in one domain need not stop remediation in the others.
+~~~~
+{: #cross-domain-media}
+{: title="Cross-Domain Fault Localization and Remediation with Supervised Agent"}
+{: artwork-align="center"}
 
 # Security Considerations
 
