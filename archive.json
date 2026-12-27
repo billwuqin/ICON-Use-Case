@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-24T04:36:12.842185+00:00",
+  "timestamp": "2026-12-27T03:54:31.067204+00:00",
   "repo": "billwuqin/ICON-Use-Case",
   "labels": [
     {
@@ -780,25 +780,35 @@
       "id": "PR_kwDOU0hRtM8AAAABZr58Hw",
       "title": "Refine multi-agent case and updates figure legends - Update draft-king-icon-use-cases.md",
       "url": "https://github.com/billwuqin/ICON-Use-Case/pull/13",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "cheneyzhoucheng",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Refine Case6 (Multi-Agent Scenario), and upadate figure legend descriptions for all cases.",
       "createdAt": "2026-12-24T03:39:40Z",
-      "updatedAt": "2026-12-24T04:11:14Z",
+      "updatedAt": "2026-12-24T06:15:00Z",
       "baseRepository": "billwuqin/ICON-Use-Case",
       "baseRefName": "main",
       "baseRefOid": "4eea4d6a911e2f3035bf7dc9c5d08c4864702c96",
       "headRepository": "billwuqin/ICON-Use-Case",
       "headRefName": "chengzhou-patch-4",
       "headRefOid": "088f7fcb6c140822a9d00e6867b5b9a911dee33d",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
-      "comments": [],
+      "closedAt": "2026-12-24T06:13:31Z",
+      "mergedAt": "2026-12-24T06:13:30Z",
+      "mergedBy": "cheneyzhoucheng",
+      "mergeCommit": {
+        "oid": "d51a33748de52d1ba853d2e57c172c2c462e5b9b"
+      },
+      "comments": [
+        {
+          "author": "cheneyzhoucheng",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Refine Case6 (Multi-Agent Scenario), and upadate figure legend descriptions for all cases, with 3 commits.",
+          "createdAt": "2026-12-24T06:15:00Z",
+          "updatedAt": "2026-12-24T06:15:00Z"
+        }
+      ],
       "reviews": [
         {
           "id": "PRR_kwDOU0hRtM8AAAABgt0IVA",
@@ -821,6 +831,62 @@
           ]
         }
       ]
+    },
+    {
+      "number": 14,
+      "id": "PR_kwDOU0hRtM8AAAABZujujw",
+      "title": "Add Zhao jing as coauthor",
+      "url": "https://github.com/billwuqin/ICON-Use-Case/pull/14",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-24T06:51:30Z",
+      "updatedAt": "2026-12-24T06:52:22Z",
+      "baseRepository": "billwuqin/ICON-Use-Case",
+      "baseRefName": "main",
+      "baseRefOid": "d51a33748de52d1ba853d2e57c172c2c462e5b9b",
+      "headRepository": "billwuqin/ICON-Use-Case",
+      "headRefName": "billwuqin-patch-7",
+      "headRefOid": "26fff86990467b1a4c9b1bf5d82418d45eb3361e",
+      "closedAt": "2026-12-24T06:52:21Z",
+      "mergedAt": "2026-12-24T06:52:21Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "51747ee3b3b61ba37b30834a1343f9d0514f767f"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 15,
+      "id": "PR_kwDOU0hRtM8AAAABaEAgQQ",
+      "title": "add multi-domain use case -  Update draft-king-icon-use-cases.md",
+      "url": "https://github.com/billwuqin/ICON-Use-Case/pull/15",
+      "state": "MERGED",
+      "author": "cheneyzhoucheng",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Add Cross-Domain Fault Localization and Remediation with Supervised Agent; and refine figures with minor changes.",
+      "createdAt": "2026-12-25T07:49:30Z",
+      "updatedAt": "2026-12-25T10:01:40Z",
+      "baseRepository": "billwuqin/ICON-Use-Case",
+      "baseRefName": "main",
+      "baseRefOid": "51747ee3b3b61ba37b30834a1343f9d0514f767f",
+      "headRepository": "billwuqin/ICON-Use-Case",
+      "headRefName": "chengzhou-patch-5",
+      "headRefOid": "388c58ad7740f63e5410589a6e59c0b2260e3d55",
+      "closedAt": "2026-12-25T10:01:40Z",
+      "mergedAt": "2026-12-25T10:01:40Z",
+      "mergedBy": "cheneyzhoucheng",
+      "mergeCommit": {
+        "oid": "58b48a87ba98d305bce1aca259e55a44b50455f8"
+      },
+      "comments": [],
+      "reviews": []
     }
   ]
 }
