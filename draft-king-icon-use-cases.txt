@@ -5,7 +5,7 @@
 Network Working Group                                            C. Zhou
 Internet-Draft                                              China Mobile
 Intended status: Informational                                  R. Rokui
-Expires: 28 June 2027                                              Ciena
+Expires: 4 July 2027                                               Ciena
                                                                  D. King
                                                     Lancaster University
                                                                   M. Jin
@@ -14,7 +14,7 @@ Expires: 28 June 2027                                              Ciena
                                                                    Nokia
                                                                  J. Zhao
                                                             China Unicom
-                                                        25 December 2026
+                                                        31 December 2026
 
 
       Use Cases for Agent Observability, Intervention and Control
@@ -56,7 +56,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 28 June 2027.
+   This Internet-Draft will expire on 4 July 2027.
 
 Copyright Notice
 
@@ -178,17 +178,22 @@ Table of Contents
    explicitly excluded from ICON and are instead addressed by related
    efforts:
 
-   *  Agent Discovery, Trust, and Authorization: Covered by the DAWN WG
-      activity.
+   *  Agent Discovery: Covered by the DAWN WG activity [DAWN-WG].
 
-   *  Agent-to-Agent Communication: Covered by the AGENTPROTO WG
-      activity.
+   *  Workload identity, delegated authorization, and network access
+      control: Addressed by WIMSE [I-D.ietf-wimse-arch], OAuth 2.0
+      [RFC6749], and network-device access-control mechanisms such as
+      NACM [RFC8341]; ICON consumes these mechanisms rather than
+      redefining them.
+
+   *  Agent-to-Agent Dialog and Lifecycle Correlation: Covered by the
+      AGENTPROTO WG activity [AGENTPROTO-WG].
 
    *  Agent Use of Delegation and Interaction Traceability: Covered by
-      the AUDIT BOF activity
+      the AUDIT architecture work [I-D.kuehlewind-audit-architecture].
 
-   *  Agent-to-Agent and Agent to Controller communication for Intent
-      based management: Covered by the AINETOPS activity
+   *  Intent-based Agent-to-Agent and Agent-to-Controller Communication:
+      Covered by the AINetOps work [I-D.king-rokui-ainetops-usecases].
 
 1.3.  Scope
 
@@ -291,7 +296,9 @@ Table of Contents
    robustness by identifying network weaknesses and validating automated
    recovery mechanisms before real failures occur, addressing both
    single-layer (IP or optical) and multi-layer (IP over optical)
-   scenarios.
+   scenarios.  The packet network controller (P-PNC), optical network
+   controller (O-PNC), and multi-domain service coordinator (MDSC) roles
+   used below follow the ACTN architecture [RFC8453].
 
    The Fault management Network Agent analyzes historical failure data
    (e.g., fiber cuts, equipment outages), real-time telemetry (e.g.,
@@ -371,18 +378,18 @@ Table of Contents
    (Permit, Deny, or Held) (A).  Based on this decision, the Guardrail
    Assistant enforces gated tool execution (such as Hold or Block) (B)
    before authorized changes are committed through the Network
-   Controller using transactional mechanisms like NETCONF Commit.  For
-   example, if the AI Agent enters an infinite remediation loop or
-   pushes a faulty configuration during network troubleshooting, the
-   Guardrail Assistant immediately detects the anomaly or receives an
-   operator override and initiates dual-state recovery.  Its Agent State
-   Manager pauses the agent, reverts its internal state (Reasoning
-   Trajectory, Task Queue and Memory, and Active Tool Scopes), and
-   enforces an authorization scope downgrade (e.g., from Execute to
-   Read-Only) to quarantine the agent from autonomous retries (C), while
-   simultaneously triggering the Network State Rollback Orchestrator and
-   Network Controller to execute a NETCONF Rollback (D) and verify
-   baseline network restoration.
+   Controller using transactional mechanisms like NETCONF Commit
+   [RFC6241].  For example, if the AI Agent enters an infinite
+   remediation loop or pushes a faulty configuration during network
+   troubleshooting, the Guardrail Assistant immediately detects the
+   anomaly or receives an operator override and initiates dual-state
+   recovery.  Its Agent State Manager pauses the agent, reverts its
+   internal state (Reasoning Trajectory, Task Queue and Memory, and
+   Active Tool Scopes), and enforces an authorization scope downgrade
+   (e.g., from Execute to Read-Only) to quarantine the agent from
+   autonomous retries (C), while simultaneously triggering the Network
+   State Rollback Orchestrator and Network Controller to execute a
+   NETCONF Rollback (D) and verify baseline network restoration.
 
                           +-------------------+
                           |Authz&Policy Server|
@@ -1060,6 +1067,38 @@ Legend:
 
 5.2.  Informative References
 
+   [AGENTPROTO-WG]
+              "Agent Communication Protocols (AGENTPROTO) Working Group
+              Charter", 2026,
+              <https://datatracker.ietf.org/group/agentproto/about/>.
+
+   [DAWN-WG]  "Discovery of Agents With Names (DAWN) Working Group
+              Charter", 2026,
+              <https://datatracker.ietf.org/group/dawn/about/>.
+
+   [I-D.ietf-wimse-arch]
+              Salowey, J. A., Rosomakho, Y., and H. Tschofenig,
+              "Workload Identity in a Multi System Environment (WIMSE)
+              Architecture", Work in Progress, Internet-Draft, draft-
+              ietf-wimse-arch-09, 16 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-wimse-
+              arch-09>.
+
+   [I-D.king-rokui-ainetops-usecases]
+              Rokui, R., King, D., and Q. Wu, "Artificial Intelligence
+              (AI) for Network Operations", Work in Progress, Internet-
+              Draft, draft-king-rokui-ainetops-usecases-03, 2 November
+              2026, <https://datatracker.ietf.org/doc/html/draft-king-
+              rokui-ainetops-usecases-03>.
+
+   [I-D.kuehlewind-audit-architecture]
+              Kühlewind, M. and H. Birkholz, "An Architecture for
+              Auditing Agent Delegation and Interactions", Work in
+              Progress, Internet-Draft, draft-kuehlewind-audit-
+              architecture-01, 7 September 2026,
+              <https://datatracker.ietf.org/doc/html/draft-kuehlewind-
+              audit-architecture-01>.
+
    [I-D.wmz-nmrg-agent-ndt-arch]
               Wu, Q., Zhou, C., Contreras, L. M., Han, S., and Y. Hong,
               "Network Digital Twin and Agentic AI based Architecture
@@ -1071,6 +1110,25 @@ Legend:
    [ICON]     "Observability, Intervention and Control of Network
               Management Agent", 2026, <https://github.com/billwuqin/
               Agent-Observability-Intervention-Control>.
+
+   [RFC6241]  Enns, R., Ed., Bjorklund, M., Ed., Schoenwaelder, J., Ed.,
+              and A. Bierman, Ed., "Network Configuration Protocol
+              (NETCONF)", RFC 6241, DOI 10.17487/RFC6241, June 2011,
+              <https://www.rfc-editor.org/rfc/rfc6241>.
+
+   [RFC6749]  Hardt, D., Ed., "The OAuth 2.0 Authorization Framework",
+              RFC 6749, DOI 10.17487/RFC6749, October 2012,
+              <https://www.rfc-editor.org/rfc/rfc6749>.
+
+   [RFC8341]  Bierman, A. and M. Bjorklund, "Network Configuration
+              Access Control Model", STD 91, RFC 8341,
+              DOI 10.17487/RFC8341, March 2018,
+              <https://www.rfc-editor.org/rfc/rfc8341>.
+
+   [RFC8453]  Ceccarelli, D., Ed. and Y. Lee, Ed., "Framework for
+              Abstraction and Control of TE Networks (ACTN)", RFC 8453,
+              DOI 10.17487/RFC8453, August 2018,
+              <https://www.rfc-editor.org/rfc/rfc8453>.
 
 Appendix A.  IANA Considerations
 

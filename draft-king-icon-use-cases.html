@@ -1062,7 +1062,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Zhou, et al.</td>
-<td class="center">Expires 28 June 2027</td>
+<td class="center">Expires 4 July 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1075,12 +1075,12 @@ svg {
 <dd class="internet-draft">draft-king-icon-use-cases-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-25" class="published">25 December 2026</time>
+<time datetime="2026-12-31" class="published">31 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-28">28 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-07-04">4 July 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1151,7 +1151,7 @@ interaction scenarios.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 28 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 4 July 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1342,16 +1342,25 @@ during an IETF 127 side meeting and subsequent discussions on the AINetOPS and I
 addressed by related efforts:<a href="#section-1.2-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-1.2-3.1">
-            <p id="section-1.2-3.1.1">Agent Discovery, Trust, and Authorization: Covered by the DAWN WG activity.<a href="#section-1.2-3.1.1" class="pilcrow">¶</a></p>
+            <p id="section-1.2-3.1.1">Agent Discovery: Covered by the DAWN WG activity <span>[<a href="#DAWN-WG" class="cite xref">DAWN-WG</a>]</span>.<a href="#section-1.2-3.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.2-3.2">
-            <p id="section-1.2-3.2.1">Agent-to-Agent Communication: Covered by the AGENTPROTO WG activity.<a href="#section-1.2-3.2.1" class="pilcrow">¶</a></p>
+            <p id="section-1.2-3.2.1">Workload identity, delegated authorization, and network access control:
+Addressed by WIMSE <span>[<a href="#I-D.ietf-wimse-arch" class="cite xref">I-D.ietf-wimse-arch</a>]</span>, OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, and
+network-device access-control mechanisms such as NACM <span>[<a href="#RFC8341" class="cite xref">RFC8341</a>]</span>; ICON
+consumes these mechanisms rather than redefining them.<a href="#section-1.2-3.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.2-3.3">
-            <p id="section-1.2-3.3.1">Agent Use of Delegation and Interaction Traceability: Covered by the AUDIT BOF activity<a href="#section-1.2-3.3.1" class="pilcrow">¶</a></p>
+            <p id="section-1.2-3.3.1">Agent-to-Agent Dialog and Lifecycle Correlation: Covered by the AGENTPROTO
+WG activity <span>[<a href="#AGENTPROTO-WG" class="cite xref">AGENTPROTO-WG</a>]</span>.<a href="#section-1.2-3.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.2-3.4">
-            <p id="section-1.2-3.4.1">Agent-to-Agent and Agent to Controller communication for Intent based management: Covered by the AINETOPS activity<a href="#section-1.2-3.4.1" class="pilcrow">¶</a></p>
+            <p id="section-1.2-3.4.1">Agent Use of Delegation and Interaction Traceability: Covered by the AUDIT
+architecture work <span>[<a href="#I-D.kuehlewind-audit-architecture" class="cite xref">I-D.kuehlewind-audit-architecture</a>]</span>.<a href="#section-1.2-3.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.2-3.5">
+            <p id="section-1.2-3.5.1">Intent-based Agent-to-Agent and Agent-to-Controller Communication: Covered
+by the AINetOps work <span>[<a href="#I-D.king-rokui-ainetops-usecases" class="cite xref">I-D.king-rokui-ainetops-usecases</a>]</span>.<a href="#section-1.2-3.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -1494,7 +1503,9 @@ degradation- AI Guardrail system assesses the network Agent's ability
 to detect, respond to, and help network recover from faults.  This approach enhances
 network robustness by identifying network weaknesses and validating automated recovery
 mechanisms before real failures occur, addressing both single-layer
-(IP or optical) and multi-layer (IP over optical) scenarios.<a href="#section-3.1.1-1" class="pilcrow">¶</a></p>
+(IP or optical) and multi-layer (IP over optical) scenarios. The packet network controller
+(P-PNC), optical network controller (O-PNC), and multi-domain service coordinator (MDSC)
+roles used below follow the ACTN architecture <span>[<a href="#RFC8453" class="cite xref">RFC8453</a>]</span>.<a href="#section-3.1.1-1" class="pilcrow">¶</a></p>
 <p id="section-3.1.1-2">The Fault management Network Agent analyzes historical failure data (e.g., fiber cuts,
 equipment outages), real-time telemetry (e.g., latency, BER), and
 external factors (e.g., weather events, traffic surges) to model
@@ -1573,7 +1584,7 @@ poisoned agent reasoning while restoring baseline network configurations.<a href
 Gate (PEP) and queries the Authz &amp; Policy Server, which integrates automated policy checks with human operator
 oversight, to obtain an authorization decision (Permit, Deny, or Held) (A). Based on this decision, the Guardrail
 Assistant enforces gated tool execution (such as Hold or Block) (B) before authorized changes are committed
-through the Network Controller using transactional mechanisms like NETCONF Commit. For example, if the AI Agent
+through the Network Controller using transactional mechanisms like NETCONF Commit <span>[<a href="#RFC6241" class="cite xref">RFC6241</a>]</span>. For example, if the AI Agent
 enters an infinite remediation loop or pushes a faulty configuration during network troubleshooting, the
 Guardrail Assistant immediately detects the anomaly or receives an operator override and initiates dual-state
 recovery. Its Agent State Manager pauses the agent, reverts its internal state (Reasoning Trajectory, Task Queue
@@ -2317,13 +2328,49 @@ Legend:
 <a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="AGENTPROTO-WG">[AGENTPROTO-WG]</dt>
+        <dd>
+<span class="refTitle">"Agent Communication Protocols (AGENTPROTO) Working Group Charter"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/group/agentproto/about/">https://datatracker.ietf.org/group/agentproto/about/</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="DAWN-WG">[DAWN-WG]</dt>
+        <dd>
+<span class="refTitle">"Discovery of Agents With Names (DAWN) Working Group Charter"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/group/dawn/about/">https://datatracker.ietf.org/group/dawn/about/</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-wimse-arch">[I-D.ietf-wimse-arch]</dt>
+        <dd>
+<span class="refAuthor">Salowey, J. A.</span>, <span class="refAuthor">Rosomakho, Y.</span>, and <span class="refAuthor">H. Tschofenig</span>, <span class="refTitle">"Workload Identity in a Multi System Environment (WIMSE) Architecture"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-wimse-arch-09</span>, <time datetime="2026-11-16" class="refDate">16 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-wimse-arch-09">https://datatracker.ietf.org/doc/html/draft-ietf-wimse-arch-09</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.king-rokui-ainetops-usecases">[I-D.king-rokui-ainetops-usecases]</dt>
+        <dd>
+<span class="refAuthor">Rokui, R.</span>, <span class="refAuthor">King, D.</span>, and <span class="refAuthor">Q. Wu</span>, <span class="refTitle">"Artificial Intelligence (AI) for Network Operations"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-king-rokui-ainetops-usecases-03</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-king-rokui-ainetops-usecases-03">https://datatracker.ietf.org/doc/html/draft-king-rokui-ainetops-usecases-03</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.kuehlewind-audit-architecture">[I-D.kuehlewind-audit-architecture]</dt>
+        <dd>
+<span class="refAuthor">Kühlewind, M.</span> and <span class="refAuthor">H. Birkholz</span>, <span class="refTitle">"An Architecture for Auditing Agent Delegation and Interactions"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-kuehlewind-audit-architecture-01</span>, <time datetime="2026-09-07" class="refDate">7 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-kuehlewind-audit-architecture-01">https://datatracker.ietf.org/doc/html/draft-kuehlewind-audit-architecture-01</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="I-D.wmz-nmrg-agent-ndt-arch">[I-D.wmz-nmrg-agent-ndt-arch]</dt>
         <dd>
 <span class="refAuthor">Wu, Q.</span>, <span class="refAuthor">Zhou, C.</span>, <span class="refAuthor">Contreras, L. M.</span>, <span class="refAuthor">Han, S.</span>, and <span class="refAuthor">Y. Hong</span>, <span class="refTitle">"Network Digital Twin and Agentic AI based Architecture for AI-driven Network Operations"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-wmz-nmrg-agent-ndt-arch-06</span>, <time datetime="2026-08-28" class="refDate">28 August 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-wmz-nmrg-agent-ndt-arch-06">https://datatracker.ietf.org/doc/html/draft-wmz-nmrg-agent-ndt-arch-06</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="ICON">[ICON]</dt>
-      <dd>
+        <dd>
 <span class="refTitle">"Observability, Intervention and Control of Network Management Agent"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://github.com/billwuqin/Agent-Observability-Intervention-Control">https://github.com/billwuqin/Agent-Observability-Intervention-Control</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6241">[RFC6241]</dt>
+        <dd>
+<span class="refAuthor">Enns, R., Ed.</span>, <span class="refAuthor">Bjorklund, M., Ed.</span>, <span class="refAuthor">Schoenwaelder, J., Ed.</span>, and <span class="refAuthor">A. Bierman, Ed.</span>, <span class="refTitle">"Network Configuration Protocol (NETCONF)"</span>, <span class="seriesInfo">RFC 6241</span>, <span class="seriesInfo">DOI 10.17487/RFC6241</span>, <time datetime="2011-06" class="refDate">June 2011</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6241">https://www.rfc-editor.org/rfc/rfc6241</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6749">[RFC6749]</dt>
+        <dd>
+<span class="refAuthor">Hardt, D., Ed.</span>, <span class="refTitle">"The OAuth 2.0 Authorization Framework"</span>, <span class="seriesInfo">RFC 6749</span>, <span class="seriesInfo">DOI 10.17487/RFC6749</span>, <time datetime="2012-10" class="refDate">October 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6749">https://www.rfc-editor.org/rfc/rfc6749</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8341">[RFC8341]</dt>
+        <dd>
+<span class="refAuthor">Bierman, A.</span> and <span class="refAuthor">M. Bjorklund</span>, <span class="refTitle">"Network Configuration Access Control Model"</span>, <span class="seriesInfo">STD 91</span>, <span class="seriesInfo">RFC 8341</span>, <span class="seriesInfo">DOI 10.17487/RFC8341</span>, <time datetime="2018-03" class="refDate">March 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8341">https://www.rfc-editor.org/rfc/rfc8341</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8453">[RFC8453]</dt>
+      <dd>
+<span class="refAuthor">Ceccarelli, D., Ed.</span> and <span class="refAuthor">Y. Lee, Ed.</span>, <span class="refTitle">"Framework for Abstraction and Control of TE Networks (ACTN)"</span>, <span class="seriesInfo">RFC 8453</span>, <span class="seriesInfo">DOI 10.17487/RFC8453</span>, <time datetime="2018-08" class="refDate">August 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8453">https://www.rfc-editor.org/rfc/rfc8453</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
