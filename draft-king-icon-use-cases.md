@@ -74,6 +74,16 @@ informative:
    target: https://github.com/billwuqin/Agent-Observability-Intervention-Control
    date: 2026
 
+ DAWN-WG:
+   title: "Discovery of Agents With Names (DAWN) Working Group Charter"
+   target: "https://datatracker.ietf.org/group/dawn/about/"
+   date: 2026
+
+ AGENTPROTO-WG:
+   title: "Agent Communication Protocols (AGENTPROTO) Working Group Charter"
+   target: "https://datatracker.ietf.org/group/agentproto/about/"
+   date: 2026
+
 --- abstract
 
 This document describes use cases for Agent Observability, Intervention, and
@@ -149,13 +159,21 @@ during an IETF 127 side meeting and subsequent discussions on the AINetOPS and I
 To maintain a focused scope, several adjacent problem areas are explicitly excluded from ICON and are instead
 addressed by related efforts:
 
-* Agent Discovery, Trust, and Authorization: Covered by the DAWN WG activity.
+* Agent Discovery: Covered by the DAWN WG activity {{DAWN-WG}}.
 
-* Agent-to-Agent Communication: Covered by the AGENTPROTO WG activity.
+* Workload identity, delegated authorization, and network access control:
+  Addressed by WIMSE {{?I-D.ietf-wimse-arch}}, OAuth 2.0 {{?RFC6749}}, and
+  network-device access-control mechanisms such as NACM {{?RFC8341}}; ICON
+  consumes these mechanisms rather than redefining them.
 
-* Agent Use of Delegation and Interaction Traceability: Covered by the AUDIT BOF activity
+* Agent-to-Agent Dialog and Lifecycle Correlation: Covered by the AGENTPROTO
+  WG activity {{AGENTPROTO-WG}}.
 
-* Agent-to-Agent and Agent to Controller communication for Intent based management: Covered by the AINETOPS activity
+* Agent Use of Delegation and Interaction Traceability: Covered by the AUDIT
+  architecture work {{?I-D.kuehlewind-audit-architecture}}.
+
+* Intent-based Agent-to-Agent and Agent-to-Controller Communication: Covered
+  by the AINetOps work {{?I-D.king-rokui-ainetops-usecases}}.
 
 ## Scope
 
@@ -243,7 +261,9 @@ degradation- AI Guardrail system assesses the network Agent's ability
 to detect, respond to, and help network recover from faults.  This approach enhances
 network robustness by identifying network weaknesses and validating automated recovery
 mechanisms before real failures occur, addressing both single-layer
-(IP or optical) and multi-layer (IP over optical) scenarios.
+(IP or optical) and multi-layer (IP over optical) scenarios. The packet network controller
+(P-PNC), optical network controller (O-PNC), and multi-domain service coordinator (MDSC)
+roles used below follow the ACTN architecture {{?RFC8453}}.
 
 The Fault management Network Agent analyzes historical failure data (e.g., fiber cuts,
 equipment outages), real-time telemetry (e.g., latency, BER), and
@@ -314,7 +334,7 @@ The AI Guardrail Assistant intercepts tool calls from the AI Agent via its Tools
 Gate (PEP) and queries the Authz & Policy Server, which integrates automated policy checks with human operator
 oversight, to obtain an authorization decision (Permit, Deny, or Held) (A). Based on this decision, the Guardrail
 Assistant enforces gated tool execution (such as Hold or Block) (B) before authorized changes are committed
-through the Network Controller using transactional mechanisms like NETCONF Commit. For example, if the AI Agent
+through the Network Controller using transactional mechanisms like NETCONF Commit {{?RFC6241}}. For example, if the AI Agent
 enters an infinite remediation loop or pushes a faulty configuration during network troubleshooting, the
 Guardrail Assistant immediately detects the anomaly or receives an operator override and initiates dual-state
 recovery. Its Agent State Manager pauses the agent, reverts its internal state (Reasoning Trajectory, Task Queue
