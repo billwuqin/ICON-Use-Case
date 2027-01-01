@@ -676,13 +676,6 @@ Legend:
 
 ## Multi-Agent Scenarios
 
-While the preceding scenario illustrates runtime guardrail enforcement across collaborating agents within a
-single administrative domain under a unified supervisory plane, operational incidents frequently span multiple
-independently administered domains with distinct policies, telemetry visibility, and operational authorities.
-In such environments, a single centralized supervisor cannot directly govern all participating agents or inspect
-unfiltered cross-domain telemetry; instead, local domain supervisors must enforce boundary guardrails independently
-while contributing correlated, data-minimized evidence to a federated supervisory view.
-
 ### Summary of Multi-Agent Guardrail Mechanisms
 
 Across both single-domain mediated collaboration and cross-domain federated topologies, ICON provides runtime
@@ -811,6 +804,13 @@ Legend:
 {: #agent-gateway title="Closed-Loop Runtime AI Guardrails via Agent Gateway" artwork-align="center"}
 
 ### Cross-Domain Fault Localization and Remediation with Supervised Agents
+
+While the preceding scenario illustrates runtime guardrail enforcement across collaborating agents within a
+single administrative domain under a unified supervisory plane, operational incidents frequently span multiple
+independently administered domains with distinct policies, telemetry visibility, and operational authorities.
+In such environments, a single centralized supervisor cannot directly govern all participating agents or inspect
+unfiltered cross-domain telemetry; instead, local domain supervisors must enforce boundary guardrails independently
+while contributing correlated, data-minimized evidence to a federated supervisory view.
 
 A real-time media service degrades for a group of participants during
 peak hours: video freezes, audio stays acceptable, and users at other
