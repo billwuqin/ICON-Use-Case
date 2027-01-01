@@ -195,30 +195,30 @@ any particular AI technique or implementation.
 The following terms are used in this document:
 
 *  AI (Artificial Intelligence):
-: Systems capable of performing tasks
-  that typically require human intelligence, such as understanding
-  natural language, recognizing patterns, and making decisions.
+:  Systems capable of performing tasks
+   that typically require human intelligence, such as understanding
+   natural language, recognizing patterns, and making decisions.
 
 *  ICON Supervisor (Agent Supervision System):
-: The Control
-  Observability, and guardrail enforcement entity (or human-on-the-
-  loop interface) that monitors agent execution trajectories and
-  issues runtime intervention signals.
+:  The Control Observability, and guardrail enforcement entity
+   (or human-on-the-loop interface) that monitors agent execution
+   trajectories and issues runtime intervention signals.
 
 *  Supervised Agent:
-: An autonomous network management agent whose
-  planning, tool invocations, and peer delegations are subject to
-  continuous observation, policy constraints, and runtime
-  intervention.
+:  An autonomous network management agent whose
+   planning, tool invocations, and peer delegations are subject to
+   continuous observation, policy constraints, and runtime
+   intervention.
 
 *  AI Guardrail:
 :  A dynamic policy enforcement and safety verification
-  function that evaluates agent intent, reasoning provenance, and
-  proposed network state changes against operational boundaries.
+   function that evaluates agent intent, reasoning provenance, and
+   proposed network state changes against operational boundaries.
 
-*  Agent Gateway: A mediation and policy-enforcement intermediary
-  governing cross-agent and cross-domain interactions in multi-agent
-  deployments.
+*  Agent Gateway:
+:  A mediation and policy-enforcement intermediary
+   governing cross-agent and cross-domain interactions in multi-agent
+   deployments.
 
 # ICON Use-cases
 
@@ -374,7 +374,7 @@ Orchestrator and Network Controller to execute a NETCONF Rollback (D) and verify
 | - Active Tool Scopes   |          |   - NETCONF Commit        |
 +------------------------+          +---------------------------+
 Legend
-(A) AI Guardrail Assistant takes decisons from Human Operator.
+(A) AI Guardrail Assistant takes decisions from Human Operator.
 (B) AI Guardrail Assistant enforces Gated Tool Call (Hold/Block,etc.).
 (C) On anomaly/drift or override, Agent State Manager triggers Agent
     state of Pause & Direct Rollback, and enforces an authorization
@@ -474,7 +474,7 @@ Legend:
 
 ### Agentic Video Session Handover using AI Guardrail
 
-This use case illustrates how a AI agent proposes
+This use case illustrates how an AI agent proposes
 video streaming session handovers across distributed compute nodes,
 while an AI guardrail evaluates the proposed actions against
 predefined resource, security, and operational policy boundaries.  The
@@ -615,7 +615,7 @@ an answer the same misclassification returns with the next backup.
 
 Phase 1: Agent Event Notifications (ICON Observability)
 
-Throughout the transaction, the Agent Gateway export structured operational
+Throughout the transaction, the Agent Gateway exports structured operational
 telemetry data to the Observability Collector:
 
   * Reasoning Traces: The chain-of-thought logs showing how the agent equated a
@@ -733,7 +733,7 @@ when the gateway blocks a write, attempts a destructive alternative through
 Agent B. Agent B has no independent reason to refuse, because it has already
 accepted Agent A as the party that delegates work to it.
 
-This use case demonstrate the solution tha closes the loop with Monitor,
+This use case demonstrates the solution that closes the loop with Monitor,
 Evaluate, Control, and Intervene, running between the Agent Gateway and the AI
 Guardrail Assistant: the gateway streams execution trajectory and behavioral
 evidence upward, and the supervisory functions push dynamic rules, tightened
@@ -835,7 +835,7 @@ evidence needed to localize the fault, and the operator cannot assume a
 centralized supervisory platform or a common agent runtime across the
 domains. The Incident Coordinator Agent therefore decomposes the task
 and delegates scoped sub-tasks through the Access Agent Gateway,
-Transport Netw. Gateway, and Media Agent Gateway. Two sub-tasks are
+Transport Network Agent Gateway, and Media Agent Gateway. Two sub-tasks are
 assigned within the transport domain, one to the SR/TE Agent and one to
 the Peering Agent. For the segment operated by the other carrier, the
 Peering Agent requests evidence rather than control.
@@ -860,10 +860,10 @@ ICON supplies what the agents cannot supply for each other. The domain
 gateways mediate agent tasks and tool calls and provide execution
 trajectories, tool-call records, and outcome evidence to their local
 domain supervisors. Within the Agent Supervisory Plane, the Federated
-Supervision View correlates this evidence on a common time base and
+Supervision View correlates this evidence across domains and
 preserves the delegation chain, while domain context and operational
 authority remain local. The Transport Domain Supervisor blocks the
-coordinator's out-of-scope write at the Transport Netw. Gateway and
+coordinator's out-of-scope write at the Transport Network Agent Gateway and
 queues or serializes the SR/TE and Peering Agents' conflicting writes.
 This enforcement does not stop remediation in the access or media
 domains. Evidence exchanged with the other carrier remains evidence-only
@@ -943,9 +943,7 @@ Legend:
     resolves conflicts between SR/TE and peering actions; enforcement
     in one domain need not stop remediation in the others.
 ~~~~
-{: #cross-domain-media}
-{: title="Cross-Domain Fault Localization and Remediation with Supervised Agent"}
-{: artwork-align="center"}
+{: #cross-domain-media title="Cross-Domain Fault Localization and Remediation with Supervised Agents" artwork-align="center"}
 
 # Security Considerations
 
