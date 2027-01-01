@@ -696,6 +696,31 @@ Legend:
 
 ## Multi-Agent Scenarios
 
+### Summary of Multi-Agent Guardrail Mechanisms
+
+Across both single-domain mediated collaboration and cross-domain federated topologies, ICON provides runtime
+guardrail protection without modifying underlying agent discovery (e.g., DAWN) or agent-to-agent communication
+protocols (e.g., AGENTPROTO, A2A, or MCP). By placing supervisory observability and policy enforcement at
+mediating Agent Gateways, ICON closes four operational gaps specific to multi-agent interactions:
+
+- End-to-End Delegation Attribution: Agent Gateways capture inter-agent task delegations, tool invocations,
+  and outcome evidence as correlated execution trajectories, preserving causal attribution across multi-hop
+  agent chains even when individual domains maintain local autonomy.
+
+- Multi-Hop Drift and Escalation Detection: Continuous trajectory evaluation detects behavioral drift, retry
+  loops, and authority laundering—such as a diagnostic agent coaxing a privileged peer agent into performing
+  unauthorized configuration changes—that single-turn input/output filters miss.
+
+- Authority Precedence and Boundary Enforcement: Dynamic control policies pushed to Gateway Policy Enforcement
+  Points (PEPs) ensure that supervisory guardrails and blast-radius limits strictly override peer-agent
+  instructions, blocking out-of-scope delegations and serializing conflicting concurrent writes at domain
+  boundaries.
+
+- Targeted Isolation and Coordinated Recovery: When multi-agent execution violates safety bounds or fails to
+  achieve intended operational outcomes, supervisors issue targeted runtime interventions to block specific
+  calls, quarantine misbehaving agent sessions without halting unaffected peers, coordinate rollback or
+  compensation, and escalate full runtime context to human operators.
+
 ### Closed-Loop Runtime AI Guardrails via Agent Gateway
 
 A Fault Agent (Client Agent A) is tasked with diagnosing and resolving latency
