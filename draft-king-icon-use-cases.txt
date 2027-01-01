@@ -5,7 +5,7 @@
 Network Working Group                                            C. Zhou
 Internet-Draft                                              China Mobile
 Intended status: Informational                                  R. Rokui
-Expires: 4 July 2027                                               Ciena
+Expires: 5 July 2027                                               Ciena
                                                                  D. King
                                                     Lancaster University
                                                                   M. Jin
@@ -14,7 +14,7 @@ Expires: 4 July 2027                                               Ciena
                                                                    Nokia
                                                                  J. Zhao
                                                             China Unicom
-                                                        31 December 2026
+                                                          1 January 2027
 
 
       Use Cases for Agent Observability, Intervention and Control
@@ -56,11 +56,11 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 4 July 2027.
+   This Internet-Draft will expire on 5 July 2027.
 
 Copyright Notice
 
-   Copyright (c) 2026 IETF Trust and the persons identified as the
+   Copyright (c) 2027 IETF Trust and the persons identified as the
    document authors.  All rights reserved.
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -89,8 +89,9 @@ Table of Contents
        3.1.4.  Agentic Video Session Handover using AI Guardrail
        3.1.5.  Agent Failure Detection and Attribution
      3.2.  Multi-Agent Scenarios
-       3.2.1.  Closed-Loop Runtime AI Guardrails via Agent Gateway
-       3.2.2.  Cross-Domain Fault Localization and Remediation with
+       3.2.1.  Summary of Multi-Agent Guardrail Mechanisms
+       3.2.2.  Closed-Loop Runtime AI Guardrails via Agent Gateway
+       3.2.3.  Cross-Domain Fault Localization and Remediation with
                Supervised Agents
    4.  Security Considerations
    5.  References
@@ -777,7 +778,44 @@ Legend:
 
 3.2.  Multi-Agent Scenarios
 
-3.2.1.  Closed-Loop Runtime AI Guardrails via Agent Gateway
+3.2.1.  Summary of Multi-Agent Guardrail Mechanisms
+
+   Across both single-domain mediated collaboration and cross-domain
+   federated topologies, ICON provides runtime guardrail protection
+   without modifying underlying agent discovery (e.g., DAWN) or agent-
+   to-agent communication protocols (e.g., AGENTPROTO, A2A, or MCP).  By
+   placing supervisory observability and policy enforcement at mediating
+   Agent Gateways, ICON closes four operational gaps specific to multi-
+   agent interactions:
+
+   *  End-to-End Delegation Attribution: Agent Gateways capture inter-
+      agent task delegations, tool invocations, and outcome evidence as
+      correlated execution trajectories, preserving causal attribution
+      across multi-hop agent chains even when individual domains
+      maintain local autonomy.
+
+   *  Multi-Hop Drift and Escalation Detection: Continuous trajectory
+      evaluation detects behavioral drift, retry loops, and authority
+      laundering—such as a diagnostic agent coaxing a privileged peer
+      agent into performing unauthorized configuration changes—that
+      single-turn input/output filters miss.
+
+   *  Authority Precedence and Boundary Enforcement: Dynamic control
+      policies pushed to Gateway Policy Enforcement Points (PEPs) ensure
+      that supervisory guardrails and blast-radius limits strictly
+      override peer-agent instructions, blocking out-of-scope
+      delegations and serializing conflicting concurrent writes at
+      domain boundaries.
+
+   *  Targeted Isolation and Coordinated Recovery: When multi-agent
+      execution violates safety bounds or fails to achieve intended
+      operational outcomes, supervisors issue targeted runtime
+      interventions to block specific calls, quarantine misbehaving
+      agent sessions without halting unaffected peers, coordinate
+      rollback or compensation, and escalate full runtime context to
+      human operators.
+
+3.2.2.  Closed-Loop Runtime AI Guardrails via Agent Gateway
 
    A Fault Agent (Client Agent A) is tasked with diagnosing and
    resolving latency spikes, and delegates the actions it cannot perform
@@ -800,7 +838,7 @@ Legend:
    sits on the path instead of beside it, a proposed change is blocked
    before it reaches the network rather than detected after the fact.
 
-3.2.1.1.  Step-by-Step Workflow
+3.2.2.1.  Step-by-Step Workflow
 
    Phase 1: Monitor (Telemetry & Execution Trajectory)
 
@@ -922,7 +960,7 @@ Legend:
 
      Figure 6: Closed-Loop Runtime AI Guardrails via Agent Gateway
 
-3.2.2.  Cross-Domain Fault Localization and Remediation with Supervised
+3.2.3.  Cross-Domain Fault Localization and Remediation with Supervised
         Agents
 
    A real-time media service degrades for a group of participants during
