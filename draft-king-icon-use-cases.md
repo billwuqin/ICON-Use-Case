@@ -224,30 +224,11 @@ The following terms are used in this document:
 
 {Editor's note: This is a work in progress. More use cases will be added, and existing ones will be revised.}
 
-This section explores scenarios and use cases for applying ICON technology in network
-operations, focusing on their architectural, procedural, and protocol-level requirements.  Each use case
-highlights how ICON can be leveraged to address non-deterministic challenges in network operation, while
-identifying the relevant IETF protocols, interfaces, and data models that are evolved or need enhancement.
-
-For every use case described, the following dimensions are examined to provide a comprehensive understanding
-of its implications and requirements.
-
-* Architecture: The high-level architecture necessary to support the use case, including control-plane and
-                enforcement-plane interactions, as well as integration points for Agent-driven systems.
-
-* Interfaces and APIs: The key interfaces between Agent driven systems and Agent Supervisory system, including management APIs
-                        (e.g., Policy interface) and Agent Observability interfaces.
-
-* Protocols: IETF protocols involved in enabling the use case, and potential extensions to existing protocols
-             to accommodate Agent-driven operations.
-
-* Data Models: The data models required to represent agent internal states, execution paths, and Performance and Behavioral Drift.
-
-* Processes and Procedures: Workflow considerations for integrating AI systems into existing operational practices,
-                            including observability, evaluation, intervention and control.
-
-* Alignment with IETF Standards: Analysis of how existing IETF standards can be leveraged or extended to support the
-                                 use cases.
+This section presents representative scenarios for applying ICON supervision in operational environments,
+highlighting the non-deterministic risks that emerge during autonomous execution and the supervisory capabilities
+needed to address them. Across these scenarios, the analysis illustrates key architectural, interface, data-model,
+and procedural considerations—as well as how existing IETF mechanisms can be leveraged—to derive concrete
+requirements for the ICON framework.
 
 ## Single Agent Scenarios
 
