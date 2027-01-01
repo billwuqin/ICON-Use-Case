@@ -693,7 +693,6 @@ Legend:
 ~~~~
 {: #fail-attr title="Agent Failure Detection and Attribution with AI Guardrail Support" artwork-align="center"}
 
-
 ## Multi-Agent Scenarios
 
 ### Summary of Multi-Agent Guardrail Mechanisms
@@ -720,6 +719,13 @@ mediating Agent Gateways, ICON closes four operational gaps specific to multi-ag
   achieve intended operational outcomes, supervisors issue targeted runtime interventions to block specific
   calls, quarantine misbehaving agent sessions without halting unaffected peers, coordinate rollback or
   compensation, and escalate full runtime context to human operators.
+
+While the preceding scenario illustrates runtime guardrail enforcement across collaborating agents within a
+single administrative domain under a unified supervisory plane, operational incidents frequently span multiple
+independently administered domains with distinct policies, telemetry visibility, and operational authorities.
+In such environments, a single centralized supervisor cannot directly govern all participating agents or inspect
+unfiltered cross-domain telemetry; instead, local domain supervisors must enforce boundary guardrails independently
+while contributing correlated, data-minimized evidence to a federated supervisory view.
 
 ### Closed-Loop Runtime AI Guardrails via Agent Gateway
 
