@@ -1993,12 +1993,6 @@ Legend:
         <h3 id="name-multi-agent-scenarios">
 <a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-multi-agent-scenarios" class="section-name selfRef">Multi-Agent Scenarios</a>
         </h3>
-<p id="section-3.2-1">While the preceding scenario illustrates runtime guardrail enforcement across collaborating agents within a
-single administrative domain under a unified supervisory plane, operational incidents frequently span multiple
-independently administered domains with distinct policies, telemetry visibility, and operational authorities.
-In such environments, a single centralized supervisor cannot directly govern all participating agents or inspect
-unfiltered cross-domain telemetry; instead, local domain supervisors must enforce boundary guardrails independently
-while contributing correlated, data-minimized evidence to a federated supervisory view.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
 <div id="summary-of-multi-agent-guardrail-mechanisms">
 <section id="section-3.2.1">
           <h4 id="name-summary-of-multi-agent-guar">
@@ -2187,7 +2181,13 @@ Legend:
           <h4 id="name-cross-domain-fault-localiza">
 <a href="#section-3.2.3" class="section-number selfRef">3.2.3. </a><a href="#name-cross-domain-fault-localiza" class="section-name selfRef">Cross-Domain Fault Localization and Remediation with Supervised Agents</a>
           </h4>
-<p id="section-3.2.3-1">A real-time media service degrades for a group of participants during
+<p id="section-3.2.3-1">While the preceding scenario illustrates runtime guardrail enforcement across collaborating agents within a
+single administrative domain under a unified supervisory plane, operational incidents frequently span multiple
+independently administered domains with distinct policies, telemetry visibility, and operational authorities.
+In such environments, a single centralized supervisor cannot directly govern all participating agents or inspect
+unfiltered cross-domain telemetry; instead, local domain supervisors must enforce boundary guardrails independently
+while contributing correlated, data-minimized evidence to a federated supervisory view.<a href="#section-3.2.3-1" class="pilcrow">¶</a></p>
+<p id="section-3.2.3-2">A real-time media service degrades for a group of participants during
 peak hours: video freezes, audio stays acceptable, and users at other
 sites are unaffected. The incident spans three independently
 administered domains: the access domain, the transport domain, and the
@@ -2200,8 +2200,8 @@ and delegates scoped sub-tasks through the Access Agent Gateway,
 Transport Network Agent Gateway, and Media Agent Gateway. Two sub-tasks are
 assigned within the transport domain, one to the SR/TE Agent and one to
 the Peering Agent. For the segment operated by the other carrier, the
-Peering Agent requests evidence rather than control.<a href="#section-3.2.3-1" class="pilcrow">¶</a></p>
-<p id="section-3.2.3-2">The Access Agent raises the QoS profile of the affected flow, the SR/TE
+Peering Agent requests evidence rather than control.<a href="#section-3.2.3-2" class="pilcrow">¶</a></p>
+<p id="section-3.2.3-3">The Access Agent raises the QoS profile of the affected flow, the SR/TE
 Agent moves it to a less loaded SR policy, the Peering Agent checks the
 operator-side peering interface and exchanges evidence with the other
 carrier, and the Media Agent steps the stream down one profile. All four
@@ -2215,8 +2215,8 @@ starts another write on the interface that the Peering Agent is already
 acting on. Telemetry from the media domain also requires care: session
 metrics carry user identifiers and location, so the Media Domain
 Supervisor redacts them when disclosing evidence across domains rather
-than dropping the records from collection.<a href="#section-3.2.3-2" class="pilcrow">¶</a></p>
-<p id="section-3.2.3-3">ICON supplies what the agents cannot supply for each other. The domain
+than dropping the records from collection.<a href="#section-3.2.3-3" class="pilcrow">¶</a></p>
+<p id="section-3.2.3-4">ICON supplies what the agents cannot supply for each other. The domain
 gateways mediate agent tasks and tool calls and provide execution
 trajectories, tool-call records, and outcome evidence to their local
 domain supervisors. Within the Agent Supervisory Plane, the Federated
@@ -2233,17 +2233,17 @@ Supervisory Plane escalates the case and its full runtime context to the
 Human Operator. The unnecessary media profile change is reversed, the
 degradation already experienced by users is recorded as not reversible,
 and the operator's verdict and policy feedback update the evaluation
-baseline.<a href="#section-3.2.3-3" class="pilcrow">¶</a></p>
-<p id="section-3.2.3-4">In summary, this use case exercises three capabilities that the
+baseline.<a href="#section-3.2.3-4" class="pilcrow">¶</a></p>
+<p id="section-3.2.3-5">In summary, this use case exercises three capabilities that the
 single-domain cases cannot: evidence that is comparable across domains
 while domain context and authority stay local; intervention that is
 targeted at one domain without halting the others, with conflicting
 concurrent writes resolved at the domain boundary; and an outcome record
 that distinguishes what could be reversed from what could only be
-compensated.<a href="#section-3.2.3-4" class="pilcrow">¶</a></p>
+compensated.<a href="#section-3.2.3-5" class="pilcrow">¶</a></p>
 <span id="name-cross-domain-fault-localizat"></span><div id="cross-domain-media">
 <figure id="figure-7">
-            <div class="alignCenter art-text artwork" id="section-3.2.3-5.1">
+            <div class="alignCenter art-text artwork" id="section-3.2.3-6.1">
 <pre>
                        +------------------------+
                        |     Human Operator     |
