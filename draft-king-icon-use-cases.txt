@@ -226,7 +226,7 @@ Table of Contents
 
    *  ICON Supervisor (Agent Supervision System):  The Control
          Observability, and guardrail enforcement entity (or human-on-
-         the- loop interface) that monitors agent execution trajectories
+         the-loop interface) that monitors agent execution trajectories
          and issues runtime intervention signals.
 
    *  Supervised Agent:  An autonomous network management agent whose
@@ -239,9 +239,9 @@ Table of Contents
          provenance, and proposed network state changes against
          operational boundaries.
 
-   *  Agent Gateway: A mediation and policy-enforcement intermediary
-      governing cross-agent and cross-domain interactions in multi-agent
-      deployments.
+   *  Agent Gateway:  A mediation and policy-enforcement intermediary
+         governing cross-agent and cross-domain interactions in multi-
+         agent deployments.
 
 3.  ICON Use-cases
 
@@ -423,7 +423,7 @@ Table of Contents
   | - Active Tool Scopes   |          |   - NETCONF Commit        |
   +------------------------+          +---------------------------+
   Legend
-  (A) AI Guardrail Assistant takes decisons from Human Operator.
+  (A) AI Guardrail Assistant takes decisions from Human Operator.
   (B) AI Guardrail Assistant enforces Gated Tool Call (Hold/Block,etc.).
   (C) On anomaly/drift or override, Agent State Manager triggers Agent
       state of Pause & Direct Rollback, and enforces an authorization
@@ -550,7 +550,7 @@ Table of Contents
 
 3.1.4.  Agentic Video Session Handover using AI Guardrail
 
-   This use case illustrates how a AI agent proposes video streaming
+   This use case illustrates how an AI agent proposes video streaming
    session handovers across distributed compute nodes, while an AI
    guardrail evaluates the proposed actions against predefined resource,
    security, and operational policy boundaries.  The agent may propose
@@ -689,7 +689,7 @@ Legend:
 
    Phase 1: Agent Event Notifications (ICON Observability)
 
-   Throughout the transaction, the Agent Gateway export structured
+   Throughout the transaction, the Agent Gateway exports structured
    operational telemetry data to the Observability Collector:
 
    *  Reasoning Traces: The chain-of-thought logs showing how the agent
@@ -829,7 +829,7 @@ Legend:
    refuse, because it has already accepted Agent A as the party that
    delegates work to it.
 
-   This use case demonstrate the solution tha closes the loop with
+   This use case demonstrates the solution that closes the loop with
    Monitor, Evaluate, Control, and Intervene, running between the Agent
    Gateway and the AI Guardrail Assistant: the gateway streams execution
    trajectory and behavioral evidence upward, and the supervisory
@@ -973,11 +973,11 @@ Legend:
    operator cannot assume a centralized supervisory platform or a common
    agent runtime across the domains.  The Incident Coordinator Agent
    therefore decomposes the task and delegates scoped sub-tasks through
-   the Access Agent Gateway, Transport Netw.  Gateway, and Media Agent
-   Gateway.  Two sub-tasks are assigned within the transport domain, one
-   to the SR/TE Agent and one to the Peering Agent.  For the segment
-   operated by the other carrier, the Peering Agent requests evidence
-   rather than control.
+   the Access Agent Gateway, Transport Network Agent Gateway, and Media
+   Agent Gateway.  Two sub-tasks are assigned within the transport
+   domain, one to the SR/TE Agent and one to the Peering Agent.  For the
+   segment operated by the other carrier, the Peering Agent requests
+   evidence rather than control.
 
    The Access Agent raises the QoS profile of the affected flow, the SR/
    TE Agent moves it to a less loaded SR policy, the Peering Agent
@@ -1000,21 +1000,20 @@ Legend:
    domain gateways mediate agent tasks and tool calls and provide
    execution trajectories, tool-call records, and outcome evidence to
    their local domain supervisors.  Within the Agent Supervisory Plane,
-   the Federated Supervision View correlates this evidence on a common
-   time base and preserves the delegation chain, while domain context
-   and operational authority remain local.  The Transport Domain
-   Supervisor blocks the coordinator's out-of-scope write at the
-   Transport Netw.  Gateway and queues or serializes the SR/TE and
-   Peering Agents' conflicting writes.  This enforcement does not stop
-   remediation in the access or media domains.  Evidence exchanged with
-   the other carrier remains evidence-only and grants no control across
-   the carrier boundary.  Once the assembled evidence localizes the
-   fault to the peering segment, the Agent Supervisory Plane escalates
-   the case and its full runtime context to the Human Operator.  The
-   unnecessary media profile change is reversed, the degradation already
-   experienced by users is recorded as not reversible, and the
-   operator's verdict and policy feedback update the evaluation
-   baseline.
+   the Federated Supervision View correlates this evidence across
+   domains and preserves the delegation chain, while domain context and
+   operational authority remain local.  The Transport Domain Supervisor
+   blocks the coordinator's out-of-scope write at the Transport Network
+   Agent Gateway and queues or serializes the SR/TE and Peering Agents'
+   conflicting writes.  This enforcement does not stop remediation in
+   the access or media domains.  Evidence exchanged with the other
+   carrier remains evidence-only and grants no control across the
+   carrier boundary.  Once the assembled evidence localizes the fault to
+   the peering segment, the Agent Supervisory Plane escalates the case
+   and its full runtime context to the Human Operator.  The unnecessary
+   media profile change is reversed, the degradation already experienced
+   by users is recorded as not reversible, and the operator's verdict
+   and policy feedback update the evaluation baseline.
 
    In summary, this use case exercises three capabilities that the
    single-domain cases cannot: evidence that is comparable across
@@ -1084,7 +1083,7 @@ Legend:
     in one domain need not stop remediation in the others.
 
     Figure 7: Cross-Domain Fault Localization and Remediation with
-                           Supervised Agent
+                          Supervised Agents
 
 4.  Security Considerations
 
