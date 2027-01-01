@@ -2052,6 +2052,12 @@ calls, quarantine misbehaving agent sessions without halting unaffected peers, c
 compensation, and escalate full runtime context to human operators.<a href="#section-3.2.1-2.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
+<p id="section-3.2.1-3">While the preceding scenario illustrates runtime guardrail enforcement across collaborating agents within a
+single administrative domain under a unified supervisory plane, operational incidents frequently span multiple
+independently administered domains with distinct policies, telemetry visibility, and operational authorities.
+In such environments, a single centralized supervisor cannot directly govern all participating agents or inspect
+unfiltered cross-domain telemetry; instead, local domain supervisors must enforce boundary guardrails independently
+while contributing correlated, data-minimized evidence to a federated supervisory view.<a href="#section-3.2.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="closed-loop-runtime-ai-guardrails-via-agent-gateway">
